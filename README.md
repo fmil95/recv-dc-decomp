@@ -18,5 +18,12 @@ pip install sh4dis
 - Put 1ST_READ.BIN (make sure the extension is exactly .BIN - case sensitive) in the "rom" folder in the repo
 - Run "make setup"
 
+# Porting code from the PS2 version
+The game headers in `src/` come from the [PS2 decompile](https://github.com/fmil95/recvx-decomp), without the PS2-only parts and with the struct layouts corrected for the Dreamcast.
+- `python3 tools/match.py --ps2 ../recvx-decomp` compiles the PS2 code with SHC and compares every function to the original code. Add file or function names to only check those, and `--diff` to see what's different
+- `python3 tools/match.py` does the same for the code in this repo
+- `python3 tools/check_structs.py` checks the struct layouts, run it after changing a header
+- `python3 tools/progress.py` shows the progress
+
 # Extra info 
 This project has been created using Exant64's Sonic Adventure 2 decompilation repo (sa2dc) as a template, so some rightful credits to him.

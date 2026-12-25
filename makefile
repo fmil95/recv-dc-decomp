@@ -48,7 +48,7 @@ export SHC_LIB := $(shell $(WINPATH) $(abspath $(SHC_DIR)/bin))
 export SHC_TMP := $(shell $(WINPATH) $(abspath $(SHC_DIR)/temp))
 
 #the source dir (original layout was like that too) and katana includes
-INCLUDEDIRS := src,Include,$(SHC_DIR)\\include
+INCLUDEDIRS := src,Include,Include\\SHC,$(SHC_DIR)\\include
 
 CFLAGS := -comment=nonest -cpu=sh4 -division=cpu -fpu=single -endian=little -optimize=1 -pic=0 -macsave=0 \
 	-speed -sjis -loop -string=const -round=nearest -inline -aggressive=2 -code=asmcode -include=$(INCLUDEDIRS)

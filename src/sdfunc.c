@@ -1,7 +1,5 @@
-#include "structs.h"
+#include "main.h"
 
-extern SYS_WORK* sys;
-extern void njUserExit();
 extern unsigned int StatusUpdateCounter;
 extern unsigned int DiscOpenTrayFlag;
 
