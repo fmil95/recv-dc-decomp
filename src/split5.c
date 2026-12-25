@@ -15,54 +15,54 @@ INLINE_ASM(_func_8C107E0E, 0x2f0, "asm/nonmatching/./split5/_func_8C107E0E.src")
 // MERGE_LIST([['_lbl_8C327A34', '_lbl_8C108180'], ['_SoftResetFlag', '_lbl_8C108184'], ['_lbl_8C327B18', '_lbl_8C10817C']]);
 INLINE_ASM(_func_8C1080FE, 0x12, "asm/nonmatching/./split5/_func_8C1080FE.src");
 
-// MERGE_LIST([['_lbl_8C177A8C', '_lbl_8C108188']]);
+// MERGE_LIST([['_pdGetPeripheral', '_lbl_8C108188']]);
 INLINE_ASM(_func_8C108110, 0x2c, "asm/nonmatching/./split5/_func_8C108110.src");
 
-// MERGE_LIST([['_lbl_8C177A8C', '_lbl_8C108188']]);
+// MERGE_LIST([['_pdGetPeripheral', '_lbl_8C108188']]);
 INLINE_ASM(_func_8C10813C, 0x50, "asm/nonmatching/./split5/_func_8C10813C.src");
 
-INLINE_ASM(_func_8C10818C, 0x22c, "asm/nonmatching/./split5/_func_8C10818C.src");
+INLINE_ASM(_bhInitMask, 0x22c, "asm/nonmatching/./split5/_bhInitMask.src");
 
-INLINE_ASM(_func_8C1083B8, 0x35e, "asm/nonmatching/./split5/_func_8C1083B8.src");
+INLINE_ASM(_bhControlMask, 0x35e, "asm/nonmatching/./split5/_bhControlMask.src");
 
-// MERGE_LIST([["h'02E80080", 128], ["h'044002E8", 744], ["h'07100440", 1088], ["h'04240710", 1808], ["h'070C0424", 1060], ["h'02D8070C", 1804], ["h'016C02D8", 728], ["h'06EC016C", 364], ["h'023C06EC", 1772], ["h'069C023C", 572], ["h'01D4069C", 1692], ["h'02A401D4", 468], ["h'02EC02A4", 676], ['_lbl_8C109928', '_lbl_8C108760'], ['_sys', '_lbl_8C108764'], ["h'0001B05C", '_lbl_8C108768'], ['_lbl_8C10A034', '_lbl_8C10876C']]);
+// MERGE_LIST([["h'02E80080", 128], ["h'044002E8", 744], ["h'07100440", 1088], ["h'04240710", 1808], ["h'070C0424", 1060], ["h'02D8070C", 1804], ["h'016C02D8", 728], ["h'06EC016C", 364], ["h'023C06EC", 1772], ["h'069C023C", 572], ["h'01D4069C", 1692], ["h'02A401D4", 468], ["h'02EC02A4", 676], ['_fmCnkGetLastFrame', '_lbl_8C108760'], ['_sys', '_lbl_8C108764'], ["h'0001B05C", '_lbl_8C108768'], ['_fmCnkCalcFace', '_lbl_8C10876C']]);
 INLINE_ASM(_func_8C108716, 0x84, "asm/nonmatching/./split5/_func_8C108716.src");
 
 // MERGE_LIST([["h'042802E8", 744], ["h'02EC0428", 1064]]);
 INLINE_ASM(_func_8C10879A, 0x42, "asm/nonmatching/./split5/_func_8C10879A.src");
 
 // MERGE_LIST([["h'042802E8", 744], ["h'042C02EC", 748], ["h'02F0042C", 1068], ['_sys', '_lbl_8C10882C'], ["h'0001B3D4", '_lbl_8C108830']]);
-INLINE_ASM(_func_8C1087DC, 0x5c, "asm/nonmatching/./split5/_func_8C1087DC.src");
+INLINE_ASM(_bhSetLip, 0x5c, "asm/nonmatching/./split5/_bhSetLip.src");
 
-INLINE_ASM(_func_8C108838, 0x10c, "asm/nonmatching/./split5/_func_8C108838.src");
+INLINE_ASM(_fmSetLipSyncParam, 0x10c, "asm/nonmatching/./split5/_fmSetLipSyncParam.src");
 
-INLINE_ASM(_func_8C108944, 0x94, "asm/nonmatching/./split5/_func_8C108944.src");
+INLINE_ASM(__fmSetObjP, 0x94, "asm/nonmatching/./split5/__fmSetObjP.src");
 
-// MERGE_LIST([['_lbl_8C17A35C', '_lbl_8C108A08'], ["h'00000400", 1024], ['_bhGetFreeMemory', '_lbl_8C108A04'], ["h'0400FC00", 64512]]);
-INLINE_ASM(_func_8C1089D8, 0xba, "asm/nonmatching/./split5/_func_8C1089D8.src");
+// MERGE_LIST([['_njMemCopy', '_lbl_8C108A08'], ["h'00000400", 1024], ['_bhGetFreeMemory', '_lbl_8C108A04'], ["h'0400FC00", 64512]]);
+INLINE_ASM(__fmCnkSearchObject, 0xba, "asm/nonmatching/./split5/__fmCnkSearchObject.src");
 
 INLINE_ASM(_func_8C108A92, 0xd0, "asm/nonmatching/./split5/_func_8C108A92.src");
 
 // MERGE_LIST([["h'07200718", 1816], ["h'00000708", 1800]]);
-INLINE_ASM(_func_8C108B62, 0x9e, "asm/nonmatching/./split5/_func_8C108B62.src");
+INLINE_ASM(__fmCnkSetFaceObject, 0x9e, "asm/nonmatching/./split5/__fmCnkSetFaceObject.src");
 
-INLINE_ASM(_func_8C108C00, 0x1ca, "asm/nonmatching/./split5/_func_8C108C00.src");
+INLINE_ASM(__fmCnkSetEyeballObject, 0x1ca, "asm/nonmatching/./split5/__fmCnkSetEyeballObject.src");
 
 // MERGE_LIST([["h'06600408", 1032]]);
-INLINE_ASM(_func_8C108DCA, 0x12e, "asm/nonmatching/./split5/_func_8C108DCA.src");
+INLINE_ASM(__fmCnkSetTangObject, 0x12e, "asm/nonmatching/./split5/__fmCnkSetTangObject.src");
 
-INLINE_ASM(_func_8C108EF8, 0xa8, "asm/nonmatching/./split5/_func_8C108EF8.src");
+INLINE_ASM(__fmCnkSetToothObject, 0xa8, "asm/nonmatching/./split5/__fmCnkSetToothObject.src");
 
-INLINE_ASM(_func_8C108FA0, 0x194, "asm/nonmatching/./split5/_func_8C108FA0.src");
+INLINE_ASM(__fmCnkSetJaw, 0x194, "asm/nonmatching/./split5/__fmCnkSetJaw.src");
 
-INLINE_ASM(_func_8C109134, 0x19e, "asm/nonmatching/./split5/_func_8C109134.src");
+INLINE_ASM(_fmCnkInitContext, 0x19e, "asm/nonmatching/./split5/_fmCnkInitContext.src");
 
 INLINE_ASM(_func_8C1092D2, 0x196, "asm/nonmatching/./split5/_func_8C1092D2.src");
 
-INLINE_ASM(_func_8C109468, 0xe, "asm/nonmatching/./split5/_func_8C109468.src");
+INLINE_ASM(_fmCnkSetParam, 0xe, "asm/nonmatching/./split5/_fmCnkSetParam.src");
 
-// MERGE_LIST([['_lbl_8C17A35C', '_lbl_8C10955C'], ["h'008000A4", 164]]);
-INLINE_ASM(_func_8C109476, 0x7a, "asm/nonmatching/./split5/_func_8C109476.src");
+// MERGE_LIST([['_njMemCopy', '_lbl_8C10955C'], ["h'008000A4", 164]]);
+INLINE_ASM(_fmCnkSetParamLip, 0x7a, "asm/nonmatching/./split5/_fmCnkSetParamLip.src");
 
 // MERGE_LIST([["h'43B40000", '_lbl_8C109560'], ["h'47800000", '_lbl_8C109564'], ["h'008000A4", 164], ["h'01240080", 128], ["h'00840124", 292], ["h'01280084", 132], ["h'00940128", 296], ["h'00980094", 148], ["h'009C0098", 152], ["h'0140009C", 156], ["h'012C0140", 320]]);
 INLINE_ASM(_func_8C1094F0, 0x28, "asm/nonmatching/./split5/_func_8C1094F0.src");
@@ -76,16 +76,16 @@ INLINE_ASM(_func_8C109522, 0xe, "asm/nonmatching/./split5/_func_8C109522.src");
 // MERGE_LIST([["h'0138012C", 300]]);
 INLINE_ASM(_func_8C109530, 0x38, "asm/nonmatching/./split5/_func_8C109530.src");
 
-INLINE_ASM(_func_8C109568, 0x15a, "asm/nonmatching/./split5/_func_8C109568.src");
+INLINE_ASM(_fmCnkSetInterParam, 0x15a, "asm/nonmatching/./split5/_fmCnkSetInterParam.src");
 
 // MERGE_LIST([["h'008000A4", 164], ["h'01240080", 128], ["h'00840124", 292], ["h'01280084", 132], ["h'00880128", 296], ["h'012C0088", 136], ["h'008C012C", 300], ["h'0130008C", 140], ["h'00900130", 304], ["h'01340090", 144], ["h'00940134", 308], ["h'01380094", 148], ["h'00980138", 312], ["h'013C0098", 152], ["h'009C013C", 316], ["h'0140009C", 156], ["h'00A20140", 320]]);
-INLINE_ASM(_func_8C1096C2, 0x194, "asm/nonmatching/./split5/_func_8C1096C2.src");
+INLINE_ASM(_fmCnkSetInterParamLip, 0x194, "asm/nonmatching/./split5/_fmCnkSetInterParamLip.src");
 
 // MERGE_LIST([["h'3F000000", '_lbl_8C109880'], ["h'47800000", '_lbl_8C109884'], ["h'008000A4", 164], ["h'01240080", 128], ["h'43B40000", '_lbl_8C109888'], ["h'00840124", 292], ["h'01280084", 132], ["h'00940128", 296], ["h'00980094", 148], ["h'009C0098", 152], ["h'0140009C", 156], ["h'00000140", 320], ["h'47000000", '_lbl_8C109878'], ['_njCos', '_lbl_8C10987C']]);
-INLINE_ASM(_func_8C109856, 0xd2, "asm/nonmatching/./split5/_func_8C109856.src");
+INLINE_ASM(_fmCnkSetCurrentFrame, 0xd2, "asm/nonmatching/./split5/_fmCnkSetCurrentFrame.src");
 
 // MERGE_LIST([["h'4F000000", '_lbl_8C1099E0'], ["h'00A0070C", 1804], ["h'071000A0", 160], ["h'00A40710", 1808]]);
-INLINE_ASM(_func_8C109928, 0x1a, "asm/nonmatching/./split5/_func_8C109928.src");
+INLINE_ASM(_fmCnkGetLastFrame, 0x1a, "asm/nonmatching/./split5/_fmCnkGetLastFrame.src");
 
 // MERGE_LIST([["h'FEF800A4", 164], ["h'00A0070C", 1804], ["h'071000A0", 160], ["h'00A40710", 1808]]);
 INLINE_ASM(_func_8C109942, 0x19a, "asm/nonmatching/./split5/_func_8C109942.src");
@@ -100,49 +100,49 @@ INLINE_ASM(_func_8C109E3E, 0x122, "asm/nonmatching/./split5/_func_8C109E3E.src")
 INLINE_ASM(_func_8C109F60, 0xd4, "asm/nonmatching/./split5/_func_8C109F60.src");
 
 // MERGE_LIST([['_lbl_8C19C86C', '_lbl_8C10A0A0'], ["h'071C0718", 1816], ["h'0720071C", 1820], ["h'07080720", 1824], ['_njUnitVector', '_lbl_8C10A09C']]);
-INLINE_ASM(_func_8C10A034, 0x32, "asm/nonmatching/./split5/_func_8C10A034.src");
+INLINE_ASM(_fmCnkCalcFace, 0x32, "asm/nonmatching/./split5/_fmCnkCalcFace.src");
 
 // MERGE_LIST([["h'00000708", 1800]]);
-INLINE_ASM(_func_8C10A066, 0x76, "asm/nonmatching/./split5/_func_8C10A066.src");
+INLINE_ASM(_fmCnkSetMode, 0x76, "asm/nonmatching/./split5/_fmCnkSetMode.src");
 
-INLINE_ASM(_func_8C10A0DC, 0x43c, "asm/nonmatching/./split5/_func_8C10A0DC.src");
+INLINE_ASM(_StatusInit, 0x43c, "asm/nonmatching/./split5/_StatusInit.src");
 
-INLINE_ASM(_func_8C10A518, 0x254, "asm/nonmatching/./split5/_func_8C10A518.src");
+INLINE_ASM(_ItemBoxInit, 0x254, "asm/nonmatching/./split5/_ItemBoxInit.src");
 
-INLINE_ASM(_func_8C10A76C, 0x448, "asm/nonmatching/./split5/_func_8C10A76C.src");
+INLINE_ASM(_CursorMove, 0x448, "asm/nonmatching/./split5/_CursorMove.src");
 
 INLINE_ASM(_func_8C10ABB4, 0x2f0, "asm/nonmatching/./split5/_func_8C10ABB4.src");
 
-INLINE_ASM(_func_8C10AEA4, 0x110, "asm/nonmatching/./split5/_func_8C10AEA4.src");
+INLINE_ASM(_SpriteSet2D, 0x110, "asm/nonmatching/./split5/_SpriteSet2D.src");
 
 INLINE_ASM(_func_8C10AFB4, 0x1a4, "asm/nonmatching/./split5/_func_8C10AFB4.src");
 
-// MERGE_LIST([["h'00000080", 128], ['_lbl_8C16EB58', '_lbl_8C10B18C']]);
+// MERGE_LIST([["h'00000080", 128], ['_sakai', '_lbl_8C10B18C']]);
 INLINE_ASM(_func_8C10B158, 0x328, "asm/nonmatching/./split5/_func_8C10B158.src");
 
 INLINE_ASM(_func_8C10B480, 0x164, "asm/nonmatching/./split5/_func_8C10B480.src");
 
-// MERGE_LIST([["h'38000084", 132], ["h'04003800", 14336], ['_lbl_8C13C038', '_lbl_8C10B670'], ['_lbl_8C10F8EE', '_lbl_8C10B674']]);
+// MERGE_LIST([["h'38000084", 132], ["h'04003800", 14336], ['_itemdata', '_lbl_8C10B670'], ['_lbl_8C10F8EE', '_lbl_8C10B674']]);
 INLINE_ASM(_func_8C10B5E4, 0x14a, "asm/nonmatching/./split5/_func_8C10B5E4.src");
 
 // MERGE_LIST([['_lbl_8C13C03C', '_lbl_8C10B780'], ["h'0002A668", '_lbl_8C10B784'], ['_lbl_8C110026', '_lbl_8C10B77C'], ["h'20000080", 128], ['_lbl_8C10FFF6', '_lbl_8C10B774'], ['_lbl_8C110022', '_lbl_8C10B778']]);
-INLINE_ASM(_func_8C10B72E, 0x21a, "asm/nonmatching/./split5/_func_8C10B72E.src");
+INLINE_ASM(_SpriteH, 0x21a, "asm/nonmatching/./split5/_SpriteH.src");
 
-INLINE_ASM(_func_8C10B948, 0x2aa, "asm/nonmatching/./split5/_func_8C10B948.src");
+INLINE_ASM(_SpriteUV, 0x2aa, "asm/nonmatching/./split5/_SpriteUV.src");
 
 // MERGE_LIST([["h'43A60000", '_lbl_8C10BC64'], ["h'40800000", '_lbl_8C10BC68'], ["h'EFFFFFFF", '_lbl_8C10BC6C'], ["h'00030000", '_lbl_8C10BC70'], ['_lbl_8C3281DC', '_lbl_8C10BC74']]);
-INLINE_ASM(_func_8C10BBF2, 0x38, "asm/nonmatching/./split5/_func_8C10BBF2.src");
+INLINE_ASM(_BGFadeIn, 0x38, "asm/nonmatching/./split5/_BGFadeIn.src");
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C10BC78'], ["h'3D6A0EA1", '_lbl_8C10BC7C'], ['_lbl_8C16B3AC', '_lbl_8C10BC80']]);
-INLINE_ASM(_func_8C10BC2A, 0x38, "asm/nonmatching/./split5/_func_8C10BC2A.src");
+// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C10BC78'], ["h'3D6A0EA1", '_lbl_8C10BC7C'], ['_parts_07b', '_lbl_8C10BC80']]);
+INLINE_ASM(_BGFadeOut, 0x38, "asm/nonmatching/./split5/_BGFadeOut.src");
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C10BC78'], ["h'3D6A0EA1", '_lbl_8C10BC7C'], ['_lbl_8C16B3AC', '_lbl_8C10BC80']]);
+// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C10BC78'], ["h'3D6A0EA1", '_lbl_8C10BC7C'], ['_parts_07b', '_lbl_8C10BC80']]);
 INLINE_ASM(_func_8C10BC62, 0x502, "asm/nonmatching/./split5/_func_8C10BC62.src");
 
 INLINE_ASM(_StatusMain, 0x8d2, "asm/nonmatching/./split5/_StatusMain.src");
 
-// MERGE_LIST([["h'01000090", 144], ['_njSetTexture', '_lbl_8C10CAA8'], ['_lbl_8C10AEA4', '_lbl_8C10CAAC']]);
-INLINE_ASM(_func_8C10CA36, 0x90e, "asm/nonmatching/./split5/_func_8C10CA36.src");
+// MERGE_LIST([["h'01000090", 144], ['_njSetTexture', '_lbl_8C10CAA8'], ['_SpriteSet2D', '_lbl_8C10CAAC']]);
+INLINE_ASM(_GetItem, 0x90e, "asm/nonmatching/./split5/_GetItem.src");
 
 // MERGE_LIST([["h'01000800", 2048], ["h'008C0100", 256], ["h'0088008C", 140], ["h'03E40088", 136], ["h'008003E4", 996], ["h'F7FF0080", 128], ['_lbl_8C327C88', '_lbl_8C10D39C'], ["h'01000000", '_lbl_8C10D3A0'], ["h'0002A668", '_lbl_8C10D3A4'], ['_plp', '_lbl_8C10D3A8'], ["h'0001B0F4", '_lbl_8C10D3AC'], ["h'FEFFFFFF", '_lbl_8C10D3B0']]);
 INLINE_ASM(_func_8C10D344, 0x21e, "asm/nonmatching/./split5/_func_8C10D344.src");
@@ -151,28 +151,28 @@ INLINE_ASM(_func_8C10D344, 0x21e, "asm/nonmatching/./split5/_func_8C10D344.src")
 INLINE_ASM(_func_8C10D562, 0x78, "asm/nonmatching/./split5/_func_8C10D562.src");
 
 // MERGE_LIST([["h'00C02000", 8192], ["h'009100C0", 192]]);
-INLINE_ASM(_func_8C10D5DA, 0x4b2, "asm/nonmatching/./split5/_func_8C10D5DA.src");
+INLINE_ASM(_MainCommand, 0x4b2, "asm/nonmatching/./split5/_MainCommand.src");
 
-INLINE_ASM(_func_8C10DA8C, 0x128, "asm/nonmatching/./split5/_func_8C10DA8C.src");
+INLINE_ASM(_StatusCancel, 0x128, "asm/nonmatching/./split5/_StatusCancel.src");
 
 INLINE_ASM(_func_8C10DBB4, 0x1ec, "asm/nonmatching/./split5/_func_8C10DBB4.src");
 
 // MERGE_LIST([["h'008003E4", 996], ["h'02700080", 128], ["h'EFFFFFFF", '_lbl_8C10DE3C'], ['_lbl_8C327C88', '_lbl_8C10DE40'], ["h'04000000", '_lbl_8C10DE44'], ["h'0001B0F4", '_lbl_8C10DE48']]);
-INLINE_ASM(_func_8C10DDA0, 0x560, "asm/nonmatching/./split5/_func_8C10DDA0.src");
+INLINE_ASM(_ItemCommand, 0x560, "asm/nonmatching/./split5/_ItemCommand.src");
 
 // MERGE_LIST([["h'1000033F", 831], ["h'02001000", 4096], ["h'00F70200", 512], ["h'7DB400F7", 247], ['_bhStFlg', '_lbl_8C10E348'], ['_lbl_8C327C88', '_lbl_8C10E34C'], ["h'00800000", '_lbl_8C10E350'], ['_CallSystemSe', '_lbl_8C10E354'], ["h'3E000000", '_lbl_8C10E358'], ["h'3F000000", '_lbl_8C10E35C']]);
 INLINE_ASM(_func_8C10E300, 0x23c, "asm/nonmatching/./split5/_func_8C10E300.src");
 
 // MERGE_LIST([['_lbl_8C13C03C', '_lbl_8C10E5E0'], ['_lbl_8C10F8EE', '_lbl_8C10E5E4'], ["h'00D23800", 14336]]);
-INLINE_ASM(_func_8C10E53C, 0xb8, "asm/nonmatching/./split5/_func_8C10E53C.src");
+INLINE_ASM(_WindowJyoutai, 0xb8, "asm/nonmatching/./split5/_WindowJyoutai.src");
 
-INLINE_ASM(_func_8C10E5F4, 0x160, "asm/nonmatching/./split5/_func_8C10E5F4.src");
+INLINE_ASM(_ItemCommandErase, 0x160, "asm/nonmatching/./split5/_ItemCommandErase.src");
 
 INLINE_ASM(_func_8C10E754, 0xfe4, "asm/nonmatching/./split5/_func_8C10E754.src");
 
 INLINE_ASM(_func_8C10F738, 0x54, "asm/nonmatching/./split5/_func_8C10F738.src");
 
-// MERGE_LIST([['_lbl_8C16A92C', '_lbl_8C10F860'], ["h'435C0000", '_lbl_8C10F880'], ['_sys', '_lbl_8C10F864'], ["h'08000000", '_lbl_8C10F868'], ["h'01200270", 624], ["h'01840120", 288], ["h'43500000", '_lbl_8C10F86C'], ["h'01B40184", 388], ["h'009001B4", 436], ["h'43780000", '_lbl_8C10F870'], ["h'43860000", '_lbl_8C10F874'], ["h'43200000", '_lbl_8C10F878'], ["h'43480000", '_lbl_8C10F87C']]);
+// MERGE_LIST([['_parts_04b', '_lbl_8C10F860'], ["h'435C0000", '_lbl_8C10F880'], ['_sys', '_lbl_8C10F864'], ["h'08000000", '_lbl_8C10F868'], ["h'01200270", 624], ["h'01840120", 288], ["h'43500000", '_lbl_8C10F86C'], ["h'01B40184", 388], ["h'009001B4", 436], ["h'43780000", '_lbl_8C10F870'], ["h'43860000", '_lbl_8C10F874'], ["h'43200000", '_lbl_8C10F878'], ["h'43480000", '_lbl_8C10F87C']]);
 INLINE_ASM(_func_8C10F78C, 0x162, "asm/nonmatching/./split5/_func_8C10F78C.src");
 
 // MERGE_LIST([["h'00DF021E", 542], ["h'080000DF", 223], ["h'42A80000", '_lbl_8C10F9E0'], ["h'42F00000", '_lbl_8C10F9E4']]);
@@ -185,14 +185,14 @@ INLINE_ASM(_func_8C10FEDC, 0x11a, "asm/nonmatching/./split5/_func_8C10FEDC.src")
 // MERGE_LIST([['_lbl_8C327C88', '_lbl_8C1100E4'], ["h'FFEFFFFF", '_lbl_8C1100E8'], ["h'020000A0", 160]]);
 INLINE_ASM(_func_8C10FFF6, 0x28, "asm/nonmatching/./split5/_func_8C10FFF6.src");
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C1100E4'], ["h'FFEFFFFF", '_lbl_8C1100E8'], ['_sys', '_lbl_8C1100EC'], ['_lbl_8C11D244', '_lbl_8C1100F0'], ["h'00A10200", 512], ["h'00C000A1", 161]]);
+// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C1100E4'], ["h'FFEFFFFF", '_lbl_8C1100E8'], ['_sys', '_lbl_8C1100EC'], ['_bhSetMessage', '_lbl_8C1100F0'], ["h'00A10200", 512], ["h'00C000A1", 161]]);
 INLINE_ASM(_func_8C11001E, 0x4, "asm/nonmatching/./split5/_func_8C11001E.src");
 
 INLINE_ASM(_func_8C110022, 0x4, "asm/nonmatching/./split5/_func_8C110022.src");
 
 INLINE_ASM(_func_8C110026, 0x17a, "asm/nonmatching/./split5/_func_8C110026.src");
 
-// MERGE_LIST([["h'00C005F0", 1520], ["h'00AF00C0", 192], ["h'00B000AF", 175], ["h'00AE00B0", 176], ["h'00A100AE", 174], ["h'A66800A1", 161], ["h'0002A668", '_lbl_8C1101B4'], ['_lbl_8C10DA8C', '_lbl_8C1101B8'], ['_lbl_8C327C88', '_lbl_8C1101BC'], ["h'FFEFFFFF", '_lbl_8C1101C0']]);
+// MERGE_LIST([["h'00C005F0", 1520], ["h'00AF00C0", 192], ["h'00B000AF", 175], ["h'00AE00B0", 176], ["h'00A100AE", 174], ["h'A66800A1", 161], ["h'0002A668", '_lbl_8C1101B4'], ['_StatusCancel', '_lbl_8C1101B8'], ['_lbl_8C327C88', '_lbl_8C1101BC'], ["h'FFEFFFFF", '_lbl_8C1101C0']]);
 INLINE_ASM(_func_8C1101A0, 0x4, "asm/nonmatching/./split5/_func_8C1101A0.src");
 
 INLINE_ASM(_func_8C1101A4, 0x4, "asm/nonmatching/./split5/_func_8C1101A4.src");
@@ -200,20 +200,20 @@ INLINE_ASM(_func_8C1101A4, 0x4, "asm/nonmatching/./split5/_func_8C1101A4.src");
 INLINE_ASM(_func_8C1101A8, 0x103e, "asm/nonmatching/./split5/_func_8C1101A8.src");
 
 // MERGE_LIST([["h'01000092", 146]]);
-INLINE_ASM(_func_8C1111E6, 0x6e4, "asm/nonmatching/./split5/_func_8C1111E6.src");
+INLINE_ASM(_ItemBoxChange, 0x6e4, "asm/nonmatching/./split5/_ItemBoxChange.src");
 
-// MERGE_LIST([["h'00840080", 128], ["h'02000084", 132], ["h'009F0200", 512], ["h'FF4C009F", 159], ['_lbl_8C13BD04', '_lbl_8C111934'], ['_lbl_8C11038C', '_lbl_8C111938'], ['_sys', '_lbl_8C11193C'], ['_lbl_8C11D244', '_lbl_8C111940'], ['_lbl_8C327C88', '_lbl_8C111944'], ["h'FFEFFFFF", '_lbl_8C111948']]);
+// MERGE_LIST([["h'00840080", 128], ["h'02000084", 132], ["h'009F0200", 512], ["h'FF4C009F", 159], ['_combidata', '_lbl_8C111934'], ['_Combi_01', '_lbl_8C111938'], ['_sys', '_lbl_8C11193C'], ['_bhSetMessage', '_lbl_8C111940'], ['_lbl_8C327C88', '_lbl_8C111944'], ["h'FFEFFFFF", '_lbl_8C111948']]);
 INLINE_ASM(_func_8C1118CA, 0x390, "asm/nonmatching/./split5/_func_8C1118CA.src");
 
 // MERGE_LIST([["h'008B00B4", 180], ["h'C1A73333", '_lbl_8C111D1C'], ['_lbl_8C198774', '_lbl_8C111D20']]);
-INLINE_ASM(_func_8C111C5A, 0x41c, "asm/nonmatching/./split5/_func_8C111C5A.src");
+INLINE_ASM(_SpriteOnOff, 0x41c, "asm/nonmatching/./split5/_SpriteOnOff.src");
 
 // MERGE_LIST([["h'00800095", 149], ["h'40000080", 128], ["h'10004000", 16384], ["h'08001000", 4096], ["h'FDFF0800", 2048], ["h'0096FDFF", 65023], ["h'00100000", '_lbl_8C112094'], ['_lbl_8C11DCE6', '_lbl_8C112098'], ["h'0001B0B8", '_lbl_8C11209C'], ["h'00008000", '_lbl_8C1120A0']]);
 INLINE_ASM(_func_8C112076, 0x1c, "asm/nonmatching/./split5/_func_8C112076.src");
 
 INLINE_ASM(_func_8C112092, 0x20e, "asm/nonmatching/./split5/_func_8C112092.src");
 
-// MERGE_LIST([['_lbl_8C16C2AC', '_lbl_8C112434'], ["h'008C0270", 624], ["h'0080008C", 140], ["h'086C0080", 128], ["h'0200086C", 2156], ["h'FEC00200", 512], ["h'00370001", '_lbl_8C1122DC'], ["h'081F0001", '_lbl_8C1122E0'], ["h'00080001", '_lbl_8C1122E4'], ["h'00050012", '_lbl_8C1122E8'], ["h'000C001E", '_lbl_8C1122EC'], ["h'00140001", '_lbl_8C1122F0'], ["h'008A0001", '_lbl_8C1122F4'], ["h'00220190", '_lbl_8C1122F8']]);
+// MERGE_LIST([['_parts_15b', '_lbl_8C112434'], ["h'008C0270", 624], ["h'0080008C", 140], ["h'086C0080", 128], ["h'0200086C", 2156], ["h'FEC00200", 512], ["h'00370001", '_lbl_8C1122DC'], ["h'081F0001", '_lbl_8C1122E0'], ["h'00080001", '_lbl_8C1122E4'], ["h'00050012", '_lbl_8C1122E8'], ["h'000C001E", '_lbl_8C1122EC'], ["h'00140001", '_lbl_8C1122F0'], ["h'008A0001", '_lbl_8C1122F4'], ["h'00220190", '_lbl_8C1122F8']]);
 INLINE_ASM(_func_8C1122A0, 0x108, "asm/nonmatching/./split5/_func_8C1122A0.src");
 
 // MERGE_LIST([["h'0001B064", '_lbl_8C112420'], ["h'80000000", '_lbl_8C112424'], ["h'080B0001", '_lbl_8C112428'], ['_lbl_8C13CBD0', '_lbl_8C11242C'], ["h'00800270", 624], ["h'008C0080", 128], ["h'0140008C", 140], ["h'01000140", 320]]);
@@ -222,36 +222,36 @@ INLINE_ASM(_func_8C1123A8, 0x470, "asm/nonmatching/./split5/_func_8C1123A8.src")
 // MERGE_LIST([["h'05400514", 1300], ["h'01900540", 1344], ["h'05100190", 400], ["h'01100510", 1296], ["h'01A40110", 272], ["h'000001A4", 420], ["h'3FCC0000", '_lbl_8C112848'], ['_lbl_8C168DC0', '_lbl_8C11284C'], ["h'437C0000", '_lbl_8C112850'], ['__quick_evn_mvn', '_lbl_8C112854'], ["h'C37C0000", '_lbl_8C112858'], ["h'00180000", '_lbl_8C11285C']]);
 INLINE_ASM(_func_8C112818, 0x158, "asm/nonmatching/./split5/_func_8C112818.src");
 
-INLINE_ASM(_func_8C112970, 0x60, "asm/nonmatching/./split5/_func_8C112970.src");
+INLINE_ASM(_CenterPositionInit, 0x60, "asm/nonmatching/./split5/_CenterPositionInit.src");
 
 // MERGE_LIST([['_lbl_8C16E82C', '_lbl_8C112AA8'], ['_lbl_8C16E94C', '_lbl_8C112AA4']]);
-INLINE_ASM(_func_8C1129D0, 0x22, "asm/nonmatching/./split5/_func_8C1129D0.src");
+INLINE_ASM(_BgColorInit, 0x22, "asm/nonmatching/./split5/_BgColorInit.src");
 
-// MERGE_LIST([['_lbl_8C16B3AC', '_lbl_8C112AAC']]);
+// MERGE_LIST([['_parts_07b', '_lbl_8C112AAC']]);
 INLINE_ASM(_func_8C1129F2, 0x4, "asm/nonmatching/./split5/_func_8C1129F2.src");
 
-INLINE_ASM(_func_8C1129F6, 0x7c, "asm/nonmatching/./split5/_func_8C1129F6.src");
+INLINE_ASM(_CursorInit, 0x7c, "asm/nonmatching/./split5/_CursorInit.src");
 
 // MERGE_LIST([["h'00900100", 256], ["h'E94C0090", 144], ['_lbl_8C13C03C', '_lbl_8C112AB0'], ["h'41A00000", '_lbl_8C112AB4'], ["h'40800000", '_lbl_8C112AB8'], ["h'3F19999A", '_lbl_8C112ABC'], ["h'01000080", 128]]);
 INLINE_ASM(_func_8C112A72, 0x52, "asm/nonmatching/./split5/_func_8C112A72.src");
 
 INLINE_ASM(_func_8C112AC4, 0x26, "asm/nonmatching/./split5/_func_8C112AC4.src");
 
-// MERGE_LIST([['_lbl_8C327C40', '_lbl_8C112B70'], ['_lbl_8C10AFB4', '_lbl_8C112B74'], ["h'04000080", 128]]);
+// MERGE_LIST([['_swork', '_lbl_8C112B70'], ['_lbl_8C10AFB4', '_lbl_8C112B74'], ["h'04000080", 128]]);
 INLINE_ASM(_func_8C112AEA, 0x2e, "asm/nonmatching/./split5/_func_8C112AEA.src");
 
-// MERGE_LIST([['_lbl_8C3281A4', '_lbl_8C112B78'], ['_lbl_8C13BC94', '_lbl_8C112B7C'], ['_lbl_8C103944', '_lbl_8C112B84'], ['_lbl_8C1038F2', '_lbl_8C112B80']]);
-INLINE_ASM(_func_8C112B18, 0x16, "asm/nonmatching/./split5/_func_8C112B18.src");
+// MERGE_LIST([['_fvwork', '_lbl_8C112B78'], ['_lbl_8C13BC94', '_lbl_8C112B7C'], ['_lbl_8C103944', '_lbl_8C112B84'], ['_lbl_8C1038F2', '_lbl_8C112B80']]);
+INLINE_ASM(_PushPalletBuffer, 0x16, "asm/nonmatching/./split5/_PushPalletBuffer.src");
 
 // MERGE_LIST([['_palbuf', '_lbl_8C112B88'], ['_lbl_8C32F200', '_lbl_8C112B8C'], ["h'7C400400", 1024], ['_njMemCopy4', '_lbl_8C112B90'], ['_njSetPaletteMode', '_lbl_8C112B94']]);
-INLINE_ASM(_func_8C112B2E, 0x14, "asm/nonmatching/./split5/_func_8C112B2E.src");
+INLINE_ASM(_PopPalletBuffer, 0x14, "asm/nonmatching/./split5/_PopPalletBuffer.src");
 
 // MERGE_LIST([['_palbuf', '_lbl_8C112B88'], ['_lbl_8C32F200', '_lbl_8C112B8C'], ["h'7C400400", 1024], ['_njMemCopy4', '_lbl_8C112B90'], ['_njSetPaletteMode', '_lbl_8C112B94']]);
-INLINE_ASM(_func_8C112B42, 0x62, "asm/nonmatching/./split5/_func_8C112B42.src");
+INLINE_ASM(_SbsTextureInit, 0x62, "asm/nonmatching/./split5/_SbsTextureInit.src");
 
-INLINE_ASM(_func_8C112BA4, 0x276, "asm/nonmatching/./split5/_func_8C112BA4.src");
+INLINE_ASM(_PulseInit, 0x276, "asm/nonmatching/./split5/_PulseInit.src");
 
-INLINE_ASM(_func_8C112E1A, 0x1ba, "asm/nonmatching/./split5/_func_8C112E1A.src");
+INLINE_ASM(_PulseMain, 0x1ba, "asm/nonmatching/./split5/_PulseMain.src");
 
 // MERGE_LIST([["h'00000114", 276], ["h'434E0000", '_lbl_8C11303C'], ['_lbl_8C327C88', '_lbl_8C113040'], ['_lbl_8C16E97C', '_lbl_8C113044'], ["h'43280000", '_lbl_8C113048'], ["h'43040000", '_lbl_8C11304C'], ["h'42980000", '_lbl_8C113050'], ["h'43680000", '_lbl_8C113054'], ["h'FF000000", '_lbl_8C113058'], ["h'C1B80000", '_lbl_8C11305C']]);
 INLINE_ASM(_func_8C112FD4, 0x300, "asm/nonmatching/./split5/_func_8C112FD4.src");
@@ -266,17 +266,17 @@ INLINE_ASM(_func_8C113790, 0x1b8, "asm/nonmatching/./split5/_func_8C113790.src")
 
 INLINE_ASM(_func_8C113948, 0x1f6, "asm/nonmatching/./split5/_func_8C113948.src");
 
-INLINE_ASM(_func_8C113B3E, 0xb6, "asm/nonmatching/./split5/_func_8C113B3E.src");
+INLINE_ASM(_MultiWindowBack, 0xb6, "asm/nonmatching/./split5/_MultiWindowBack.src");
 
 INLINE_ASM(_func_8C113BF4, 0x1be, "asm/nonmatching/./split5/_func_8C113BF4.src");
 
 // MERGE_LIST([["h'00C800FF", 255]]);
-INLINE_ASM(_func_8C113DB2, 0x1c8, "asm/nonmatching/./split5/_func_8C113DB2.src");
+INLINE_ASM(_KazariAnim, 0x1c8, "asm/nonmatching/./split5/_KazariAnim.src");
 
 // MERGE_LIST([["h'40800000", '_lbl_8C1140C0'], ['_lbl_8C16EB80', '_lbl_8C1140C4'], ['_lbl_8C16EB82', '_lbl_8C1140C8'], ["h'42800000", '_lbl_8C1140BC'], ['_lbl_8C16EB8A', '_lbl_8C1140B4'], ["h'C1A80000", '_lbl_8C1140B8']]);
 INLINE_ASM(_func_8C113F7A, 0xc0, "asm/nonmatching/./split5/_func_8C113F7A.src");
 
-// MERGE_LIST([['_lbl_8C327C40', '_lbl_8C1140CC'], ['_njSetTexture', '_lbl_8C1140D0'], ['_njSetTextureNum', '_lbl_8C1140D4'], ["h'80000000", '_lbl_8C1140D8'], ['_lbl_8C199168', '_lbl_8C1140DC']]);
+// MERGE_LIST([['_swork', '_lbl_8C1140CC'], ['_njSetTexture', '_lbl_8C1140D0'], ['_njSetTextureNum', '_lbl_8C1140D4'], ["h'80000000", '_lbl_8C1140D8'], ['_lbl_8C199168', '_lbl_8C1140DC']]);
 INLINE_ASM(_func_8C11403A, 0x4, "asm/nonmatching/./split5/_func_8C11403A.src");
 
 INLINE_ASM(_func_8C11403E, 0x1e, "asm/nonmatching/./split5/_func_8C11403E.src");
@@ -287,10 +287,10 @@ INLINE_ASM(_func_8C11405C, 0x16a, "asm/nonmatching/./split5/_func_8C11405C.src")
 // MERGE_LIST([["h'437F0000", '_lbl_8C1141E0'], ["h'43F00000", '_lbl_8C1141E4'], ["h'44200000", '_lbl_8C1141E8'], ["h'4F000000", '_lbl_8C1141EC'], ["h'BFC00000", '_lbl_8C1141F0'], ['_lbl_8C199168', '_lbl_8C1141F4']]);
 INLINE_ASM(_func_8C1141C6, 0x18, "asm/nonmatching/./split5/_func_8C1141C6.src");
 
-// MERGE_LIST([['_lbl_8C327C40', '_lbl_8C1141F8'], ["h'0000FFBF", '_lbl_8C114200'], ['_SoftResetFlag', '_lbl_8C1141FC']]);
+// MERGE_LIST([['_swork', '_lbl_8C1141F8'], ["h'0000FFBF", '_lbl_8C114200'], ['_SoftResetFlag', '_lbl_8C1141FC']]);
 INLINE_ASM(_func_8C1141DE, 0x7b2, "asm/nonmatching/./split5/_func_8C1141DE.src");
 
-INLINE_ASM(_func_8C114990, 0xb8, "asm/nonmatching/./split5/_func_8C114990.src");
+INLINE_ASM(_Model_Read_Start, 0xb8, "asm/nonmatching/./split5/_Model_Read_Start.src");
 
 INLINE_ASM(_Model_Read_Set, 0x1ac, "asm/nonmatching/./split5/_Model_Read_Set.src");
 
@@ -298,11 +298,11 @@ INLINE_ASM(_Model_Read_Set, 0x1ac, "asm/nonmatching/./split5/_Model_Read_Set.src
 INLINE_ASM(_func_8C114BF4, 0x5a, "asm/nonmatching/./split5/_func_8C114BF4.src");
 
 // MERGE_LIST([['_lbl_8C327D6C', '_lbl_8C114CD0'], ['_njUnitMatrix', '_lbl_8C114CD4'], ["h'008800B0", 176], ["h'00980088", 136], ["h'41400000", '_lbl_8C114CDC'], ["h'41A00000", '_lbl_8C114CD8']]);
-INLINE_ASM(_func_8C114C4E, 0xaa, "asm/nonmatching/./split5/_func_8C114C4E.src");
+INLINE_ASM(_CameraSet, 0xaa, "asm/nonmatching/./split5/_CameraSet.src");
 
-INLINE_ASM(_func_8C114CF8, 0x8c2, "asm/nonmatching/./split5/_func_8C114CF8.src");
+INLINE_ASM(_ItemView, 0x8c2, "asm/nonmatching/./split5/_ItemView.src");
 
-// MERGE_LIST([["h'40000094", 148], ["h'10004000", 16384], ["h'EFFF1000", 4096], ["h'FDFFEFFF", 61439], ["h'0000FDFF", 65023], ['_lbl_8C327C40', '_lbl_8C11560C'], ['_lbl_8C13C3E0', '_lbl_8C115610'], ['_sys', '_lbl_8C115614'], ["h'000289C8", '_lbl_8C115618'], ['_lbl_8C13C9AF', '_lbl_8C11561C']]);
+// MERGE_LIST([["h'40000094", 148], ["h'10004000", 16384], ["h'EFFF1000", 4096], ["h'FDFFEFFF", 61439], ["h'0000FDFF", 65023], ['_swork', '_lbl_8C11560C'], ['_lbl_8C13C3E0', '_lbl_8C115610'], ['_sys', '_lbl_8C115614'], ["h'000289C8", '_lbl_8C115618'], ['_lbl_8C13C9AF', '_lbl_8C11561C']]);
 INLINE_ASM(_func_8C1155BA, 0x22, "asm/nonmatching/./split5/_func_8C1155BA.src");
 
 INLINE_ASM(_func_8C1155DC, 0xa0, "asm/nonmatching/./split5/_func_8C1155DC.src");
@@ -331,7 +331,7 @@ INLINE_ASM(_func_8C1159AA, 0x30, "asm/nonmatching/./split5/_func_8C1159AA.src");
 
 INLINE_ASM(_func_8C1159DA, 0x106, "asm/nonmatching/./split5/_func_8C1159DA.src");
 
-// MERGE_LIST([["h'0016000A", '_lbl_8C115B20'], ["h'71C7016C", 364], ["h'000C0005", '_lbl_8C115B08'], ['_lbl_8C1A0364', '_lbl_8C115B0C'], ["h'000E0005", '_lbl_8C115B10'], ['_lbl_8C1A081C', '_lbl_8C115B14'], ["h'00160008", '_lbl_8C115B18'], ["h'00160009", '_lbl_8C115B1C']]);
+// MERGE_LIST([["h'0016000A", '_lbl_8C115B20'], ["h'71C7016C", 364], ["h'000C0005", '_lbl_8C115B08'], ['_njPrintD', '_lbl_8C115B0C'], ["h'000E0005", '_lbl_8C115B10'], ['_lbl_8C1A081C', '_lbl_8C115B14'], ["h'00160008", '_lbl_8C115B18'], ["h'00160009", '_lbl_8C115B1C']]);
 INLINE_ASM(_func_8C115AE0, 0x6, "asm/nonmatching/./split5/_func_8C115AE0.src");
 
 // MERGE_LIST([["h'000071C7", 29127]]);
@@ -339,17 +339,17 @@ INLINE_ASM(_func_8C115AE6, 0x42, "asm/nonmatching/./split5/_func_8C115AE6.src");
 
 INLINE_ASM(_func_8C115B28, 0x280, "asm/nonmatching/./split5/_func_8C115B28.src");
 
-INLINE_ASM(_func_8C115DA8, 0x20, "asm/nonmatching/./split5/_func_8C115DA8.src");
+INLINE_ASM(_ControlFileView, 0x20, "asm/nonmatching/./split5/_ControlFileView.src");
 
-// MERGE_LIST([['_lbl_8C3281A4', '_lbl_8C115EB0'], ['_lbl_8C16ECBC', '_lbl_8C115EB4'], ['_lbl_8C1173F0', '_lbl_8C115EB8']]);
-INLINE_ASM(_func_8C115DC8, 0xc38, "asm/nonmatching/./split5/_func_8C115DC8.src");
+// MERGE_LIST([['_fvwork', '_lbl_8C115EB0'], ['_FileViewMode', '_lbl_8C115EB4'], ['_ReadFstx', '_lbl_8C115EB8']]);
+INLINE_ASM(_FileSelect, 0xc38, "asm/nonmatching/./split5/_FileSelect.src");
 
 // MERGE_LIST([["h'0100009C", 156]]);
 INLINE_ASM(_func_8C116A00, 0x138, "asm/nonmatching/./split5/_func_8C116A00.src");
 
 INLINE_ASM(_func_8C116B38, 0x27a, "asm/nonmatching/./split5/_func_8C116B38.src");
 
-INLINE_ASM(_func_8C116DB2, 0xea, "asm/nonmatching/./split5/_func_8C116DB2.src");
+INLINE_ASM(_FileGetWait, 0xea, "asm/nonmatching/./split5/_FileGetWait.src");
 
 INLINE_ASM(_func_8C116E9C, 0x2ae, "asm/nonmatching/./split5/_func_8C116E9C.src");
 
@@ -358,7 +358,7 @@ INLINE_ASM(_func_8C11714A, 0x18a, "asm/nonmatching/./split5/_func_8C11714A.src")
 
 INLINE_ASM(_func_8C1172D4, 0x11c, "asm/nonmatching/./split5/_func_8C1172D4.src");
 
-INLINE_ASM(_func_8C1173F0, 0x288, "asm/nonmatching/./split5/_func_8C1173F0.src");
+INLINE_ASM(_ReadFstx, 0x288, "asm/nonmatching/./split5/_ReadFstx.src");
 
 INLINE_ASM(_FileNumberSwitch, 0x230, "asm/nonmatching/./split5/_FileNumberSwitch.src");
 
@@ -383,7 +383,7 @@ INLINE_ASM(_func_8C117CF6, 0x2e8, "asm/nonmatching/./split5/_func_8C117CF6.src")
 // MERGE_LIST([["h'1E32234B", 9035], ["h'2239935E", 37726], ["h'80000103", '_lbl_8C118074'], ["h'FF0FFFFF", '_lbl_8C118078']]);
 INLINE_ASM(_func_8C117FDE, 0x4a, "asm/nonmatching/./split5/_func_8C117FDE.src");
 
-// MERGE_LIST([['_lbl_8C10744E', '_lbl_8C11807C'], ["h'010001A8", 424]]);
+// MERGE_LIST([['_SendSoundCommand', '_lbl_8C11807C'], ["h'010001A8", 424]]);
 INLINE_ASM(_func_8C118028, 0x18, "asm/nonmatching/./split5/_func_8C118028.src");
 
 // MERGE_LIST([['_lbl_8C13D624', '_lbl_8C118080'], ["h'010001A8", 424]]);
@@ -448,51 +448,51 @@ INLINE_ASM(_func_8C119862, 0x8a, "asm/nonmatching/./split5/_func_8C119862.src");
 // MERGE_LIST([['_njAddVector', '_lbl_8C119980'], ['_lbl_8C19D6D8', '_lbl_8C11998C'], ['__quick_odd_mvn', '_lbl_8C119970'], ['_lbl_8C19D688', '_lbl_8C119990'], ['_lbl_8C19D70A', '_lbl_8C119994'], ['_lbl_8C19D642', '_lbl_8C119998']]);
 INLINE_ASM(_func_8C1198EC, 0x7a, "asm/nonmatching/./split5/_func_8C1198EC.src");
 
-// MERGE_LIST([["h'00FF00FF", '_lbl_8C1199A0'], ["h'FF00FF00", '_lbl_8C1199A4'], ["h'FF000000", '_lbl_8C1199A8'], ['_lbl_8C17B714', '_lbl_8C1199AC'], ['_lbl_8C328464', '_lbl_8C1199B0'], ['_lbl_8C16ED00', '_lbl_8C1199B4'], ['_lbl_8C16ECF4', '_lbl_8C1199B8'], ['_lbl_8C199168', '_lbl_8C1199BC'], ["h'43800000", '_lbl_8C11999C']]);
+// MERGE_LIST([["h'00FF00FF", '_lbl_8C1199A0'], ["h'FF00FF00", '_lbl_8C1199A4'], ["h'FF000000", '_lbl_8C1199A8'], ['_njColorBlendingMode', '_lbl_8C1199AC'], ['_lbl_8C328464', '_lbl_8C1199B0'], ['_lbl_8C16ED00', '_lbl_8C1199B4'], ['_lbl_8C16ECF4', '_lbl_8C1199B8'], ['_lbl_8C199168', '_lbl_8C1199BC'], ["h'43800000", '_lbl_8C11999C']]);
 INLINE_ASM(_func_8C119966, 0x106, "asm/nonmatching/./split5/_func_8C119966.src");
 
 // MERGE_LIST([["h'019801A0", 416], ["h'D211354C", 13644], ["h'01940198", 408], ["h'019C0194", 404], ["h'01A4019C", 412], ['_lbl_8C13D650', '_lbl_8C119A8C'], ["h'312CD13E", 53566], ['_CallSystemSe', '_lbl_8C119A90'], ["h'03162149", 8521], ["h'D83C320C", 12812], ['_StartVibrationEx', '_lbl_8C119A94']]);
 INLINE_ASM(_func_8C119A6C, 0x8c, "asm/nonmatching/./split5/_func_8C119A6C.src");
 
-INLINE_ASM(_func_8C119AF8, 0x2d2, "asm/nonmatching/./split5/_func_8C119AF8.src");
+INLINE_ASM(_bhInitMap, 0x2d2, "asm/nonmatching/./split5/_bhInitMap.src");
 
-// MERGE_LIST([['_lbl_8C11B37C', '_lbl_8C119E00'], ['_lbl_8C19D620', '_lbl_8C119E04'], ['_CallSystemSe', '_lbl_8C119E08'], ['_lbl_8C12979C', '_lbl_8C119DF8'], ["h'0540053C", 1340], ["h'05440540", 1344], ["h'05480544", 1348], ["h'01B00548", 1352], ["h'02CC01B0", 432], ["h'02C002CC", 716], ["h'02D002C0", 704], ['_bhGetFreeMemory', '_lbl_8C119DFC'], ["h'02D402D0", 720], ["h'A6AC02D4", 724], ["h'0002A6AC", '_lbl_8C119DE0'], ["h'0002A6B0", '_lbl_8C119DE4'], ["h'0002A6B4", '_lbl_8C119DE8'], ["h'0002A6B8", '_lbl_8C119DEC'], ['_rom', '_lbl_8C119DF0'], ["h'0001B17C", '_lbl_8C119DF4']]);
+// MERGE_LIST([['_MapFuncInit', '_lbl_8C119E00'], ['_njCnkSetEasyMultiLight', '_lbl_8C119E04'], ['_CallSystemSe', '_lbl_8C119E08'], ['_lbl_8C12979C', '_lbl_8C119DF8'], ["h'0540053C", 1340], ["h'05440540", 1344], ["h'05480544", 1348], ["h'01B00548", 1352], ["h'02CC01B0", 432], ["h'02C002CC", 716], ["h'02D002C0", 704], ['_bhGetFreeMemory', '_lbl_8C119DFC'], ["h'02D402D0", 720], ["h'A6AC02D4", 724], ["h'0002A6AC", '_lbl_8C119DE0'], ["h'0002A6B0", '_lbl_8C119DE4'], ["h'0002A6B4", '_lbl_8C119DE8'], ["h'0002A6B8", '_lbl_8C119DEC'], ['_rom', '_lbl_8C119DF0'], ["h'0001B17C", '_lbl_8C119DF4']]);
 INLINE_ASM(_func_8C119DCA, 0x4, "asm/nonmatching/./split5/_func_8C119DCA.src");
 
 INLINE_ASM(_func_8C119DCE, 0x10a4, "asm/nonmatching/./split5/_func_8C119DCE.src");
 
-// MERGE_LIST([['_lbl_8C195858', '_lbl_8C11AEF0'], ['_njControl3D', '_lbl_8C11AEF4']]);
+// MERGE_LIST([['_njPopMatrixEx', '_lbl_8C11AEF0'], ['_njControl3D', '_lbl_8C11AEF4']]);
 INLINE_ASM(_func_8C11AE72, 0x34, "asm/nonmatching/./split5/_func_8C11AE72.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11AEF8'], ["h'00008000", '_lbl_8C11AEFC'], ["h'0000029C", 668], ["h'029C4000", 16384]]);
+// MERGE_LIST([['_mwP', '_lbl_8C11AEF8'], ["h'00008000", '_lbl_8C11AEFC'], ["h'0000029C", 668], ["h'029C4000", 16384]]);
 INLINE_ASM(_func_8C11AEA6, 0x36a, "asm/nonmatching/./split5/_func_8C11AEA6.src");
 
-// MERGE_LIST([['_lbl_8C17DF78', '_lbl_8C11B27C'], ['_lbl_8C199884', '_lbl_8C11B280'], ["h'000002D4", 724], ["h'3B808081", '_lbl_8C11B278']]);
+// MERGE_LIST([['_njSetConstantMaterial', '_lbl_8C11B27C'], ['_njDrawSprite2D', '_lbl_8C11B280'], ["h'000002D4", 724], ["h'3B808081", '_lbl_8C11B278']]);
 INLINE_ASM(_func_8C11B210, 0x78, "asm/nonmatching/./split5/_func_8C11B210.src");
 
 INLINE_ASM(_func_8C11B288, 0xf4, "asm/nonmatching/./split5/_func_8C11B288.src");
 
-// MERGE_LIST([['_njUnitMatrix', '_lbl_8C11B3E0'], ['_lbl_8C195858', '_lbl_8C11B400'], ['_lbl_8C132ED8', '_lbl_8C11B3E4'], ['_njGetMatrix', '_lbl_8C11B3F8'], ["h'47800000", '_lbl_8C11B3E8'], ["h'40C90FD8", '_lbl_8C11B3EC'], ['_lbl_8C132E88', '_lbl_8C11B3FC'], ['_njTranslate', '_lbl_8C11B3F0'], ['_njRotateXYZ', '_lbl_8C11B3F4'], ['_lcmat', '_lbl_8C11B3D8'], ['_lbl_8C195898', '_lbl_8C11B3DC']]);
-INLINE_ASM(_func_8C11B37C, 0x90, "asm/nonmatching/./split5/_func_8C11B37C.src");
+// MERGE_LIST([['_njUnitMatrix', '_lbl_8C11B3E0'], ['_njPopMatrixEx', '_lbl_8C11B400'], ['_atan2f', '_lbl_8C11B3E4'], ['_njGetMatrix', '_lbl_8C11B3F8'], ["h'47800000", '_lbl_8C11B3E8'], ["h'40C90FD8", '_lbl_8C11B3EC'], ['_asinf', '_lbl_8C11B3FC'], ['_njTranslate', '_lbl_8C11B3F0'], ['_njRotateXYZ', '_lbl_8C11B3F4'], ['_lcmat', '_lbl_8C11B3D8'], ['_njPushMatrixEx', '_lbl_8C11B3DC']]);
+INLINE_ASM(_MapFuncInit, 0x90, "asm/nonmatching/./split5/_MapFuncInit.src");
 
 INLINE_ASM(_func_8C11B40C, 0x58, "asm/nonmatching/./split5/_func_8C11B40C.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11B4F8'], ["h'05040508", 1288], ["h'02980504", 1284]]);
+// MERGE_LIST([['_mwP', '_lbl_8C11B4F8'], ["h'05040508", 1288], ["h'02980504", 1284]]);
 INLINE_ASM(_func_8C11B464, 0x32, "asm/nonmatching/./split5/_func_8C11B464.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11B4F8'], ["h'05040508", 1288]]);
+// MERGE_LIST([['_mwP', '_lbl_8C11B4F8'], ["h'05040508", 1288]]);
 INLINE_ASM(_func_8C11B496, 0x38, "asm/nonmatching/./split5/_func_8C11B496.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11B4F8'], ["h'02980504", 1284]]);
+// MERGE_LIST([['_mwP', '_lbl_8C11B4F8'], ["h'02980504", 1284]]);
 INLINE_ASM(_func_8C11B4CE, 0x7a, "asm/nonmatching/./split5/_func_8C11B4CE.src");
 
 // MERGE_LIST([["h'02A80588", 1416], ["h'01000298", 664], ["h'05880100", 256]]);
 INLINE_ASM(_func_8C11B548, 0x22, "asm/nonmatching/./split5/_func_8C11B548.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11B620'], ["h'02A002A8", 680], ["h'02B002A0", 672], ["h'ED0402B0", 688]]);
+// MERGE_LIST([['_mwP', '_lbl_8C11B620'], ["h'02A002A8", 680], ["h'02B002A0", 672], ["h'ED0402B0", 688]]);
 INLINE_ASM(_func_8C11B56A, 0x54, "asm/nonmatching/./split5/_func_8C11B56A.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11B620'], ['__quick_odd_mvn', '_lbl_8C11B628'], ['_lbl_8C13DB5C', '_lbl_8C11B624']]);
+// MERGE_LIST([['_mwP', '_lbl_8C11B620'], ['__quick_odd_mvn', '_lbl_8C11B628'], ['_lbl_8C13DB5C', '_lbl_8C11B624']]);
 INLINE_ASM(_func_8C11B5BE, 0x36, "asm/nonmatching/./split5/_func_8C11B5BE.src");
 
 INLINE_ASM(_func_8C11B5F4, 0x7c, "asm/nonmatching/./split5/_func_8C11B5F4.src");
@@ -506,7 +506,7 @@ INLINE_ASM(_func_8C11B866, 0x13c, "asm/nonmatching/./split5/_func_8C11B866.src")
 // MERGE_LIST([["h'76D4038E", 910], ['_lbl_8C1976D4', '_lbl_8C11BA4C'], ['__quick_odd_mvn', '_lbl_8C11BA50'], ["h'00008000", '_lbl_8C11BA54']]);
 INLINE_ASM(_func_8C11B9A2, 0x46, "asm/nonmatching/./split5/_func_8C11B9A2.src");
 
-// MERGE_LIST([['_lbl_8C11B9E8', '_lbl_8C11BA58'], ['_lbl_8C16ED04', '_lbl_8C11BA5C']]);
+// MERGE_LIST([['_lbl_8C11B9E8', '_lbl_8C11BA58'], ['_mwP', '_lbl_8C11BA5C']]);
 INLINE_ASM(_func_8C11B9E8, 0x22, "asm/nonmatching/./split5/_func_8C11B9E8.src");
 
 INLINE_ASM(_func_8C11BA0A, 0x14, "asm/nonmatching/./split5/_func_8C11BA0A.src");
@@ -517,30 +517,30 @@ INLINE_ASM(_func_8C11BA1E, 0x14, "asm/nonmatching/./split5/_func_8C11BA1E.src");
 // MERGE_LIST([['_sys', '_lbl_8C11BA60']]);
 INLINE_ASM(_func_8C11BA32, 0x56, "asm/nonmatching/./split5/_func_8C11BA32.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11BB50'], ['_lbl_8C119E7C', '_lbl_8C11BB54']]);
+// MERGE_LIST([['_mwP', '_lbl_8C11BB50'], ['_lbl_8C119E7C', '_lbl_8C11BB54']]);
 INLINE_ASM(_func_8C11BA88, 0xdc, "asm/nonmatching/./split5/_func_8C11BA88.src");
 
 INLINE_ASM(_func_8C11BB64, 0x230, "asm/nonmatching/./split5/_func_8C11BB64.src");
 
 INLINE_ASM(_func_8C11BD94, 0x212, "asm/nonmatching/./split5/_func_8C11BD94.src");
 
-// MERGE_LIST([['_lbl_8C132B0C', '_lbl_8C11BFA8'], ["h'41100000", '_lbl_8C11BFAC'], ["h'40400000", '_lbl_8C11BFB0'], ['_lbl_8C328A58', '_lbl_8C11BFB4'], ['_lbl_8C328A4C', '_lbl_8C11BFB8'], ["h'42C80000", '_lbl_8C11BFBC']]);
+// MERGE_LIST([['__modls', '_lbl_8C11BFA8'], ["h'41100000", '_lbl_8C11BFAC'], ["h'40400000", '_lbl_8C11BFB0'], ['_lbl_8C328A58', '_lbl_8C11BFB4'], ['_lbl_8C328A4C', '_lbl_8C11BFB8'], ["h'42C80000", '_lbl_8C11BFBC']]);
 INLINE_ASM(_func_8C11BFA6, 0x244, "asm/nonmatching/./split5/_func_8C11BFA6.src");
 
-// MERGE_LIST([['_lbl_8C328A5C', '_lbl_8C11C200'], ["h'42C80000", '_lbl_8C11C204'], ['_lbl_8C132B0C', '_lbl_8C11C1EC'], ["h'41100000", '_lbl_8C11C1F0'], ["h'40400000", '_lbl_8C11C1F4'], ["h'3F000000", '_lbl_8C11C1F8'], ['_lbl_8C328A68', '_lbl_8C11C1FC']]);
+// MERGE_LIST([['_lbl_8C328A5C', '_lbl_8C11C200'], ["h'42C80000", '_lbl_8C11C204'], ['__modls', '_lbl_8C11C1EC'], ["h'41100000", '_lbl_8C11C1F0'], ["h'40400000", '_lbl_8C11C1F4'], ["h'3F000000", '_lbl_8C11C1F8'], ['_lbl_8C328A68', '_lbl_8C11C1FC']]);
 INLINE_ASM(_func_8C11C1EA, 0x106, "asm/nonmatching/./split5/_func_8C11C1EA.src");
 
-// MERGE_LIST([["h'3F9645A2", '_lbl_8C11C380'], ["h'42C80000", '_lbl_8C11C384'], ["h'41000000", '_lbl_8C11C388'], ['_lbl_8C11B13A', '_lbl_8C11C38C'], ["h'0590015C", 348], ["h'C0000000", '_lbl_8C11C390'], ["h'40A00000", '_lbl_8C11C374'], ["h'C1000000", '_lbl_8C11C394'], ['_lbl_8C16ED04', '_lbl_8C11C378'], ['_lbl_8C36045C', '_lbl_8C11C37C']]);
+// MERGE_LIST([["h'3F9645A2", '_lbl_8C11C380'], ["h'42C80000", '_lbl_8C11C384'], ["h'41000000", '_lbl_8C11C388'], ['_lbl_8C11B13A', '_lbl_8C11C38C'], ["h'0590015C", 348], ["h'C0000000", '_lbl_8C11C390'], ["h'40A00000", '_lbl_8C11C374'], ["h'C1000000", '_lbl_8C11C394'], ['_mwP', '_lbl_8C11C378'], ['__nj_screen_', '_lbl_8C11C37C']]);
 INLINE_ASM(_func_8C11C2F0, 0x30, "asm/nonmatching/./split5/_func_8C11C2F0.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11C378'], ["h'00000584", 1412], ["h'05840590", 1424], ['_bhGetFreeMemory', '_lbl_8C11C398']]);
+// MERGE_LIST([['_mwP', '_lbl_8C11C378'], ["h'00000584", 1412], ["h'05840590", 1424], ['_bhGetFreeMemory', '_lbl_8C11C398']]);
 INLINE_ASM(_func_8C11C320, 0x84, "asm/nonmatching/./split5/_func_8C11C320.src");
 
 INLINE_ASM(_func_8C11C3A4, 0x130, "asm/nonmatching/./split5/_func_8C11C3A4.src");
 
 INLINE_ASM(_func_8C11C4D4, 0xac, "asm/nonmatching/./split5/_func_8C11C4D4.src");
 
-// MERGE_LIST([['_lbl_8C16ED04', '_lbl_8C11C628'], ["h'00000584", 1412], ["h'497423F0", '_lbl_8C11C62C']]);
+// MERGE_LIST([['_mwP', '_lbl_8C11C628'], ["h'00000584", 1412], ["h'497423F0", '_lbl_8C11C62C']]);
 INLINE_ASM(_func_8C11C580, 0x28, "asm/nonmatching/./split5/_func_8C11C580.src");
 
 // MERGE_LIST([['_lbl_8C16ED08', '_lbl_8C11C640'], ['_lbl_8C198774', '_lbl_8C11C644'], ['_lbl_8C328A74', '_lbl_8C11C630'], ['_lbl_8C328A7C', '_lbl_8C11C634'], ['_lbl_8C328A6C', '_lbl_8C11C638'], ['_lbl_8C16ED14', '_lbl_8C11C63C']]);
@@ -564,7 +564,7 @@ INLINE_ASM(_func_8C11CAFC, 0x35c, "asm/nonmatching/./split5/_func_8C11CAFC.src")
 // MERGE_LIST([["h'43A00000", '_lbl_8C11CE80'], ["h'00014000", '_lbl_8C11CE70'], ['_lbl_8C13DCFC', '_lbl_8C11CE74'], ['_lbl_8C13DD04', '_lbl_8C11CE78'], ["h'43700000", '_lbl_8C11CE7C']]);
 INLINE_ASM(_func_8C11CE58, 0xea, "asm/nonmatching/./split5/_func_8C11CE58.src");
 
-// MERGE_LIST([["h'3F9645A2", '_lbl_8C11CFE0'], ['_njScale', '_lbl_8C11D000'], ["h'C3A00000", '_lbl_8C11CFE4'], ['_njRotateY', '_lbl_8C11D004'], ["h'43700000", '_lbl_8C11CFE8'], ["h'05D005B0", 1456], ['_lbl_8C13DD70', '_lbl_8C11D008'], ['_lbl_8C195898', '_lbl_8C11CFEC'], ['_njRotateX', '_lbl_8C11CFF8'], ['_lbl_8C1959BC', '_lbl_8C11CFFC'], ['_lbl_8C1A0A40', '_lbl_8C11D00C'], ["h'44124000", '_lbl_8C11CFD0'], ['_njUnitMatrix', '_lbl_8C11CFF0'], ['_lbl_8C195858', '_lbl_8C11D010'], ["h'42780000", '_lbl_8C11CFD4'], ["h'00008000", '_lbl_8C11CFF4'], ["h'C0800000", '_lbl_8C11CFD8'], ['_lbl_8C36045C', '_lbl_8C11CFDC']]);
+// MERGE_LIST([["h'3F9645A2", '_lbl_8C11CFE0'], ['_lbl_8C197128', '_lbl_8C11D000'], ["h'C3A00000", '_lbl_8C11CFE4'], ['_njRotateY', '_lbl_8C11D004'], ["h'43700000", '_lbl_8C11CFE8'], ["h'05D005B0", 1456], ['_lbl_8C13DD70', '_lbl_8C11D008'], ['_njPushMatrixEx', '_lbl_8C11CFEC'], ['_njRotateX', '_lbl_8C11CFF8'], ['_njTranslateEx', '_lbl_8C11CFFC'], ['_lbl_8C1A0A40', '_lbl_8C11D00C'], ["h'44124000", '_lbl_8C11CFD0'], ['_njUnitMatrix', '_lbl_8C11CFF0'], ['_njPopMatrixEx', '_lbl_8C11D010'], ["h'42780000", '_lbl_8C11CFD4'], ["h'00008000", '_lbl_8C11CFF4'], ["h'C0800000", '_lbl_8C11CFD8'], ['__nj_screen_', '_lbl_8C11CFDC']]);
 INLINE_ASM(_func_8C11CF42, 0x48, "asm/nonmatching/./split5/_func_8C11CF42.src");
 
 // MERGE_LIST([['_lbl_8C13DDB0', '_lbl_8C11D018'], ['_sys', '_lbl_8C11D014'], ['_lbl_8C11B13A', '_lbl_8C11D01C']]);
@@ -572,7 +572,7 @@ INLINE_ASM(_func_8C11CF8A, 0xce, "asm/nonmatching/./split5/_func_8C11CF8A.src");
 
 INLINE_ASM(_func_8C11D058, 0x1e, "asm/nonmatching/./split5/_func_8C11D058.src");
 
-// MERGE_LIST([["h'05C405D4", 1492], ["h'0A0005C4", 1476], ['_lbl_8C16ED04', '_lbl_8C11D114']]);
+// MERGE_LIST([["h'05C405D4", 1492], ["h'0A0005C4", 1476], ['_mwP', '_lbl_8C11D114']]);
 INLINE_ASM(_func_8C11D076, 0xa6, "asm/nonmatching/./split5/_func_8C11D076.src");
 
 INLINE_ASM(_func_8C11D11C, 0x60, "asm/nonmatching/./split5/_func_8C11D11C.src");
@@ -582,7 +582,7 @@ INLINE_ASM(_func_8C11D17C, 0xa8, "asm/nonmatching/./split5/_func_8C11D17C.src");
 
 INLINE_ASM(_func_8C11D224, 0x20, "asm/nonmatching/./split5/_func_8C11D224.src");
 
-INLINE_ASM(_func_8C11D244, 0x86, "asm/nonmatching/./split5/_func_8C11D244.src");
+INLINE_ASM(_bhSetMessage, 0x86, "asm/nonmatching/./split5/_bhSetMessage.src");
 
 // MERGE_LIST([["h'000289B4", '_lbl_8C11D360'], ["h'FFF723FF", '_lbl_8C11D364'], ["h'DFFFCFFF", '_lbl_8C11D368'], ["h'10000200", 512], ['_sys', '_lbl_8C11D350'], ['_rom', '_lbl_8C11D354'], ["h'000289B8", '_lbl_8C11D358'], ["h'0001B3E0", '_lbl_8C11D35C']]);
 INLINE_ASM(_bhControlMessage, 0x774, "asm/nonmatching/./split5/_bhControlMessage.src");
@@ -592,7 +592,7 @@ INLINE_ASM(_func_8C11DA3E, 0x192, "asm/nonmatching/./split5/_func_8C11DA3E.src")
 
 INLINE_ASM(_func_8C11DBD0, 0x116, "asm/nonmatching/./split5/_func_8C11DBD0.src");
 
-// MERGE_LIST([['_njSetTextureNum', '_lbl_8C11DD40'], ["h'00000144", 324], ["h'41E00000", '_lbl_8C11DD44'], ['_njTextureFilterMode', '_lbl_8C11DD28'], ['_lbl_8C132B0C', '_lbl_8C11DD48'], ['_lbl_8C17B714', '_lbl_8C11DD2C'], ["h'80000060", '_lbl_8C11DD4C'], ['_sys', '_lbl_8C11DD30'], ['_lbl_8C199168', '_lbl_8C11DD50'], ["h'0001ED0C", '_lbl_8C11DD34'], ['_njSetTexture', '_lbl_8C11DD38'], ['_lbl_8C132960', '_lbl_8C11DD3C']]);
+// MERGE_LIST([['_njSetTextureNum', '_lbl_8C11DD40'], ["h'00000144", 324], ["h'41E00000", '_lbl_8C11DD44'], ['_njTextureFilterMode', '_lbl_8C11DD28'], ['__modls', '_lbl_8C11DD48'], ['_njColorBlendingMode', '_lbl_8C11DD2C'], ["h'80000060", '_lbl_8C11DD4C'], ['_sys', '_lbl_8C11DD30'], ['_lbl_8C199168', '_lbl_8C11DD50'], ["h'0001ED0C", '_lbl_8C11DD34'], ['_njSetTexture', '_lbl_8C11DD38'], ['__divls', '_lbl_8C11DD3C']]);
 INLINE_ASM(_func_8C11DCE6, 0xd2, "asm/nonmatching/./split5/_func_8C11DCE6.src");
 
 // MERGE_LIST([["h'41600000", '_lbl_8C11DF08'], ["h'0000FF01", '_lbl_8C11DF0C'], ["h'0000FFFF", '_lbl_8C11DF10']]);
@@ -605,7 +605,7 @@ INLINE_ASM(_func_8C11E0FA, 0x2ee, "asm/nonmatching/./split5/_func_8C11E0FA.src")
 
 INLINE_ASM(_func_8C11E3E8, 0x268, "asm/nonmatching/./split5/_func_8C11E3E8.src");
 
-// MERGE_LIST([['_lbl_8C132B0C', '_lbl_8C11E66C'], ['_lbl_8C16ED60', '_lbl_8C11E678'], ['_lbl_8C132960', '_lbl_8C11E670'], ["h'41A00000", '_lbl_8C11E674']]);
+// MERGE_LIST([['__modls', '_lbl_8C11E66C'], ['_lbl_8C16ED60', '_lbl_8C11E678'], ['__divls', '_lbl_8C11E670'], ["h'41A00000", '_lbl_8C11E674']]);
 INLINE_ASM(_func_8C11E650, 0x30, "asm/nonmatching/./split5/_func_8C11E650.src");
 
 INLINE_ASM(_func_8C11E680, 0x14, "asm/nonmatching/./split5/_func_8C11E680.src");
@@ -634,53 +634,53 @@ INLINE_ASM(_func_8C11FD44, 0x4, "asm/nonmatching/./split5/_func_8C11FD44.src");
 
 INLINE_ASM(_func_8C11FD48, 0x1108, "asm/nonmatching/./split5/_func_8C11FD48.src");
 
-INLINE_ASM(_func_8C120E50, 0x14, "asm/nonmatching/./split5/_func_8C120E50.src");
+INLINE_ASM(_bhControlSpEvtComputer, 0x14, "asm/nonmatching/./split5/_bhControlSpEvtComputer.src");
 
-// MERGE_LIST([["h'0002A6CC", '_lbl_8C120E98'], ['_lbl_8C16F834', '_lbl_8C120E9C'], ['_sys', '_lbl_8C120E94']]);
+// MERGE_LIST([["h'0002A6CC", '_lbl_8C120E98'], ['_bhCtrSpEvtCom_mode0', '_lbl_8C120E9C'], ['_sys', '_lbl_8C120E94']]);
 INLINE_ASM(_func_8C120E64, 0x48, "asm/nonmatching/./split5/_func_8C120E64.src");
 
-INLINE_ASM(_func_8C120EAC, 0x1ac, "asm/nonmatching/./split5/_func_8C120EAC.src");
+INLINE_ASM(_bhInitSpEvtComputer, 0x1ac, "asm/nonmatching/./split5/_bhInitSpEvtComputer.src");
 
-INLINE_ASM(_func_8C121058, 0x626, "asm/nonmatching/./split5/_func_8C121058.src");
+INLINE_ASM(_bhMainSpEvtComputer, 0x626, "asm/nonmatching/./split5/_bhMainSpEvtComputer.src");
 
-// MERGE_LIST([["h'0002A6C8", '_lbl_8C12174C'], ['_lbl_8C122A64', '_lbl_8C121750'], ['_lbl_8C122B14', '_lbl_8C121754'], ['_lbl_8C122C4C', '_lbl_8C121758']]);
+// MERGE_LIST([["h'0002A6C8", '_lbl_8C12174C'], ['_bhCalcSpEvtComFade', '_lbl_8C121750'], ['_bhDrawSpEvtComFade', '_lbl_8C121754'], ['_bhDrawSpEvtBoxLine', '_lbl_8C121758']]);
 INLINE_ASM(_func_8C12167E, 0x12e, "asm/nonmatching/./split5/_func_8C12167E.src");
 
-INLINE_ASM(_func_8C1217AC, 0x8c4, "asm/nonmatching/./split5/_func_8C1217AC.src");
+INLINE_ASM(_bhEntrySpEvtComputer, 0x8c4, "asm/nonmatching/./split5/_bhEntrySpEvtComputer.src");
 
-INLINE_ASM(_func_8C122070, 0x3ec, "asm/nonmatching/./split5/_func_8C122070.src");
+INLINE_ASM(_bhDrawSpEvtComputer, 0x3ec, "asm/nonmatching/./split5/_bhDrawSpEvtComputer.src");
 
 // MERGE_LIST([["h'5D505D4C", 23884], ["h'01B25D50", 23888], ["h'010001B2", 434], ['_sys', '_lbl_8C12248C'], ["h'0002A6C8", '_lbl_8C122490'], ["h'BF666666", '_lbl_8C122494'], ["h'42880000", '_lbl_8C122498'], ['_bhDispMessage', '_lbl_8C12249C']]);
 INLINE_ASM(_func_8C12245C, 0xee, "asm/nonmatching/./split5/_func_8C12245C.src");
 
-// MERGE_LIST([["h'43980000", '_lbl_8C122580'], ["h'43E40000", '_lbl_8C1225A0'], ['_lbl_8C132960', '_lbl_8C122584'], ["h'43D80000", '_lbl_8C122598'], ["h'43BE0000", '_lbl_8C122588'], ['_lbl_8C132B0C', '_lbl_8C12258C'], ["h'43C80000", '_lbl_8C122590'], ["h'43D00000", '_lbl_8C122594'], ['_lbl_8C1780EA', '_lbl_8C122578'], ["h'43DC0000", '_lbl_8C12259C'], ["h'43B60000", '_lbl_8C12257C']]);
+// MERGE_LIST([["h'43980000", '_lbl_8C122580'], ["h'43E40000", '_lbl_8C1225A0'], ['__divls', '_lbl_8C122584'], ["h'43D80000", '_lbl_8C122598'], ["h'43BE0000", '_lbl_8C122588'], ['__modls', '_lbl_8C12258C'], ["h'43C80000", '_lbl_8C122590'], ["h'43D00000", '_lbl_8C122594'], ['_lbl_8C1780EA', '_lbl_8C122578'], ["h'43DC0000", '_lbl_8C12259C'], ["h'43B60000", '_lbl_8C12257C']]);
 INLINE_ASM(_func_8C12254A, 0x10e, "asm/nonmatching/./split5/_func_8C12254A.src");
 
 INLINE_ASM(_func_8C122658, 0x184, "asm/nonmatching/./split5/_func_8C122658.src");
 
 INLINE_ASM(_func_8C1227DC, 0x25e, "asm/nonmatching/./split5/_func_8C1227DC.src");
 
-// MERGE_LIST([["h'43700000", '_lbl_8C122AF8'], ['_lbl_8C19FDE4', '_lbl_8C122AFC'], ["h'576C02D8", 728], ["h'5774576C", 22380], ["h'57765774", 22388], ["h'02DC5776", 22390], ["h'009802DC", 732], ["h'00FF0098", 152], ['_njSetTexture', '_lbl_8C122AE0'], ['_njCnkEasyDrawObject', '_lbl_8C122AE4'], ['_lbl_8C013B98', '_lbl_8C122AE8'], ["h'44200000", '_lbl_8C122AEC'], ["h'43F00000", '_lbl_8C122AF0'], ["h'43A00000", '_lbl_8C122AF4']]);
-INLINE_ASM(_func_8C122A3A, 0x2a, "asm/nonmatching/./split5/_func_8C122A3A.src");
+// MERGE_LIST([["h'43700000", '_lbl_8C122AF8'], ['_njSetScreen', '_lbl_8C122AFC'], ["h'576C02D8", 728], ["h'5774576C", 22380], ["h'57765774", 22388], ["h'02DC5776", 22390], ["h'009802DC", 732], ["h'00FF0098", 152], ['_njSetTexture', '_lbl_8C122AE0'], ['_njCnkEasyDrawObject', '_lbl_8C122AE4'], ['_npSkinConvert', '_lbl_8C122AE8'], ["h'44200000", '_lbl_8C122AEC'], ["h'43F00000", '_lbl_8C122AF0'], ["h'43A00000", '_lbl_8C122AF4']]);
+INLINE_ASM(_bhSetSpEvtComFade, 0x2a, "asm/nonmatching/./split5/_bhSetSpEvtComFade.src");
 
 // MERGE_LIST([['_sys', '_lbl_8C122B00'], ["h'0002A6C8", '_lbl_8C122B08'], ["h'0002A6D4", '_lbl_8C122B04']]);
-INLINE_ASM(_func_8C122A64, 0xb0, "asm/nonmatching/./split5/_func_8C122A64.src");
+INLINE_ASM(_bhCalcSpEvtComFade, 0xb0, "asm/nonmatching/./split5/_bhCalcSpEvtComFade.src");
 
-INLINE_ASM(_func_8C122B14, 0x80, "asm/nonmatching/./split5/_func_8C122B14.src");
+INLINE_ASM(_bhDrawSpEvtComFade, 0x80, "asm/nonmatching/./split5/_bhDrawSpEvtComFade.src");
 
 // MERGE_LIST([["h'43F00000", '_lbl_8C122C40'], ["h'BF4CCCCD", '_lbl_8C122C44'], ['_lbl_8C199168', '_lbl_8C122C48'], ['_sys', '_lbl_8C122C34'], ["h'0002A6D4", '_lbl_8C122C38'], ["h'44200000", '_lbl_8C122C3C']]);
-INLINE_ASM(_func_8C122B94, 0xb8, "asm/nonmatching/./split5/_func_8C122B94.src");
+INLINE_ASM(_bhEntrySpEvtBoxLine, 0xb8, "asm/nonmatching/./split5/_bhEntrySpEvtBoxLine.src");
 
-INLINE_ASM(_func_8C122C4C, 0x16c, "asm/nonmatching/./split5/_func_8C122C4C.src");
+INLINE_ASM(_bhDrawSpEvtBoxLine, 0x16c, "asm/nonmatching/./split5/_bhDrawSpEvtBoxLine.src");
 
 // MERGE_LIST([['_sys', '_lbl_8C122DE0'], ["h'0002A6D4", '_lbl_8C122DE4'], ["h'BF59999A", '_lbl_8C122DE8'], ['_lbl_8C199168', '_lbl_8C122DEC'], ["h'56544854", 18516], ["h'4A545654", 22100], ["h'00804A54", 19028], ["h'013F0080", 128]]);
-INLINE_ASM(_func_8C122DB8, 0x3c, "asm/nonmatching/./split5/_func_8C122DB8.src");
+INLINE_ASM(_bhClearComEvtText, 0x3c, "asm/nonmatching/./split5/_bhClearComEvtText.src");
 
 INLINE_ASM(_func_8C122DF4, 0xdc, "asm/nonmatching/./split5/_func_8C122DF4.src");
 
-INLINE_ASM(_func_8C122ED0, 0x602, "asm/nonmatching/./split5/_func_8C122ED0.src");
+INLINE_ASM(_bhControlComEvtScript, 0x602, "asm/nonmatching/./split5/_bhControlComEvtScript.src");
 
-INLINE_ASM(_func_8C1234D2, 0x47a, "asm/nonmatching/./split5/_func_8C1234D2.src");
+INLINE_ASM(_bhControlComEvtKeyboard, 0x47a, "asm/nonmatching/./split5/_bhControlComEvtKeyboard.src");
 
 INLINE_ASM(_CallPlayerDeadVoice, 0x14, "asm/nonmatching/./split5/_CallPlayerDeadVoice.src");
 
@@ -690,7 +690,7 @@ INLINE_ASM(_CallSystemVoice, 0x24, "asm/nonmatching/./split5/_CallSystemVoice.sr
 // MERGE_LIST([['_lbl_8C1683E0', '_lbl_8C1239F0'], ['_PlayVoiceEx2', '_lbl_8C1239F8']]);
 INLINE_ASM(_GetSamurai, 0x3a, "asm/nonmatching/./split5/_GetSamurai.src");
 
-// MERGE_LIST([['_lbl_8C132960', '_lbl_8C123A00'], ['_lbl_8C132B0C', '_lbl_8C1239FC']]);
+// MERGE_LIST([['__divls', '_lbl_8C123A00'], ['__modls', '_lbl_8C1239FC']]);
 INLINE_ASM(_InitAdvSystem, 0x112, "asm/nonmatching/./split5/_InitAdvSystem.src");
 
 // MERGE_LIST([['_AdvWork', '_lbl_8C123B40'], ['_lbl_8C1683E0', '_lbl_8C123B50']]);
@@ -762,7 +762,7 @@ INLINE_ASM(_AdvGetCancelButton, 0x22, "asm/nonmatching/./split5/_AdvGetCancelBut
 // MERGE_LIST([['_lbl_8C13E9B4', '_lbl_8C124130'], ['_sys', '_lbl_8C124138'], ['__quick_odd_mvn', '_lbl_8C124134']]);
 INLINE_ASM(_SetPvrInfo, 0xa2, "asm/nonmatching/./split5/_SetPvrInfo.src");
 
-// MERGE_LIST([['_lbl_8C13E9C0', '_lbl_8C124140'], ['_strncmp', '_lbl_8C124144'], ['_lbl_8C17D54C', '_lbl_8C124148'], ["h'06000500", 1280], ["h'07000600", 1536], ['_lbl_8C17D55A', '_lbl_8C12414C'], ["h'08000700", 1792], ["h'E9B40800", 2048], ["h'0000FF00", '_lbl_8C124150'], ["h'03FFFFFF", '_lbl_8C124154'], ["h'40000000", '_lbl_8C12413C']]);
+// MERGE_LIST([['_lbl_8C13E9C0', '_lbl_8C124140'], ['_strncmp', '_lbl_8C124144'], ['_njSetTextureInfo', '_lbl_8C124148'], ["h'06000500", 1280], ["h'07000600", 1536], ['_njSetTextureName', '_lbl_8C12414C'], ["h'08000700", 1792], ["h'E9B40800", 2048], ["h'0000FF00", '_lbl_8C124150'], ["h'03FFFFFF", '_lbl_8C124154'], ["h'40000000", '_lbl_8C12413C']]);
 INLINE_ASM(_TransPvpData, 0x9e, "asm/nonmatching/./split5/_TransPvpData.src");
 
 // MERGE_LIST([['_njSetPaletteData', '_lbl_8C1243B4'], ['_njSetPaletteMode', '_lbl_8C1243B0']]);
@@ -831,15 +831,15 @@ INLINE_ASM(_AdvGetCurrentPort, 0x38, "asm/nonmatching/./split5/_AdvGetCurrentPor
 
 INLINE_ASM(_func_8C124998, 0x54, "asm/nonmatching/./split5/_func_8C124998.src");
 
-// MERGE_LIST([["h'9214FF05", 65285], ['_lbl_8C179214', '_lbl_8C124A88'], ['_lbl_8C13E9D0', '_lbl_8C124A8C'], ['_lbl_8C179242', '_lbl_8C124A90'], ['_lbl_8C1331FC', '_lbl_8C124A94']]);
+// MERGE_LIST([["h'9214FF05", 65285], ['_buFindFirstFile', '_lbl_8C124A88'], ['_lbl_8C13E9D0', '_lbl_8C124A8C'], ['_buFindNextFile', '_lbl_8C124A90'], ['_strstr', '_lbl_8C124A94']]);
 INLINE_ASM(_CheckConnectVmDrive, 0x52, "asm/nonmatching/./split5/_CheckConnectVmDrive.src");
 
-// MERGE_LIST([['_lbl_8C132960', '_lbl_8C124A98'], ['_lbl_8C12F0A6', '_lbl_8C124AA4'], ['_lbl_8C132B0C', '_lbl_8C124A9C'], ['_lbl_8C1080FE', '_lbl_8C124AA0']]);
+// MERGE_LIST([['__divls', '_lbl_8C124A98'], ['_lbl_8C12F0A6', '_lbl_8C124AA4'], ['__modls', '_lbl_8C124A9C'], ['_lbl_8C1080FE', '_lbl_8C124AA0']]);
 INLINE_ASM(_FindFirstVmDrive, 0x48, "asm/nonmatching/./split5/_FindFirstVmDrive.src");
 
 INLINE_ASM(_func_8C124A86, 0x184, "asm/nonmatching/./split5/_func_8C124A86.src");
 
-// MERGE_LIST([["h'040000AD", 173], ['_lbl_8C1791E6', '_lbl_8C124CA4'], ['_lbl_8C12F2B2', '_lbl_8C124CA8'], ["h'00AD00AE", 174]]);
+// MERGE_LIST([["h'040000AD", 173], ['_buGetDiskFree', '_lbl_8C124CA4'], ['_lbl_8C12F2B2', '_lbl_8C124CA8'], ["h'00AD00AE", 174]]);
 INLINE_ASM(_AdvEasyDispMessage, 0x14c, "asm/nonmatching/./split5/_AdvEasyDispMessage.src");
 
 // MERGE_LIST([['_lbl_8C13DE2C', '_lbl_8C124E04'], ["h'43A00000", '_lbl_8C124E08'], ["h'41F00000", '_lbl_8C124E18'], ['_sys', '_lbl_8C124E0C'], ["h'0001B3E4", '_lbl_8C124E10'], ['_bhDispMessage', '_lbl_8C124E14'], ['_syFree', '_lbl_8C124E1C']]);
@@ -887,7 +887,7 @@ INLINE_ASM(_CheckStartButton, 0x58, "asm/nonmatching/./split5/_CheckStartButton.
 
 INLINE_ASM(_func_8C1260D8, 0x604, "asm/nonmatching/./split5/_func_8C1260D8.src");
 
-// MERGE_LIST([['_lbl_8C107C1C', '_lbl_8C126708'], ['_AdvEasyReleaseTexture', '_lbl_8C12670C'], ['_lbl_8C103F02', '_lbl_8C126710'], ["h'FFFDFFFF", '_lbl_8C126714'], ["h'009B00B0", 176], ["h'54C8009B", 155]]);
+// MERGE_LIST([['_StopVibrationEx', '_lbl_8C126708'], ['_AdvEasyReleaseTexture', '_lbl_8C12670C'], ['_lbl_8C103F02', '_lbl_8C126710'], ["h'FFFDFFFF", '_lbl_8C126714'], ["h'009B00B0", 176], ["h'54C8009B", 155]]);
 INLINE_ASM(_func_8C1266DC, 0x264, "asm/nonmatching/./split5/_func_8C1266DC.src");
 
 INLINE_ASM(_func_8C126940, 0x21c, "asm/nonmatching/./split5/_func_8C126940.src");
@@ -917,7 +917,7 @@ INLINE_ASM(_Adv_ChangeDiscScreen, 0x2fa, "asm/nonmatching/./split5/_Adv_ChangeDi
 // MERGE_LIST([["h'009E00A4", 164], ["h'0000009E", 158], ['_StopAdvScreenSaver', '_lbl_8C128D50'], ['_CheckAdvScreenSaverStopKey', '_lbl_8C128D54'], ['_AdvEasyReleaseTexture', '_lbl_8C128D58'], ['_AdvEasyReleaseAllTexture', '_lbl_8C128D5C'], ['_AllFreeAdvMemory', '_lbl_8C128D60'], ['_MountSoundAfs', '_lbl_8C128D64'], ["h'FFFDFFFF", '_lbl_8C128D68'], ["h'FFFEFFFF", '_lbl_8C128D6C']]);
 INLINE_ASM(_Adv_SoundMuseum, 0x4, "asm/nonmatching/./split5/_Adv_SoundMuseum.src");
 
-INLINE_ASM(_InitVibrationUnit, 0x70, "asm/nonmatching/./split5/_InitVibrationUnit.src");
+INLINE_ASM(_func_8C128D4A, 0x70, "asm/nonmatching/./split5/_func_8C128D4A.src");
 
 // MERGE_LIST([['_lbl_8C3291F8', '_lbl_8C128EB0'], ['_lbl_8C3291FC', '_lbl_8C128EBC'], ['_lbl_8C16FA44', '_lbl_8C128EB4'], ['_lbl_8C17A1D2', '_lbl_8C128EB8']]);
 INLINE_ASM(_func_8C128DBA, 0x32, "asm/nonmatching/./split5/_func_8C128DBA.src");
@@ -937,21 +937,21 @@ INLINE_ASM(_func_8C128DFE, 0x6, "asm/nonmatching/./split5/_func_8C128DFE.src");
 // MERGE_LIST([['_lbl_8C3291F8', '_lbl_8C128EB0']]);
 INLINE_ASM(_func_8C128E04, 0x58, "asm/nonmatching/./split5/_func_8C128E04.src");
 
-// MERGE_LIST([['_lbl_8C17A236', '_lbl_8C128EC8'], ['_lbl_8C132BD4', '_lbl_8C128EC4'], ['_lbl_8C3291FC', '_lbl_8C128EBC']]);
+// MERGE_LIST([['_lbl_8C17A236', '_lbl_8C128EC8'], ['__modlu', '_lbl_8C128EC4'], ['_lbl_8C3291FC', '_lbl_8C128EBC']]);
 INLINE_ASM(_func_8C128E5C, 0x8, "asm/nonmatching/./split5/_func_8C128E5C.src");
 
 INLINE_ASM(_func_8C128E64, 0x44, "asm/nonmatching/./split5/_func_8C128E64.src");
 
-// MERGE_LIST([['_lbl_8C17A264', '_lbl_8C128ECC'], ['_lbl_8C132BD4', '_lbl_8C128EC4'], ['_lbl_8C3291FC', '_lbl_8C128EBC']]);
+// MERGE_LIST([['_lbl_8C17A264', '_lbl_8C128ECC'], ['__modlu', '_lbl_8C128EC4'], ['_lbl_8C3291FC', '_lbl_8C128EBC']]);
 INLINE_ASM(_func_8C128EA8, 0x6, "asm/nonmatching/./split5/_func_8C128EA8.src");
 
 INLINE_ASM(_func_8C128EAE, 0x700, "asm/nonmatching/./split5/_func_8C128EAE.src");
 
-// MERGE_LIST([['_palbuf', '_lbl_8C1295B0'], ['_lbl_8C17A35C', '_lbl_8C1295B4'], ['_lbl_8C13EC34', '_lbl_8C1295B8'], ['_strncmp', '_lbl_8C1295BC'], ["h'03FFFFFF", '_lbl_8C1295C0'], ['_lbl_8C13EC3C', '_lbl_8C1295C4'], ['_lbl_8C329280', '_lbl_8C1295C8'], ['_lbl_8C17D54C', '_lbl_8C1295CC'], ["h'41000000", '_lbl_8C1295D0'], ['_lbl_8C17D55A', '_lbl_8C1295D4'], ['_lbl_8C16FA48', '_lbl_8C1295D8'], ['_njLoadTexture', '_lbl_8C1295DC'], ["h'41010000", '_lbl_8C1295E0']]);
+// MERGE_LIST([['_palbuf', '_lbl_8C1295B0'], ['_njMemCopy', '_lbl_8C1295B4'], ['_lbl_8C13EC34', '_lbl_8C1295B8'], ['_strncmp', '_lbl_8C1295BC'], ["h'03FFFFFF", '_lbl_8C1295C0'], ['_lbl_8C13EC3C', '_lbl_8C1295C4'], ['_lbl_8C329280', '_lbl_8C1295C8'], ['_njSetTextureInfo', '_lbl_8C1295CC'], ["h'41000000", '_lbl_8C1295D0'], ['_njSetTextureName', '_lbl_8C1295D4'], ['_lbl_8C16FA48', '_lbl_8C1295D8'], ['_njLoadTexture', '_lbl_8C1295DC'], ["h'41010000", '_lbl_8C1295E0']]);
 INLINE_ASM(_func_8C1295AE, 0x7e4, "asm/nonmatching/./split5/_func_8C1295AE.src");
 
 // MERGE_LIST([["h'02000168", 360], ["h'01580200", 512], ["h'04DC0158", 344], ["h'009004DC", 1244], ["h'01B00090", 144], ["h'0001B17C", '_lbl_8C129E40']]);
-INLINE_ASM(_func_8C129D92, 0x202, "asm/nonmatching/./split5/_func_8C129D92.src");
+INLINE_ASM(_bhPopAllTexture, 0x202, "asm/nonmatching/./split5/_bhPopAllTexture.src");
 
 // MERGE_LIST([["h'02000168", 360], ["h'01580200", 512], ["h'04DC0158", 344], ["h'009004DC", 1244], ["h'04000090", 144], ["h'00000400", 1024], ['_lbl_8C32F200', '_lbl_8C12A068'], ['_njSetPaletteData', '_lbl_8C12A06C']]);
 INLINE_ASM(_bhGarbageTexture, 0x4a, "asm/nonmatching/./split5/_bhGarbageTexture.src");
@@ -959,7 +959,7 @@ INLINE_ASM(_bhGarbageTexture, 0x4a, "asm/nonmatching/./split5/_bhGarbageTexture.
 // MERGE_LIST([["h'0002196C", '_lbl_8C12A080'], ['_njGarbageTexture', '_lbl_8C12A070'], ['_sys', '_lbl_8C12A074'], ["h'0001ED0C", '_lbl_8C12A078'], ["h'00010000", '_lbl_8C12A07C']]);
 INLINE_ASM(_func_8C129FDE, 0x56, "asm/nonmatching/./split5/_func_8C129FDE.src");
 
-// MERGE_LIST([['_lbl_8C360558', '_lbl_8C12A088'], ['_lbl_8C17D686', '_lbl_8C12A084']]);
+// MERGE_LIST([['__nj_tex_count', '_lbl_8C12A088'], ['_lbl_8C17D686', '_lbl_8C12A084']]);
 INLINE_ASM(_func_8C12A034, 0x26, "asm/nonmatching/./split5/_func_8C12A034.src");
 
 INLINE_ASM(_func_8C12A05A, 0x3ca, "asm/nonmatching/./split5/_func_8C12A05A.src");
@@ -982,7 +982,7 @@ INLINE_ASM(_func_8C12AFFE, 0x4, "asm/nonmatching/./split5/_func_8C12AFFE.src");
 
 INLINE_ASM(_func_8C12B002, 0x1e, "asm/nonmatching/./split5/_func_8C12B002.src");
 
-// MERGE_LIST([['_lbl_8C132B0C', '_lbl_8C12B0B8'], ["h'FD440200", 512], ['_lbl_8C12F120', '_lbl_8C12B0B4']]);
+// MERGE_LIST([['__modls', '_lbl_8C12B0B8'], ["h'FD440200", 512], ['_lbl_8C12F120', '_lbl_8C12B0B4']]);
 INLINE_ASM(_func_8C12B020, 0x1b0, "asm/nonmatching/./split5/_func_8C12B020.src");
 
 INLINE_ASM(_func_8C12B1D0, 0x338, "asm/nonmatching/./split5/_func_8C12B1D0.src");
@@ -1020,7 +1020,7 @@ INLINE_ASM(_func_8C12C43E, 0x138, "asm/nonmatching/./split5/_func_8C12C43E.src")
 // MERGE_LIST([["h'E0400236", 566], ["h'0000FF20", 65312], ["h'31EC52ED", 21229]]);
 INLINE_ASM(_func_8C12C576, 0x14, "asm/nonmatching/./split5/_func_8C12C576.src");
 
-// MERGE_LIST([['_lbl_8C179878', '_lbl_8C12C658']]);
+// MERGE_LIST([['_buLoadFileEx', '_lbl_8C12C658']]);
 INLINE_ASM(_func_8C12C58A, 0x14a, "asm/nonmatching/./split5/_func_8C12C58A.src");
 
 // MERGE_LIST([["h'FFFDFFFF", '_lbl_8C12C738'], ["h'FFFEFFFF", '_lbl_8C12C73C']]);
@@ -1060,25 +1060,25 @@ INLINE_ASM(_func_8C12F05C, 0x1c, "asm/nonmatching/./split5/_func_8C12F05C.src");
 
 INLINE_ASM(_BupInit, 0x1a, "asm/nonmatching/./split5/_BupInit.src");
 
-// MERGE_LIST([['_lbl_8C329578', '_lbl_8C12F1A4'], ['_memset', '_lbl_8C12F1A8'], ['_lbl_8C12F406', '_lbl_8C12F1AC'], ['_buInit', '_lbl_8C12F1B0'], ["h'00FF0300", 768], ["h'028000FF", 255]]);
+// MERGE_LIST([['_gBupInfo', '_lbl_8C12F1A4'], ['_memset', '_lbl_8C12F1A8'], ['_BupInitCallback', '_lbl_8C12F1AC'], ['_buInit', '_lbl_8C12F1B0'], ["h'00FF0300", 768], ["h'028000FF", 255]]);
 INLINE_ASM(_BupExit, 0x14, "asm/nonmatching/./split5/_BupExit.src");
 
 // MERGE_LIST([['_buExit', '_lbl_8C12F1B4']]);
 INLINE_ASM(_func_8C12F0A6, 0x14, "asm/nonmatching/./split5/_func_8C12F0A6.src");
 
-// MERGE_LIST([['_lbl_8C329578', '_lbl_8C12F1A4']]);
+// MERGE_LIST([['_gBupInfo', '_lbl_8C12F1A4']]);
 INLINE_ASM(_func_8C12F0BA, 0x12, "asm/nonmatching/./split5/_func_8C12F0BA.src");
 
-// MERGE_LIST([['_lbl_8C1790F2', '_lbl_8C12F1B8']]);
+// MERGE_LIST([['_buIsFormat', '_lbl_8C12F1B8']]);
 INLINE_ASM(_func_8C12F0CC, 0x10, "asm/nonmatching/./split5/_func_8C12F0CC.src");
 
-// MERGE_LIST([['_lbl_8C1791E6', '_lbl_8C12F1BC']]);
+// MERGE_LIST([['_buGetDiskFree', '_lbl_8C12F1BC']]);
 INLINE_ASM(_func_8C12F0DC, 0x10, "asm/nonmatching/./split5/_func_8C12F0DC.src");
 
-// MERGE_LIST([['_lbl_8C1796D0', '_lbl_8C12F1C0']]);
+// MERGE_LIST([['_buGetFileSize', '_lbl_8C12F1C0']]);
 INLINE_ASM(_func_8C12F0EC, 0x6, "asm/nonmatching/./split5/_func_8C12F0EC.src");
 
-// MERGE_LIST([['_lbl_8C179764', '_lbl_8C12F1C4']]);
+// MERGE_LIST([['_buLoadFile', '_lbl_8C12F1C4']]);
 INLINE_ASM(_func_8C12F0F2, 0x12, "asm/nonmatching/./split5/_func_8C12F0F2.src");
 
 // MERGE_LIST([['_lbl_8C179BF4', '_lbl_8C12F1C8']]);
@@ -1101,28 +1101,28 @@ INLINE_ASM(_func_8C12F1E4, 0x40, "asm/nonmatching/./split5/_func_8C12F1E4.src");
 // MERGE_LIST([['_lbl_8C179BF4', '_lbl_8C12F438']]);
 INLINE_ASM(_func_8C12F224, 0x2c, "asm/nonmatching/./split5/_func_8C12F224.src");
 
-// MERGE_LIST([['_lbl_8C13FF38', '_lbl_8C12F440'], ["h'80000000", '_lbl_8C12F43C'], ['_lbl_8C1797BC', '_lbl_8C12F444']]);
+// MERGE_LIST([['_lbl_8C13FF38', '_lbl_8C12F440'], ["h'80000000", '_lbl_8C12F43C'], ['_buSaveFile', '_lbl_8C12F444']]);
 INLINE_ASM(_func_8C12F250, 0x6, "asm/nonmatching/./split5/_func_8C12F250.src");
 
-// MERGE_LIST([['_lbl_8C1794EE', '_lbl_8C12F448']]);
+// MERGE_LIST([['_buDeleteFile', '_lbl_8C12F448']]);
 INLINE_ASM(_func_8C12F256, 0x5c, "asm/nonmatching/./split5/_func_8C12F256.src");
 
-// MERGE_LIST([['_syMalloc', '_lbl_8C12F450'], ['_lbl_8C329578', '_lbl_8C12F44C'], ['_lbl_8C1799B8', '_lbl_8C12F454']]);
+// MERGE_LIST([['_syMalloc', '_lbl_8C12F450'], ['_gBupInfo', '_lbl_8C12F44C'], ['_buMountDisk', '_lbl_8C12F454']]);
 INLINE_ASM(_func_8C12F2B2, 0x88, "asm/nonmatching/./split5/_func_8C12F2B2.src");
 
-// MERGE_LIST([['_syFree', '_lbl_8C12F460'], ['_memset', '_lbl_8C12F464'], ['_lbl_8C329578', '_lbl_8C12F44C'], ['_lbl_8C179640', '_lbl_8C12F458'], ['_lbl_8C1790CA', '_lbl_8C12F45C']]);
-INLINE_ASM(_func_8C12F33A, 0xb2, "asm/nonmatching/./split5/_func_8C12F33A.src");
+// MERGE_LIST([['_syFree', '_lbl_8C12F460'], ['_memset', '_lbl_8C12F464'], ['_gBupInfo', '_lbl_8C12F44C'], ['_buStat', '_lbl_8C12F458'], ['_buUnmount', '_lbl_8C12F45C']]);
+INLINE_ASM(_BupComplete, 0xb2, "asm/nonmatching/./split5/_BupComplete.src");
 
-// MERGE_LIST([['_lbl_8C1791B8', '_lbl_8C12F468'], ['_syFree', '_lbl_8C12F460'], ['_lbl_8C329578', '_lbl_8C12F44C']]);
-INLINE_ASM(_func_8C12F3EC, 0x1a, "asm/nonmatching/./split5/_func_8C12F3EC.src");
+// MERGE_LIST([['_buGetDiskInfo', '_lbl_8C12F468'], ['_syFree', '_lbl_8C12F460'], ['_gBupInfo', '_lbl_8C12F44C']]);
+INLINE_ASM(_BupProgress, 0x1a, "asm/nonmatching/./split5/_BupProgress.src");
 
-// MERGE_LIST([['_lbl_8C329578', '_lbl_8C12F44C']]);
-INLINE_ASM(_func_8C12F406, 0x12, "asm/nonmatching/./split5/_func_8C12F406.src");
+// MERGE_LIST([['_gBupInfo', '_lbl_8C12F44C']]);
+INLINE_ASM(_BupInitCallback, 0x12, "asm/nonmatching/./split5/_BupInitCallback.src");
 
-// MERGE_LIST([['_lbl_8C179030', '_lbl_8C12F470'], ['_lbl_8C179036', '_lbl_8C12F478'], ['_lbl_8C12F33A', '_lbl_8C12F46C'], ['_lbl_8C12F3EC', '_lbl_8C12F474']]);
+// MERGE_LIST([['_buSetCompleteCallback', '_lbl_8C12F470'], ['_buSetProgressCallback', '_lbl_8C12F478'], ['_BupComplete', '_lbl_8C12F46C'], ['_BupProgress', '_lbl_8C12F474']]);
 INLINE_ASM(_func_8C12F418, 0x1e, "asm/nonmatching/./split5/_func_8C12F418.src");
 
-// MERGE_LIST([['_lbl_8C17960E', '_lbl_8C12F47C'], ['_lbl_8C329578', '_lbl_8C12F44C']]);
+// MERGE_LIST([['_buGetFileInfo', '_lbl_8C12F47C'], ['_gBupInfo', '_lbl_8C12F44C']]);
 INLINE_ASM(_func_8C12F436, 0xa5e, "asm/nonmatching/./split5/_func_8C12F436.src");
 
 INLINE_ASM(_func_8C12FE94, 0x30, "asm/nonmatching/./split5/_func_8C12FE94.src");
@@ -1130,7 +1130,7 @@ INLINE_ASM(_func_8C12FE94, 0x30, "asm/nonmatching/./split5/_func_8C12FE94.src");
 INLINE_ASM(_func_8C12FEC4, 0x318, "asm/nonmatching/./split5/_func_8C12FEC4.src");
 
 // MERGE_LIST([["h'00900158", 344], ["h'02D80090", 144], ["h'010402D8", 728], ["h'03E40104", 260], ["h'00028A74", '_lbl_8C130274'], ['__quick_odd_mvn', '_lbl_8C130278'], ["h'0001B17C", '_lbl_8C13027C']]);
-INLINE_ASM(_func_8C1301DC, 0x284, "asm/nonmatching/./split5/_func_8C1301DC.src");
+INLINE_ASM(_bhReadWeaponData, 0x284, "asm/nonmatching/./split5/_bhReadWeaponData.src");
 
 // MERGE_LIST([["h'020002D8", 728], ["h'00FF0200", 512], ["h'FF0000FF", 255], ["h'02DCFF00", 65280], ["h'096002DC", 732], ["h'035C0960", 2400], ["h'0086035C", 860], ['_bhSetMemPvpTexture', '_lbl_8C1304CC'], ['_memset', '_lbl_8C1304D0'], ["h'0001B1A4", '_lbl_8C1304D4'], ['_npCopyMemory', '_lbl_8C1304D8'], ["h'0002ABD8", '_lbl_8C1304DC'], ['_plp', '_lbl_8C1304E0'], ['_bhMnbBinRealize', '_lbl_8C1304E4']]);
 INLINE_ASM(_func_8C130460, 0x170, "asm/nonmatching/./split5/_func_8C130460.src");

@@ -45,7 +45,7 @@ INLINE_ASM(_bhSysCallMap, 0x268, "asm/nonmatching/./system/_bhSysCallMap.src");
 // MERGE_LIST([['_lbl_8C119DCA', '_lbl_8C017F00'], ["h'0002A6A8", '_lbl_8C017F04'], ['_lbl_8C11A038', '_lbl_8C017F08'], ['_bhControlScreenFade', '_lbl_8C017F0C'], ["h'0002A5C4", '_lbl_8C017F10'], ['_bhDrawScreenFade', '_lbl_8C017F14'], ['_lbl_8C119E0C', '_lbl_8C017F18'], ['_njFogEnable', '_lbl_8C017F1C'], ['_lbl_8C1141C6', '_lbl_8C017F20'], ['_njFogDisable', '_lbl_8C017EF8'], ["h'0002A5F0", '_lbl_8C017EFC'], ["h'02000400", 1024], ["h'FDFF0200", 512], ["h'A428FDFF", 65023]]);
 INLINE_ASM(_bhSysCallItemselect, 0xbc, "asm/nonmatching/./system/_bhSysCallItemselect.src");
 
-// MERGE_LIST([['_lbl_8C0B88EA', '_lbl_8C018020'], ['_njFogEnable', '_lbl_8C018040'], ["h'40400000", '_lbl_8C018024'], ["h'0002A5F0", '_lbl_8C018028'], ['_bhSetScreenFade', '_lbl_8C01802C'], ['_bhDrawScreenFade', '_lbl_8C018030'], ["h'0001B14C", '_lbl_8C018034'], ["h'00008000", '_lbl_8C018038'], ['_njPrintSize', '_lbl_8C01803C']]);
+// MERGE_LIST([['_bhDeleteYakkyou', '_lbl_8C018020'], ['_njFogEnable', '_lbl_8C018040'], ["h'40400000", '_lbl_8C018024'], ["h'0002A5F0", '_lbl_8C018028'], ['_bhSetScreenFade', '_lbl_8C01802C'], ['_bhDrawScreenFade', '_lbl_8C018030'], ["h'0001B14C", '_lbl_8C018034'], ["h'00008000", '_lbl_8C018038'], ['_njPrintSize', '_lbl_8C01803C']]);
 INLINE_ASM(_bhSysCallDoordemo, 0x254, "asm/nonmatching/./system/_bhSysCallDoordemo.src");
 
 // MERGE_LIST([["h'01B00800", 2048]]);
@@ -62,7 +62,7 @@ INLINE_ASM(_bhSysCallTypewriter, 0x58, "asm/nonmatching/./system/_bhSysCallTypew
 
 INLINE_ASM(_bhSysCallOption, 0xe2, "asm/nonmatching/./system/_bhSysCallOption.src");
 
-// MERGE_LIST([["h'FE7F0180", 384], ["h'11F4FE7F", 65151], ['_sys', '_lbl_8C01860C'], ["h'0002A6F4", '_lbl_8C018610'], ['_njFogDisable', '_lbl_8C018614'], ['_Adv_GameOptionScreen', '_lbl_8C018618'], ["h'EFFFFFFF", '_lbl_8C01861C'], ["h'00010000", '_lbl_8C018620'], ["h'0001B14C", '_lbl_8C018624'], ["h'00008000", '_lbl_8C018628'], ['_njFogEnable', '_lbl_8C01862C'], ["h'40400000", '_lbl_8C018630'], ["h'0002A5F0", '_lbl_8C018634'], ['_bhSetScreenFade', '_lbl_8C018638'], ['_lbl_8C01BE22', '_lbl_8C01863C'], ['_SoftResetFlag', '_lbl_8C018640'], ["h'00100000", '_lbl_8C018644'], ['_ClearSoftResetKeyFlag', '_lbl_8C018648'], ["h'00300008", '_lbl_8C01864C']]);
+// MERGE_LIST([["h'FE7F0180", 384], ["h'11F4FE7F", 65151], ['_sys', '_lbl_8C01860C'], ["h'0002A6F4", '_lbl_8C018610'], ['_njFogDisable', '_lbl_8C018614'], ['_Adv_GameOptionScreen', '_lbl_8C018618'], ["h'EFFFFFFF", '_lbl_8C01861C'], ["h'00010000", '_lbl_8C018620'], ["h'0001B14C", '_lbl_8C018624'], ["h'00008000", '_lbl_8C018628'], ['_njFogEnable', '_lbl_8C01862C'], ["h'40400000", '_lbl_8C018630'], ["h'0002A5F0", '_lbl_8C018634'], ['_bhSetScreenFade', '_lbl_8C018638'], ['_bhStandPlayerMotion', '_lbl_8C01863C'], ['_SoftResetFlag', '_lbl_8C018640'], ["h'00100000", '_lbl_8C018644'], ['_ClearSoftResetKeyFlag', '_lbl_8C018648'], ["h'00300008", '_lbl_8C01864C']]);
 INLINE_ASM(_bhSysCallCompEvent, 0x52, "asm/nonmatching/./system/_bhSysCallCompEvent.src");
 
 INLINE_ASM(_bhSysCallMonitor, 0x17c6, "asm/nonmatching/./system/_bhSysCallMonitor.src");

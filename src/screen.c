@@ -9,7 +9,7 @@ INLINE_ASM(_bhControlScreenFade, 0x122, "asm/nonmatching/./screen/_bhControlScre
 // MERGE_LIST([["h'0002A5D4", '_lbl_8C0F2200'], ["h'0002A5D8", '_lbl_8C0F2204'], ["h'0002A5E0", '_lbl_8C0F2208'], ["h'0002A5E4", '_lbl_8C0F220C'], ["h'0002A5BC", '_lbl_8C0F21F0'], ["h'0002A5EC", '_lbl_8C0F2210'], ["h'0002A5C0", '_lbl_8C0F21F4'], ["h'0002A5CC", '_lbl_8C0F21FC'], ["h'0002A5C8", '_lbl_8C0F21F8']]);
 INLINE_ASM(_bhDrawScreenFade, 0xfe, "asm/nonmatching/./screen/_bhDrawScreenFade.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C0F2220'], ["h'0002A5D0", '_lbl_8C0F2224'], ["h'0002A5DC", '_lbl_8C0F2228'], ["h'BF4F5C29", '_lbl_8C0F2238'], ["h'0002A5E8", '_lbl_8C0F222C'], ["h'44200000", '_lbl_8C0F2230'], ['_lbl_8C17B714', '_lbl_8C0F2214'], ["h'43F00000", '_lbl_8C0F2234'], ['_sys', '_lbl_8C0F2218'], ["h'0002A5C4", '_lbl_8C0F221C'], ['_lbl_8C199168', '_lbl_8C0F223C']]);
+// MERGE_LIST([["h'4F000000", '_lbl_8C0F2220'], ["h'0002A5D0", '_lbl_8C0F2224'], ["h'0002A5DC", '_lbl_8C0F2228'], ["h'BF4F5C29", '_lbl_8C0F2238'], ["h'0002A5E8", '_lbl_8C0F222C'], ["h'44200000", '_lbl_8C0F2230'], ['_njColorBlendingMode', '_lbl_8C0F2214'], ["h'43F00000", '_lbl_8C0F2234'], ['_sys', '_lbl_8C0F2218'], ["h'0002A5C4", '_lbl_8C0F221C'], ['_lbl_8C199168', '_lbl_8C0F223C']]);
 INLINE_ASM(_func_8C0F217A, 0x2d0, "asm/nonmatching/./screen/_func_8C0F217A.src");
 
 // MERGE_LIST([["h'44200000", '_lbl_8C0F2650'], ["h'BF63D70A", '_lbl_8C0F2654']]);
@@ -24,7 +24,7 @@ INLINE_ASM(_bhControlScreenSaver, 0x5c, "asm/nonmatching/./screen/_bhControlScre
 // MERGE_LIST([["h'0002A60C", '_lbl_8C0F2664'], ["h'0002A608", '_lbl_8C0F2668'], ["h'0002A600", '_lbl_8C0F266C'], ['_sys', '_lbl_8C0F2658'], ["h'0002A5F4", '_lbl_8C0F265C']]);
 INLINE_ASM(_bhDrawScreenSaver, 0xcc, "asm/nonmatching/./screen/_bhDrawScreenSaver.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C0F2680'], ["h'3FA00000", '_lbl_8C0F2684'], ["h'0002A608", '_lbl_8C0F2668'], ["h'43F00000", '_lbl_8C0F2688'], ['_sys', '_lbl_8C0F2658'], ['_njDrawPolygon', '_lbl_8C0F268C'], ['_lbl_8C17B714', '_lbl_8C0F2670'], ["h'44200000", '_lbl_8C0F2650'], ["h'41A00000", '_lbl_8C0F2674'], ["h'41700000", '_lbl_8C0F2678'], ['_lbl_8C17B8B6', '_lbl_8C0F267C']]);
+// MERGE_LIST([["h'4F000000", '_lbl_8C0F2680'], ["h'3FA00000", '_lbl_8C0F2684'], ["h'0002A608", '_lbl_8C0F2668'], ["h'43F00000", '_lbl_8C0F2688'], ['_sys', '_lbl_8C0F2658'], ['_njDrawPolygon', '_lbl_8C0F268C'], ['_njColorBlendingMode', '_lbl_8C0F2670'], ["h'44200000", '_lbl_8C0F2650'], ["h'41A00000", '_lbl_8C0F2674'], ["h'41700000", '_lbl_8C0F2678'], ['_njUserClipping', '_lbl_8C0F267C']]);
 INLINE_ASM(_bhControlCinesco, 0xb8, "asm/nonmatching/./screen/_bhControlCinesco.src");
 
 INLINE_ASM(_bhDrawCinesco, 0x124, "asm/nonmatching/./screen/_bhDrawCinesco.src");

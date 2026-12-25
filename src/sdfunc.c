@@ -21,7 +21,7 @@ MERGE_LIST([['_njUserExit', '_lbl_8C1044C4']]);
 INLINE_ASM(_QuickGetDiscTrayStatus, 0x1e, "asm/nonmatching/./sdfunc/_QuickGetDiscTrayStatus.src");
 
 // MERGE_LIST([['_StatusUpdateCounter', '_lbl_8C1044C8'], ['_njWaitVSync', '_lbl_8C1044CC'], ['_DiscOpenTrayFlag', '_lbl_8C1044D0']]);
-INLINE_ASM(_func_8C1043E6, 0x6, "asm/nonmatching/./sdfunc/_func_8C1043E6.src");
+INLINE_ASM(___PreInitSofdec__M, 0x6, "asm/nonmatching/./sdfunc/___PreInitSofdec__M.src");
 
 // MERGE_LIST([['_lbl_8C1730B0', '_lbl_8C1044D4']]);
 INLINE_ASM(_GetBootDiscId, 0x40, "asm/nonmatching/./sdfunc/_GetBootDiscId.src");
@@ -319,7 +319,7 @@ INLINE_ASM(_func_8C1073E8, 0x4, "asm/nonmatching/./sdfunc/_func_8C1073E8.src");
 INLINE_ASM(_func_8C1073EC, 0x62, "asm/nonmatching/./sdfunc/_func_8C1073EC.src");
 
 // MERGE_LIST([['_lbl_8C168790', '_lbl_8C107608'], ['_lbl_8C327990', '_lbl_8C10760C']]);
-INLINE_ASM(_func_8C10744E, 0x1e, "asm/nonmatching/./sdfunc/_func_8C10744E.src");
+INLINE_ASM(_SendSoundCommand, 0x1e, "asm/nonmatching/./sdfunc/_SendSoundCommand.src");
 
 // MERGE_LIST([['_lbl_8C327990', '_lbl_8C10760C']]);
 INLINE_ASM(_ExecSoundSystemMonitor, 0x96, "asm/nonmatching/./sdfunc/_ExecSoundSystemMonitor.src");
@@ -345,7 +345,7 @@ INLINE_ASM(_func_8C1075EA, 0x9c, "asm/nonmatching/./sdfunc/_func_8C1075EA.src");
 INLINE_ASM(_func_8C107686, 0x2c, "asm/nonmatching/./sdfunc/_func_8C107686.src");
 
 // MERGE_LIST([['_lbl_8C1684FC', '_lbl_8C1077E0'], ['_lbl_8C3279C4', '_lbl_8C1077E4'], ['_lbl_8C103B9E', '_lbl_8C1077F4'], ['_lbl_8C168500', '_FileReadStatus']]);
-INLINE_ASM(_func_8C1076B2, 0x6, "asm/nonmatching/./sdfunc/_func_8C1076B2.src");
+INLINE_ASM(_GetIsoFileSize, 0x6, "asm/nonmatching/./sdfunc/_GetIsoFileSize.src");
 
 // MERGE_LIST([['_lbl_8C101E64', '_lbl_8C1077F8']]);
 INLINE_ASM(_GetInsideFileSize, 0x34, "asm/nonmatching/./sdfunc/_GetInsideFileSize.src");
@@ -392,7 +392,7 @@ INLINE_ASM(_func_8C107B9A, 0x70, "asm/nonmatching/./sdfunc/_func_8C107B9A.src");
 INLINE_ASM(_func_8C107C0A, 0x12, "asm/nonmatching/./sdfunc/_func_8C107C0A.src");
 
 // MERGE_LIST([['_lbl_8C128E64', '_lbl_8C107C7C']]);
-INLINE_ASM(_func_8C107C1C, 0x6, "asm/nonmatching/./sdfunc/_func_8C107C1C.src");
+INLINE_ASM(_StopVibrationEx, 0x6, "asm/nonmatching/./sdfunc/_StopVibrationEx.src");
 
 // MERGE_LIST([['_lbl_8C327B18', '_lbl_8C107C78']]);
 INLINE_ASM(_func_8C107C22, 0x8, "asm/nonmatching/./sdfunc/_func_8C107C22.src");
