@@ -26,12 +26,12 @@ INLINE_ASM(_bhEne05_MV02, 0x1fc, "asm/nonmatching/./en05/_bhEne05_MV02.src");
 // MERGE_LIST([["h'036802E8", 744], ["h'41700000", '_lbl_8C06ADBC']]);
 INLINE_ASM(_bhEne05_MV03, 0x396, "asm/nonmatching/./en05/_bhEne05_MV03.src");
 
-// MERGE_LIST([["h'03D84000", 16384], ["h'03D403D8", 984], ["h'036803D4", 980], ["h'2E280368", 872], ['_lbl_8C132E28', '_lbl_8C06B108'], ["h'BFFFFFFF", '_lbl_8C06B10C'], ["h'0000CCCC", '_lbl_8C06B110'], ["h'0000B333", '_lbl_8C06B114']]);
+// MERGE_LIST([["h'03D84000", 16384], ["h'03D403D8", 984], ["h'036803D4", 980], ["h'2E280368", 872], ['_abs', '_lbl_8C06B108'], ["h'BFFFFFFF", '_lbl_8C06B10C'], ["h'0000CCCC", '_lbl_8C06B110'], ["h'0000B333", '_lbl_8C06B114']]);
 INLINE_ASM(_bhEne05_MV04, 0x4, "asm/nonmatching/./en05/_bhEne05_MV04.src");
 
 INLINE_ASM(_bhEne05_MV05, 0x516, "asm/nonmatching/./en05/_bhEne05_MV05.src");
 
-// MERGE_LIST([["h'40000088", 136], ["h'02E84000", 16384], ["h'03D402E8", 744], ["h'038403D4", 980], ["h'00040384", 900], ["h'00010004", '_lbl_8C06B60C'], ['_lbl_8C132E28', '_lbl_8C06B610'], ["h'3F333333", '_lbl_8C06B614'], ['_njScalor', '_lbl_8C06B618'], ["h'3F19999A", '_lbl_8C06B61C'], ['_bhEne05_DustEffect', '_lbl_8C06B620'], ["h'BFFFFFFF", '_lbl_8C06B624']]);
+// MERGE_LIST([["h'40000088", 136], ["h'02E84000", 16384], ["h'03D402E8", 744], ["h'038403D4", 980], ["h'00040384", 900], ["h'00010004", '_lbl_8C06B60C'], ['_abs', '_lbl_8C06B610'], ["h'3F333333", '_lbl_8C06B614'], ['_njScalor', '_lbl_8C06B618'], ["h'3F19999A", '_lbl_8C06B61C'], ['_bhEne05_DustEffect', '_lbl_8C06B620'], ["h'BFFFFFFF", '_lbl_8C06B624']]);
 INLINE_ASM(_bhEne05_MV06, 0x392, "asm/nonmatching/./en05/_bhEne05_MV06.src");
 
 // MERGE_LIST([["h'03D40368", 872], ["h'000003D4", 980]]);
@@ -60,7 +60,7 @@ INLINE_ASM(_bhEne05_MV14, 0x5c, "asm/nonmatching/./en05/_bhEne05_MV14.src");
 // MERGE_LIST([["h'03800368", 872], ["h'00000380", 896], ["h'00040000", '_lbl_8C06CD50'], ["h'00010000", '_lbl_8C06CD54'], ['_bhGetGroundPosition', '_lbl_8C06CD58'], ['_bhCheckFloorNum', '_lbl_8C06CD5C']]);
 INLINE_ASM(_bhEne05_MV15, 0x2b2, "asm/nonmatching/./en05/_bhEne05_MV15.src");
 
-// MERGE_LIST([["h'000003D4", 980], ['_lbl_8C132E28', '_lbl_8C06D004'], ["h'001A0000", '_lbl_8C06D008'], ['_plp', '_lbl_8C06D00C'], ['_bhEne_CheckDirTarget', '_lbl_8C06D010'], ["h'41800000", '_lbl_8C06D014'], ["h'BFFFFFFF", '_lbl_8C06D018'], ["h'0000CCCC", '_lbl_8C06D01C'], ["h'40000088", 136], ["h'03D84000", 16384], ["h'036C03D8", 984], ["h'0E38036C", 876], ["h'02E80E38", 3640], ["h'036802E8", 744], ["h'03D40368", 872]]);
+// MERGE_LIST([["h'000003D4", 980], ['_abs', '_lbl_8C06D004'], ["h'001A0000", '_lbl_8C06D008'], ['_plp', '_lbl_8C06D00C'], ['_bhEne_CheckDirTarget', '_lbl_8C06D010'], ["h'41800000", '_lbl_8C06D014'], ["h'BFFFFFFF", '_lbl_8C06D018'], ["h'0000CCCC", '_lbl_8C06D01C'], ["h'40000088", 136], ["h'03D84000", 16384], ["h'036C03D8", 984], ["h'0E38036C", 876], ["h'02E80E38", 3640], ["h'036802E8", 744], ["h'03D40368", 872]]);
 INLINE_ASM(_bhEne05_MV16, 0xc0, "asm/nonmatching/./en05/_bhEne05_MV16.src");
 
 // MERGE_LIST([["h'0380036C", 876], ["h'03D40380", 896], ["h'000003D4", 980], ["h'00040000", '_lbl_8C06D0C8'], ["h'0000B333", '_lbl_8C06D0CC'], ["h'00010000", '_lbl_8C06D0D0'], ['_rand', '_lbl_8C06D0D4'], ["h'47000000", '_lbl_8C06D0D8'], ["h'41A00000", '_lbl_8C06D0DC'], ["h'036C0368", 872]]);

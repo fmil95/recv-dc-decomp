@@ -51,7 +51,7 @@ export SHC_TMP := $(shell $(WINPATH) $(abspath $(SHC_DIR)/temp))
 INCLUDEDIRS := src,Include,Include\\SHC,$(SHC_DIR)\\include
 
 CFLAGS := -comment=nonest -cpu=sh4 -division=cpu -fpu=single -endian=little -optimize=1 -pic=0 -macsave=0 \
-	-speed -sjis -loop -string=const -round=nearest -inline -aggressive=2 -code=asmcode -include=$(INCLUDEDIRS)
+	-size -sjis -string=const -round=nearest -code=asmcode -include=$(INCLUDEDIRS)
 
 ASFLAGS := -cpu=sh4 -endian=little -sjis -include=asm
 

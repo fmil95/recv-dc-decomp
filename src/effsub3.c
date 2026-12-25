@@ -45,7 +45,7 @@ INLINE_ASM(_bhEff307, 0x3b0, "asm/nonmatching/./effsub3/_bhEff307.src");
 
 INLINE_ASM(_bhEff307Drw, 0x21c, "asm/nonmatching/./effsub3/_bhEff307Drw.src");
 
-// MERGE_LIST([["h'00900360", 864], ["h'036C0090", 144], ["h'039C036C", 876], ["h'03B4039C", 924], ["h'013403B4", 948], ['_lbl_8C1A1D80', '_lbl_8C0D803C'], ['_npDrawPlane', '_lbl_8C0D8040'], ['_njFogEnable', '_lbl_8C0D8044']]);
+// MERGE_LIST([["h'00900360", 864], ["h'036C0090", 144], ["h'039C036C", 876], ["h'03B4039C", 924], ["h'013403B4", 948], ['_njDrawTexture3DEx', '_lbl_8C0D803C'], ['_npDrawPlane', '_lbl_8C0D8040'], ['_njFogEnable', '_lbl_8C0D8044']]);
 INLINE_ASM(_bhSetEffGunSpark, 0x88, "asm/nonmatching/./effsub3/_bhSetEffGunSpark.src");
 
 INLINE_ASM(_bhSetEffSpark, 0xe2, "asm/nonmatching/./effsub3/_bhSetEffSpark.src");
@@ -66,7 +66,7 @@ INLINE_ASM(_bhEff309, 0x30c, "asm/nonmatching/./effsub3/_bhEff309.src");
 
 INLINE_ASM(_ryRapTexDrw, 0xce, "asm/nonmatching/./effsub3/_ryRapTexDrw.src");
 
-// MERGE_LIST([['_njTextureFilterMode', '_lbl_8C0D8BE0'], ['_cam', '_lbl_8C0D8C00'], ['_njColorBlendingMode', '_lbl_8C0D8BE4'], ['_njSetMatrix', '_lbl_8C0D8C04'], ['_njSetTexture', '_lbl_8C0D8BE8'], ['_lbl_8C1A25DC', '_lbl_8C0D8C08'], ["h'0000009C", 156], ['_njSetTextureNum', '_lbl_8C0D8BEC'], ['_lbl_8C19597C', '_lbl_8C0D8C0C'], ['_lbl_8C1A2584', '_lbl_8C0D8BF0'], ['_njPopMatrixEx', '_lbl_8C0D8C10'], ['_njPushMatrixEx', '_lbl_8C0D8BF4'], ['_lbl_8C1A268C', '_lbl_8C0D8C14'], ["h'03F0008C", 140], ["h'03EC03F0", 1008], ["h'009C03EC", 1004], ['_lbl_8C197474', '_lbl_8C0D8BF8'], ['_lbl_8C197290', '_lbl_8C0D8BFC']]);
+// MERGE_LIST([['_njTextureFilterMode', '_lbl_8C0D8BE0'], ['_cam', '_lbl_8C0D8C00'], ['_njColorBlendingMode', '_lbl_8C0D8BE4'], ['_njSetMatrix', '_lbl_8C0D8C04'], ['_njSetTexture', '_lbl_8C0D8BE8'], ['_lbl_8C1A25DC', '_lbl_8C0D8C08'], ["h'0000009C", 156], ['_njSetTextureNum', '_lbl_8C0D8BEC'], ['_njScaleEx', '_lbl_8C0D8C0C'], ['_lbl_8C1A2584', '_lbl_8C0D8BF0'], ['_njPopMatrixEx', '_lbl_8C0D8C10'], ['_njPushMatrixEx', '_lbl_8C0D8BF4'], ['_lbl_8C1A268C', '_lbl_8C0D8C14'], ["h'03F0008C", 140], ["h'03EC03F0", 1008], ["h'009C03EC", 1004], ['_lbl_8C197474', '_lbl_8C0D8BF8'], ['_lbl_8C197290', '_lbl_8C0D8BFC']]);
 INLINE_ASM(_ryRapTexAnm, 0xd6, "asm/nonmatching/./effsub3/_ryRapTexAnm.src");
 
 INLINE_ASM(_func_8C0D8C18, 0x50, "asm/nonmatching/./effsub3/_func_8C0D8C18.src");
@@ -86,7 +86,7 @@ INLINE_ASM(_bhEff30b, 0x414, "asm/nonmatching/./effsub3/_bhEff30b.src");
 
 INLINE_ASM(_bhEff30bDrw, 0xf8, "asm/nonmatching/./effsub3/_bhEff30bDrw.src");
 
-// MERGE_LIST([['_njPushMatrixEx', '_lbl_8C0D94C0'], ['_lbl_8C1652CC', '_lbl_8C0D94C4'], ["h'009C008C", 140], ['_lbl_8C197290', '_lbl_8C0D94C8'], ["h'B714009C", 156], ['_njColorBlendingMode', '_lbl_8C0D94AC'], ['_lbl_8C197474', '_lbl_8C0D94CC'], ['_njTextureFilterMode', '_lbl_8C0D94B0'], ['_lbl_8C197128', '_lbl_8C0D94D0'], ['_njPopMatrixEx', '_lbl_8C0D94DC'], ['_cam', '_lbl_8C0D94B4'], ['_njSetTextureNum', '_lbl_8C0D94D4'], ['_njSetMatrix', '_lbl_8C0D94B8'], ['_njSetTexture', '_lbl_8C0D94BC'], ['_lbl_8C1A1D80', '_lbl_8C0D94D8']]);
+// MERGE_LIST([['_njPushMatrixEx', '_lbl_8C0D94C0'], ['_lbl_8C1652CC', '_lbl_8C0D94C4'], ["h'009C008C", 140], ['_lbl_8C197290', '_lbl_8C0D94C8'], ["h'B714009C", 156], ['_njColorBlendingMode', '_lbl_8C0D94AC'], ['_lbl_8C197474', '_lbl_8C0D94CC'], ['_njTextureFilterMode', '_lbl_8C0D94B0'], ['_lbl_8C197128', '_lbl_8C0D94D0'], ['_njPopMatrixEx', '_lbl_8C0D94DC'], ['_cam', '_lbl_8C0D94B4'], ['_njSetTextureNum', '_lbl_8C0D94D4'], ['_njSetMatrix', '_lbl_8C0D94B8'], ['_njSetTexture', '_lbl_8C0D94BC'], ['_njDrawTexture3DEx', '_lbl_8C0D94D8']]);
 INLINE_ASM(_bhEff30c, 0xd0, "asm/nonmatching/./effsub3/_bhEff30c.src");
 
 // MERGE_LIST([['_njRotateXYZ', '_lbl_8C0D95A0'], ['_sys', '_lbl_8C0D95A4'], ["h'000262E8", '_lbl_8C0D95A8'], ["h'000222E4", '_lbl_8C0D95AC'], ["h'008C04D4", 1236], ['_bhEff30cDrw', '_lbl_8C0D9594'], ['_njSetMatrix', '_lbl_8C0D9598'], ['_njTranslate', '_lbl_8C0D959C']]);

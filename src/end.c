@@ -46,9 +46,9 @@ INLINE_ASM(_func_8C132CAA, 0x42, "asm/nonmatching/./end/_func_8C132CAA.src");
 
 INLINE_ASM(_func_8C132CEC, 0x104, "asm/nonmatching/./end/_func_8C132CEC.src");
 
-INLINE_ASM(_func_8C132DF0, 0x38, "asm/nonmatching/./end/_func_8C132DF0.src");
+INLINE_ASM(__slow_mvn, 0x38, "asm/nonmatching/./end/__slow_mvn.src");
 
-INLINE_ASM(_func_8C132E28, 0x10, "asm/nonmatching/./end/_func_8C132E28.src");
+INLINE_ASM(_abs, 0x10, "asm/nonmatching/./end/_abs.src");
 
 INLINE_ASM(_acosf, 0x50, "asm/nonmatching/./end/_acosf.src");
 

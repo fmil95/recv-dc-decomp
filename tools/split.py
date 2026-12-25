@@ -124,7 +124,7 @@ class Starts:
                     return a
         return end
 
-INLINE = re.compile(r'^INLINE_ASM\((\w+), (0x\w+), "([^"]*)/[^"/]*\.src"\);', re.M)
+INLINE = re.compile(r'^INLINE_ASM\((\w+), (0x\w+), "([^"]*)/[^"/]*\.src"(, .*)?\);', re.M)
 
 def update(path, functions, g):
     """dcsplit leaves the files with C code alone, so their INLINE_ASM lines have to follow new names and starts"""
@@ -155,7 +155,8 @@ def update(path, functions, g):
                 if a != start and in_c(new):
                     continue
                 done.add(a)
-                lines.append(f'INLINE_ASM({new}, 0x{b - a:x}, "{folder}/{new}.src");')
+                declaration = re.sub(r"\b" + name[1:] + r"\b", new[1:], m[4] or "")
+                lines.append(f'INLINE_ASM({new}, 0x{b - a:x}, "{folder}/{new}.src"{declaration if a == start else ""});')
         # no lines: it's in another file now, or it was only the literals of the function before it
         return (newline * 2).join(lines)
 

@@ -15,7 +15,7 @@ INLINE_ASM(_bhCheckSubPack, 0xa6, "asm/nonmatching/./player/_bhCheckSubPack.src"
 // MERGE_LIST([["h'08000000", '_lbl_8C01BE84'], ["h'F7FFFFFF", '_lbl_8C01BE88'], ["h'041C0090", 144]]);
 INLINE_ASM(_bhStandPlayerMotion, 0x126, "asm/nonmatching/./player/_bhStandPlayerMotion.src");
 
-// MERGE_LIST([["h'008802E8", 744], ["h'03680088", 136], ["h'FEEF0368", 872], ["h'C96EFFFB", '_lbl_8C01BFEC'], ['_bhCalcModel', '_lbl_8C01BFFC'], ["h'FFFE7FFF", '_lbl_8C01BFF0'], ['_lbl_8C136B22', '_lbl_8C01BFF4'], ['_bhSetMotion', '_lbl_8C01BFF8']]);
+// MERGE_LIST([["h'008802E8", 744], ["h'03680088", 136], ["h'FEEF0368", 872], ["h'C96EFFFB", '_lbl_8C01BFEC'], ['_bhCalcModel', '_lbl_8C01BFFC'], ["h'FFFE7FFF", '_lbl_8C01BFF0'], ['_PlMtnAct', '_lbl_8C01BFF4'], ['_bhSetMotion', '_lbl_8C01BFF8']]);
 INLINE_ASM(_bhKaidanPlayerMotion, 0x122, "asm/nonmatching/./player/_bhKaidanPlayerMotion.src");
 
 // MERGE_LIST([['_bhCheckFloorNum', '_lbl_8C01C114']]);
@@ -45,7 +45,7 @@ INLINE_ASM(_bhCPM2_act_srt, 0x248, "asm/nonmatching/./player/_bhCPM2_act_srt.src
 // MERGE_LIST([["h'036C0080", 128], ["h'0084036C", 876], ["h'05500084", 132], ["h'02D80550", 1360], ["h'04C802D8", 728], ["h'05E804C8", 1224], ["h'02E805E8", 1512], ["h'E2BC02E8", 744], ['_bhSetWaterSplash', '_lbl_8C01DB60'], ['_bhSetWaterSplash3', '_lbl_8C01DB64'], ['_bhCheckPlayerKegaMotion', '_lbl_8C01DB68']]);
 INLINE_ASM(_bhCPM2_act_sta, 0x17c, "asm/nonmatching/./player/_bhCPM2_act_sta.src");
 
-// MERGE_LIST([["h'00000374", 884], ['_bhCheckPlayerKegaMotion', '_lbl_8C01DCF8'], ["h'000D0000", '_lbl_8C01DCE4'], ['_lbl_8C136B22', '_lbl_8C01DCE8'], ['_sys', '_lbl_8C01DCEC'], ["h'0001B0B0", '_lbl_8C01DCF0'], ["h'FFFEFFFF", '_lbl_8C01DCFC'], ['_plp', '_lbl_8C01DCF4'], ["h'02EC0080", 128], ["h'02E802EC", 748], ["h'036802E8", 744], ["h'03740368", 872]]);
+// MERGE_LIST([["h'00000374", 884], ['_bhCheckPlayerKegaMotion', '_lbl_8C01DCF8'], ["h'000D0000", '_lbl_8C01DCE4'], ['_PlMtnAct', '_lbl_8C01DCE8'], ['_sys', '_lbl_8C01DCEC'], ["h'0001B0B0", '_lbl_8C01DCF0'], ["h'FFFEFFFF", '_lbl_8C01DCFC'], ['_plp', '_lbl_8C01DCF4'], ["h'02EC0080", 128], ["h'02E802EC", 748], ["h'036802E8", 744], ["h'03740368", 872]]);
 INLINE_ASM(_bhCPM2_act_wlk, 0x4a4, "asm/nonmatching/./player/_bhCPM2_act_wlk.src");
 
 // MERGE_LIST([["h'040005E8", 1512], ["h'03980400", 1024], ["h'00880398", 920], ["h'02E80088", 136], ["h'000002E8", 744], ['_bhSetWaterSplash3', '_lbl_8C01E1A0'], ['_bhAddSpeed', '_lbl_8C01E1A4'], ["h'0001B0B0", '_lbl_8C01E1A8'], ["h'00010000", '_lbl_8C01E1AC'], ["h'00010080", '_lbl_8C01E1B0'], ['_bhCheckPlayerKegaMotion', '_lbl_8C01E1B4']]);
@@ -63,10 +63,10 @@ INLINE_ASM(_bhCPM2_act_kdd, 0x6d0, "asm/nonmatching/./player/_bhCPM2_act_kdd.src
 
 INLINE_ASM(_bhCPM2_act_dnu, 0x48c, "asm/nonmatching/./player/_bhCPM2_act_dnu.src");
 
-// MERGE_LIST([["h'0000C000", '_lbl_8C020780'], ["h'01200118", 280], ["h'02E80120", 288], ["h'036802E8", 744], ["h'01000368", 872], ["h'20000100", 256], ['_bhSetFloorNum', '_lbl_8C020774'], ['_rom', '_lbl_8C020778'], ['_lbl_8C136B22', '_lbl_8C02077C']]);
+// MERGE_LIST([["h'0000C000", '_lbl_8C020780'], ["h'01200118", 280], ["h'02E80120", 288], ["h'036802E8", 744], ["h'01000368", 872], ["h'20000100", 256], ['_bhSetFloorNum', '_lbl_8C020774'], ['_rom', '_lbl_8C020778'], ['_PlMtnAct', '_lbl_8C02077C']]);
 INLINE_ASM(_bhCPM2_act_dnd, 0x6a8, "asm/nonmatching/./player/_bhCPM2_act_dnd.src");
 
-// MERGE_LIST([["h'02E80120", 288], ["h'036802E8", 744], ["h'01000368", 872], ["h'00000100", 256], ['_rom', '_lbl_8C020E18'], ['_lbl_8C136B22', '_lbl_8C020E1C'], ["h'0000C000", '_lbl_8C020E20']]);
+// MERGE_LIST([["h'02E80120", 288], ["h'036802E8", 744], ["h'01000368", 872], ["h'00000100", 256], ['_rom', '_lbl_8C020E18'], ['_PlMtnAct', '_lbl_8C020E1C'], ["h'0000C000", '_lbl_8C020E20']]);
 INLINE_ASM(_bhCPM2_act_psh, 0x3e4, "asm/nonmatching/./player/_bhCPM2_act_psh.src");
 
 // MERGE_LIST([["h'80000368", 872], ["h'035C8000", 32768], ["h'0384035C", 860], ["h'03800384", 900], ["h'00880380", 896], ["h'00000088", 136], ["h'EFFFFFFF", '_lbl_8C0211B0'], ["h'FFFEFF7F", '_lbl_8C0211B4'], ['_PlyInfo', '_lbl_8C0211B8']]);

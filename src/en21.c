@@ -5,7 +5,7 @@ INLINE_ASM(_bhEne21_Init, 0x26a, "asm/nonmatching/./en21/_bhEne21_Init.src");
 
 INLINE_ASM(_bhEne21_SearchPlayer, 0xba, "asm/nonmatching/./en21/_bhEne21_SearchPlayer.src");
 
-// MERGE_LIST([['_lbl_8C132E28', '_lbl_8C09F9A0'], ["h'471C02E8", 744], ["h'0088471C", 18204], ['_plp', '_lbl_8C09F98C'], ['_njSqrt', '_lbl_8C09F990'], ['_atan2f', '_lbl_8C09F994'], ["h'47800000", '_lbl_8C09F998'], ["h'40C90FD8", '_lbl_8C09F99C']]);
+// MERGE_LIST([['_abs', '_lbl_8C09F9A0'], ["h'471C02E8", 744], ["h'0088471C", 18204], ['_plp', '_lbl_8C09F98C'], ['_njSqrt', '_lbl_8C09F990'], ['_atan2f', '_lbl_8C09F994'], ["h'47800000", '_lbl_8C09F998'], ["h'40C90FD8", '_lbl_8C09F99C']]);
 INLINE_ASM(_bhEne21_BR00, 0xca, "asm/nonmatching/./en21/_bhEne21_BR00.src");
 
 // MERGE_LIST([['_bhEne21_NageMode2', '_lbl_8C0A0368'], ["h'000002E8", 744]]);

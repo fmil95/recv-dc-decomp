@@ -41,7 +41,7 @@ INLINE_ASM(_bhEne23_MV09, 0xb6, "asm/nonmatching/./en23/_bhEne23_MV09.src");
 // MERGE_LIST([["h'00010000", '_lbl_8C0A69E0'], ["h'10000000", '_lbl_8C0A69E4'], ["h'001C0000", '_lbl_8C0A69E8'], ["h'002E0000", '_lbl_8C0A69EC'], ['_bhEne23_Acid', '_lbl_8C0A69F0'], ["h'03D40368", 872], ["h'036C03D4", 980], ["h'02E8036C", 876], ["h'00008000", '_lbl_8C0A69DC']]);
 INLINE_ASM(_bhEne23_MV10, 0x380, "asm/nonmatching/./en23/_bhEne23_MV10.src");
 
-// MERGE_LIST([["h'011002E8", 744], ["h'041C0110", 272], ["h'0088041C", 1052], ["h'40000088", 136], ["h'00004000", 16384], ['_bhEne_SetBloodEffect5', '_lbl_8C0A6D3C'], ["h'80000000", '_lbl_8C0A6D40'], ["h'00010004", '_lbl_8C0A6D44'], ["h'00010000", '_lbl_8C0A6D48'], ['_bhArcTan2', '_lbl_8C0A6D4C'], ['_lbl_8C132E28', '_lbl_8C0A6D50']]);
+// MERGE_LIST([["h'011002E8", 744], ["h'041C0110", 272], ["h'0088041C", 1052], ["h'40000088", 136], ["h'00004000", 16384], ['_bhEne_SetBloodEffect5', '_lbl_8C0A6D3C'], ["h'80000000", '_lbl_8C0A6D40'], ["h'00010004", '_lbl_8C0A6D44'], ["h'00010000", '_lbl_8C0A6D48'], ['_bhArcTan2', '_lbl_8C0A6D4C'], ['_abs', '_lbl_8C0A6D50']]);
 INLINE_ASM(_bhEne23_MV11, 0x1c6, "asm/nonmatching/./en23/_bhEne23_MV11.src");
 
 INLINE_ASM(_bhEne23_MV12, 0x1e4, "asm/nonmatching/./en23/_bhEne23_MV12.src");
@@ -111,7 +111,7 @@ INLINE_ASM(_bhEne23_Acid, 0x29a, "asm/nonmatching/./en23/_bhEne23_Acid.src");
 
 INLINE_ASM(_bhEne23_SearchPlayer, 0x8c, "asm/nonmatching/./en23/_bhEne23_SearchPlayer.src");
 
-// MERGE_LIST([['_njSetMatrix', '_lbl_8C0AA200'], ['_njInvertMatrix', '_lbl_8C0AA204'], ['_njCalcPoint', '_lbl_8C0AA208'], ['_bhArcTan2', '_lbl_8C0AA20C'], ["h'008402E8", 744], ['_lbl_8C132E28', '_lbl_8C0AA210'], ['_plp', '_lbl_8C0AA1FC']]);
+// MERGE_LIST([['_njSetMatrix', '_lbl_8C0AA200'], ['_njInvertMatrix', '_lbl_8C0AA204'], ['_njCalcPoint', '_lbl_8C0AA208'], ['_bhArcTan2', '_lbl_8C0AA20C'], ["h'008402E8", 744], ['_abs', '_lbl_8C0AA210'], ['_plp', '_lbl_8C0AA1FC']]);
 INLINE_ASM(_bhEne23_Shape, 0x96, "asm/nonmatching/./en23/_bhEne23_Shape.src");
 
 INLINE_ASM(_bhEne23_CallSE, 0x174, "asm/nonmatching/./en23/_bhEne23_CallSE.src");

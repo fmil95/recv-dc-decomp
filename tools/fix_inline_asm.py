@@ -4,7 +4,130 @@
 import sys
 import ast
 
+import os
+import re
+
 out_lines = []
+
+LITERAL = re.compile(r"^(\s+(?:MOV\.L|MOV\.W|MOVA)\s+)((?:L\d+|_\w+)(?:\+\d+)?)(\s*,.*)$", re.I)
+
+def original_path(name):
+    unit = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+    return "asm/nonmatching/%s/%s.src" % (unit, name)
+
+def split_code(lines, label):
+    """lines of a function -> its instructions, {index: labels in front of it}, {index: literals in front of it}"""
+    code, labels, pools = [], {}, {}
+    waiting = []
+    for line in lines:
+        if re.match(label, line):
+            waiting.append(line)
+        elif re.match(r"\s+\.(DATA|RES)", line, re.I):
+            # the splitter takes an instruction for data if something looks like a pointer to it
+            after_jump = len(code) > 1 and re.match(r"\s+(bra|rts|jmp)\b", code[-2], re.I)
+            if after_jump:
+                pools.setdefault(len(code), []).extend(waiting + [line])
+            else:
+                labels.setdefault(len(code), []).extend(waiting)
+                code.append(line)
+            waiting = []
+        elif re.match(r"\s+[A-Za-z]", line):
+            labels.setdefault(len(code), []).extend(waiting)
+            code.append(line)
+            waiting = []
+    labels.setdefault(len(code), []).extend(waiting)
+
+    # when a function gets too long the compiler jumps over the literals. where it does that depends
+    # on the functions in front of it, so these jumps count as a part of the literals
+    for i in sorted(pools, reverse=True):
+        jump = re.match(r"\s+bra\s+(\w+)", code[i - 2], re.I)
+        if jump and re.match(r"\s+nop", code[i - 1], re.I) and any(l.startswith(jump[1] + ":") for l in labels.get(i, [])):
+            block = labels.get(i - 2, []) + code[i - 2:i] + pools.pop(i)
+            behind = labels.pop(i)
+            code = code[:i - 2] + code[i:]
+            labels = {k if k < i else k - 2: v for k, v in labels.items() if k != i - 2}
+            pools = {k if k < i else k - 2: v for k, v in pools.items()}
+            labels[i - 2], pools[i - 2] = behind, block
+    return code, labels, pools
+
+# MERGE_POOL(_name); after a function that shares literals with functions that are still asm.
+# the instructions are the same as in the original, so the literals and labels of the original
+# are put between them instead of the ones from the compiler
+def merge_pool(name):
+    global out_lines
+    out_lines = out_lines[:len(out_lines)-2]
+
+    def fail(why):
+        sys.exit("%s: %s doesn't match the original, %s" % (sys.argv[1], name, why))
+
+    with open(original_path(name), "r") as file:
+        original = [l + "\n" for l in file.read().split("\n") if l.strip()]
+    header = [l for l in original if re.match(r"\s+\.(IMPORT|EXPORT)", l)]
+    original = original[original.index(name + ":\n") + 1:]
+
+    start = len(out_lines) - 1
+    while not out_lines[start].startswith(name + ":"):
+        start -= 1
+    code, code_labels, code_pools = split_code(out_lines[start + 1:], r"L\d+:")
+    for i, block in code_pools.items():
+        # labels in front of a jump that isn't needed anymore
+        code_labels[i] = [l for l in block if re.match(r"L\d+:", l) and l not in code_labels.get(i, [])] + code_labels.get(i, [])
+    code_orig, labels_orig, pools_orig = split_code(original, r"\w+:")
+    if len(code) != len(code_orig):
+        fail("it has %d instructions instead of %d" % (len(code), len(code_orig)))
+
+    out_lines = out_lines[:start]
+    for l in header:
+        what, symbol = l.split()
+        if what == ".IMPORT" and symbol not in exports and symbol not in labels:
+            out_lines.append(l)
+        if what == ".EXPORT" and symbol != name:
+            out_lines.append(l)
+    out_lines.append(name + ":\n")
+    for i in range(len(code) + 1):
+        out_lines += pools_orig.get(i, []) + code_labels.get(i, []) + labels_orig.get(i, [])
+        if i == len(code):
+            break
+        ours, theirs = LITERAL.match(code[i]), LITERAL.match(code_orig[i])
+        if bool(ours) != bool(theirs):
+            fail("'%s' instead of '%s'" % (code[i].strip(), code_orig[i].strip()))
+        if ours:
+            out_lines.append(ours[1] + theirs[2] + ours[3].rstrip("\n") + "\n")
+        else:
+            out_lines.append(code[i])
+
+# literals that nothing uses anymore after merge_pool
+def remove_unused_pools(lines):
+    used = set(re.findall(r"\bL\d+\b", "".join(l for l in lines if not re.match(r"L\d+:", l))))
+    out = []
+    i = 0
+    while i < len(lines):
+        k = i + 1
+        while k < len(lines) and re.match(r"\s+\.(DATA|RES)", lines[k]):
+            k += 1
+        m = re.match(r"(L\d+):", lines[i])
+        if m and m[1] not in used and k > i + 1:
+            i = k
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+# removes the function that inline_asm_c.py added for near calls, but not the literals behind it
+def remove_near(name):
+    global out_lines
+    out_lines = out_lines[:len(out_lines)-2]
+    start = len(out_lines) - 1
+    while not out_lines[start].startswith(name + ":"):
+        start -= 1
+    end = start + 1
+    # the call to itself can be a loop, so there can be labels that aren't literals
+    while end < len(out_lines) and not (re.match(r"L\d+:", out_lines[end])
+                                        and re.match(r"\s+\.(DATA|RES)", "".join(out_lines[end + 1:end + 2]))):
+        end += 1
+    if end < len(out_lines) and ".ALIGN" in out_lines[end - 1]:
+        end -= 1
+    out_lines = out_lines[:start] + out_lines[end:]
 
 with open(sys.argv[1], "r") as file:
     lines = [line.rstrip('\n') for line in file]
@@ -37,10 +160,21 @@ with open(sys.argv[1], "r") as file:
                         exports.add(exportName)
             continue
 
+        if line.startswith("REMOVE_NEAR"):
+            blacklist_export.add(line.split("(")[1].split(")")[0])
+            blacklist_export.add(lines[i-2].split(" ")[0][:-1])
+            continue
+
+        if line.startswith("MERGE_POOL"):
+            with open(original_path(line.split("(")[1].split(")")[0].strip()), "r") as original:
+                for original_line in original.readlines():
+                    if ":" in original_line:
+                        labels.add(original_line.split(":")[0])
+
         if ":" in line:
             labels.add(line.split(":")[0])
 
-        if line.startswith("MERGE_LIST"):
+        if line.startswith("MERGE_LIST") or line.startswith("MERGE_POOL"):
             func_name = lines[i-2].split(" ")[0]
             blacklist_export.add(func_name[:-1]) # -1 to remove : from the label
             continue
@@ -68,6 +202,14 @@ with open(sys.argv[1], "r") as file:
             imported_label = lines[i].strip().split(".IMPORT")[1].strip()
             if imported_label in exports or imported_label in labels:
                 continue
+
+        if lines[i].strip().startswith("MERGE_POOL"):
+            merge_pool(lines[i].split("(")[1].split(")")[0].strip())
+            continue
+
+        if lines[i].strip().startswith("REMOVE_NEAR"):
+            remove_near(lines[i].split("(")[1].split(")")[0].strip())
+            continue
 
         if lines[i].strip().startswith("MERGE_LIST"):
             # remove last two function definition lines
@@ -178,6 +320,9 @@ with open(sys.argv[1], "r") as file:
        
         #else:
         
+
+if any(line.startswith("MERGE_POOL") for line in map(str.strip, lines)):
+    out_lines = remove_unused_pools(out_lines)
 
 with open(sys.argv[1], "w") as file:
     if len(import_queue) > 0:

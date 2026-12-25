@@ -12,7 +12,7 @@ INLINE_ASM(_bhCheckWallType, 0x354, "asm/nonmatching/./hitchk/_bhCheckWallType.s
 INLINE_ASM(_bhCheckWallType2, 0x49c, "asm/nonmatching/./hitchk/_bhCheckWallType2.src");
 
 // MERGE_LIST([["h'FF580084", 132]]);
-INLINE_ASM(_func_8C0E95CC, 0x4e, "asm/nonmatching/./hitchk/_func_8C0E95CC.src");
+INLINE_ASM(_bhCheckWallRefAngle, 0x4e, "asm/nonmatching/./hitchk/_bhCheckWallRefAngle.src");
 
 // MERGE_LIST([['_rom', '_lbl_8C0E96A0'], ['_sys', '_lbl_8C0E96A4'], ["h'00028A90", '_lbl_8C0E96A8'], ['_lbl_8C0EADE8', '_lbl_8C0E96AC'], ["h'00A4FF58", 65368], ["h'00A000A4", 164], ["h'009C00A0", 160], ["h'0098009C", 156], ["h'00940098", 152], ["h'01180094", 148]]);
 INLINE_ASM(_func_8C0E961A, 0x17fe, "asm/nonmatching/./hitchk/_func_8C0E961A.src");

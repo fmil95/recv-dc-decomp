@@ -72,7 +72,7 @@ INLINE_ASM(_bhEff_E12_FireManager, 0x7e, "asm/nonmatching/./effsub2/_bhEff_E12_F
 // MERGE_LIST([['_bhEff_E12_FireBurstDraw', '_lbl_8C0D34C0'], ['_sys', '_lbl_8C0D34C4'], ["h'000222E4", '_lbl_8C0D34C8'], ["h'04B002E8", 744], ["h'000262E8", '_lbl_8C0D34CC'], ["h'03D404B0", 1200], ["h'008003D4", 980], ["h'FF400080", 128], ['_bhSetExtraEffectWork', '_lbl_8C0D34BC']]);
 INLINE_ASM(_bhEff_E12_FireBurstDraw, 0x170, "asm/nonmatching/./effsub2/_bhEff_E12_FireBurstDraw.src");
 
-// MERGE_LIST([["h'03B00340", 832], ["h'03F803B0", 944], ["h'00C003F8", 1016], ["h'740800C0", 192], ['_njUnitMatrix', '_lbl_8C0D35C0'], ['_njTranslateEx', '_lbl_8C0D35C4'], ['_njRotateEx', '_lbl_8C0D35C8'], ['_njGetMatrix', '_lbl_8C0D35CC'], ['_njMultiMatrix', '_lbl_8C0D35D0'], ['_lbl_8C197474', '_lbl_8C0D35D4'], ['_lbl_8C19597C', '_lbl_8C0D35D8'], ['_njSetSystemAttr', '_lbl_8C0D35DC'], ['_sys', '_lbl_8C0D35E0'], ['_njFogEnable', '_lbl_8C0D35E4']]);
+// MERGE_LIST([["h'03B00340", 832], ["h'03F803B0", 944], ["h'00C003F8", 1016], ["h'740800C0", 192], ['_njUnitMatrix', '_lbl_8C0D35C0'], ['_njTranslateEx', '_lbl_8C0D35C4'], ['_njRotateEx', '_lbl_8C0D35C8'], ['_njGetMatrix', '_lbl_8C0D35CC'], ['_njMultiMatrix', '_lbl_8C0D35D0'], ['_lbl_8C197474', '_lbl_8C0D35D4'], ['_njScaleEx', '_lbl_8C0D35D8'], ['_njSetSystemAttr', '_lbl_8C0D35DC'], ['_sys', '_lbl_8C0D35E0'], ['_njFogEnable', '_lbl_8C0D35E4']]);
 INLINE_ASM(_bhEff_E12_Fire2, 0x1d0, "asm/nonmatching/./effsub2/_bhEff_E12_Fire2.src");
 
 // MERGE_LIST([["h'008003B0", 944], ["h'04B00080", 128], ["h'00FFFFFF", '_lbl_8C0D380C'], ['_lbl_8C0D4F88', '_lbl_8C0D3810'], ['_lbl_8C1646A4', '_lbl_8C0D3814'], ["h'3DC00000", '_lbl_8C0D3818'], ['_bhEff_SetUVInfo', '_lbl_8C0D381C'], ['_sys', '_lbl_8C0D3820'], ["h'000222E4", '_lbl_8C0D3824'], ["h'000262E8", '_lbl_8C0D3828'], ["h'036C0368", 872], ["h'03B0036C", 876]]);
@@ -98,7 +98,7 @@ INLINE_ASM(_bhEff_E14_Mucus, 0x2be, "asm/nonmatching/./effsub2/_bhEff_E14_Mucus.
 // MERGE_LIST([["h'000262E8", '_lbl_8C0D4A14'], ["h'000222E4", '_lbl_8C0D4A18']]);
 INLINE_ASM(_bhEff_E14_MucusDraw, 0x88, "asm/nonmatching/./effsub2/_bhEff_E14_MucusDraw.src");
 
-// MERGE_LIST([['_lbl_8C241054', '_lbl_8C0D4A20'], ['_njColorBlendingMode', '_lbl_8C0D4A40'], ["h'04B00088", 136], ['_njSetMatrix', '_lbl_8C0D4A24'], ["h'04AC04B0", 1200], ["h'04A404AC", 1196], ['_lbl_8C1A1D80', '_lbl_8C0D4A44'], ['_njTextureFilterMode', '_lbl_8C0D4A28'], ["h'04A804A4", 1188], ["h'03F804A8", 1192], ['_sys', '_lbl_8C0D4A2C'], ["h'04D403F8", 1016], ["h'0001ED0C", '_lbl_8C0D4A30'], ['_njSetTexture', '_lbl_8C0D4A34'], ["h'00021978", '_lbl_8C0D4A38'], ["h'01000000", '_lbl_8C0D4A1C'], ['_njSetTextureNum', '_lbl_8C0D4A3C']]);
+// MERGE_LIST([['_lbl_8C241054', '_lbl_8C0D4A20'], ['_njColorBlendingMode', '_lbl_8C0D4A40'], ["h'04B00088", 136], ['_njSetMatrix', '_lbl_8C0D4A24'], ["h'04AC04B0", 1200], ["h'04A404AC", 1196], ['_njDrawTexture3DEx', '_lbl_8C0D4A44'], ['_njTextureFilterMode', '_lbl_8C0D4A28'], ["h'04A804A4", 1188], ["h'03F804A8", 1192], ['_sys', '_lbl_8C0D4A2C'], ["h'04D403F8", 1016], ["h'0001ED0C", '_lbl_8C0D4A30'], ['_njSetTexture', '_lbl_8C0D4A34'], ["h'00021978", '_lbl_8C0D4A38'], ["h'01000000", '_lbl_8C0D4A1C'], ['_njSetTextureNum', '_lbl_8C0D4A3C']]);
 INLINE_ASM(_bhEff_DamagePoint, 0x13a, "asm/nonmatching/./effsub2/_bhEff_DamagePoint.src");
 
 // MERGE_LIST([["h'000262E8", '_lbl_8C0D4B40'], ["h'03D403A8", 936], ["h'008003D4", 980], ["h'00000080", 128], ["h'BECCCCCD", '_lbl_8C0D4B34'], ['_sys', '_lbl_8C0D4B38'], ["h'000222E4", '_lbl_8C0D4B3C']]);
@@ -106,7 +106,7 @@ INLINE_ASM(_bhEff_DamagePointDraw, 0x66, "asm/nonmatching/./effsub2/_bhEff_Damag
 
 INLINE_ASM(_bhEff_Draw3DSprite, 0x2ee, "asm/nonmatching/./effsub2/_bhEff_Draw3DSprite.src");
 
-// MERGE_LIST([["h'04A40088", 136], ["h'04A804A4", 1188], ["h'03F804A8", 1192], ["h'045003F8", 1016], ['_njColorBlendingMode', '_lbl_8C0D4F30'], ['_lbl_8C1A1D80', '_lbl_8C0D4F34'], ['_njFogEnable', '_lbl_8C0D4F38']]);
+// MERGE_LIST([["h'04A40088", 136], ["h'04A804A4", 1188], ["h'03F804A8", 1192], ["h'045003F8", 1016], ['_njColorBlendingMode', '_lbl_8C0D4F30'], ['_njDrawTexture3DEx', '_lbl_8C0D4F34'], ['_njFogEnable', '_lbl_8C0D4F38']]);
 INLINE_ASM(_bhEff_SetUVInfo, 0x7a, "asm/nonmatching/./effsub2/_bhEff_SetUVInfo.src");
 
 // MERGE_LIST([["h'04540450", 1104], ["h'04680454", 1108], ["h'04440468", 1128], ["h'04840444", 1092], ["h'03BC0484", 1156], ["h'03C003BC", 956], ["h'044803C0", 960]]);

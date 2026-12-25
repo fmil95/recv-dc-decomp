@@ -20,6 +20,7 @@ import json
 import os
 import re
 import struct
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -105,6 +106,16 @@ def finish(raw, labels):
                 ("local", labels[ref[1]]) if ref and ref[0] == "label" and ref[1] in labels else ref)
             for op, args, ref in raw]
 
+def decode(word):
+    n, m, value = word >> 8 & 15, word >> 4 & 15, word & 255
+    if word == 9:
+        return "nop"
+    if word >> 12 == 6 and word & 15 == 3:
+        return f"mov R{m},R{n}"
+    if word >> 12 in (7, 14):
+        return f"{'add' if word >> 12 == 7 else 'mov'} #{value - 256 if value > 127 else value},R{n}"
+    return None
+
 def parse_target(path):
     raw, labels = [], {}
     for line in open(os.path.join(ROOT, path)):
@@ -115,6 +126,10 @@ def parse_target(path):
             labels[line.split(":")[0]] = len(raw)
             continue
         line = line.strip()
+        data = re.match(r"\.data\.w h'([0-9a-f]+)$", line, re.I)
+        if data and raw and (raw[-1][0] in DELAYED or not (len(raw) > 1 and raw[-2][0] in ("BRA", "RTS", "JMP"))):
+            # still in the middle of the code, the splitter took an instruction for data
+            line = decode(int(data[1], 16)) or line
         if line[0] == ".":
             # alignment in front of a data pool
             if line.lower().startswith(".data") and raw and raw[-1][0] == "NOP" and not (
@@ -129,6 +144,8 @@ def parse_target(path):
                 ref = load_literal(op, addr)
             elif op in ("BSR", "BRA", "BT", "BF", "BT/S", "BF/S"):
                 ref = ("label", label)
+            elif op == "MOVA" and addr is not None:
+                ref = ("mova", load_literal(op, addr)[1])
             else:
                 ref = ("any",)
         raw.append((op, args, ref))
@@ -152,10 +169,34 @@ def parse_value(text):
     except ValueError:
         return ("any",)
 
+def read_pools(path):
+    """label -> {offset: long} for the numbers in the literal pools"""
+    pools, name, offset = {}, None, 0
+    for line in open(os.path.join(ROOT, path), errors="replace"):
+        code = line.partition(";")[0].rstrip()
+        m = re.match(r"^(\w+):", code)
+        if m:
+            name, offset = m[1], 0
+            continue
+        m = re.match(r"\s+\.(DATA|RES)\.([BWL])\s+(.*)", code)
+        if not m or name is None:
+            name = name if not code.strip() else None
+            continue
+        size = {"B": 1, "W": 2, "L": 4}[m[2]]
+        if m[1] == "RES":
+            offset += size * parse_number(m[3])
+            continue
+        for item in m[3].split(","):
+            if size == 4 and re.match(r"^\s*H'[0-9A-F]+\s*$", item):
+                pools.setdefault(name, {})[offset] = parse_number(item)
+            offset += size
+    return pools
+
 def parse_compiled(path):
     """splits a .src written by SHC into its functions"""
     functions = {}
     raw = labels = None
+    pools = read_pools(path)
     for line in open(os.path.join(ROOT, path), errors="replace"):
         line = line.rstrip()
         code, _, comment = line.partition(";")
@@ -180,6 +221,10 @@ def parse_compiled(path):
         if label is not None:
             if op in ("MOV.L", "MOV.W"):
                 ref = parse_value(comment)
+            elif op == "MOVA":
+                name, _, offset = label.partition("+")
+                value = pools.get(name, {}).get(int(offset or 0))
+                ref = ("any",) if value is None else ("mova", value)
             elif label.startswith("_"):
                 ref = ("sym", label[1:], 0)
                 if label in labels:
@@ -227,6 +272,8 @@ def show_ref(ref):
     if ref[0] == "num":
         n = ref[1] & 0xFFFFFFFF
         return names.get(n, f"0x{n:X}")
+    if ref[0] == "mova":
+        return f"{struct.unpack('<f', struct.pack('<I', ref[1]))[0]:.9g}"
     if ref[0] == "local":
         return f"-> {ref[1]}"
     return ref[1] + (f"+0x{ref[2]:X}" if len(ref) > 2 and ref[2] else "")
@@ -264,6 +311,17 @@ def split_functions(text):
         pos = i
     return out
 
+def strip_asm(text):
+    return re.sub(r"(?m)^(INLINE_ASM|MERGE_LIST|MERGE_POOL).*$", "", text)
+
+def with_asm(path, unit):
+    """what the build compiles, the distance to other functions decides between BSR and JSR"""
+    out = os.path.join(ROOT, WORK, unit + ".inline.c")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools/inline_asm_c.py"), path, out], check=True)
+    text = open(out, errors="replace", newline="").read()
+    os.remove(out)
+    return text
+
 def prepare_ps2(text):
     """makes a file of the PS2 decomp digestible for SHC, keeps the line numbers"""
     def include(m):
@@ -275,7 +333,43 @@ def prepare_ps2(text):
     text = re.sub(r'(?m)^#include\s*[<"](?:.*/)?([\w.]+)[>"].*$', include, text)
     text = re.sub(r"(?m)^STRIPPED_DOUBLE_CODE\(\);.*$", "", text)
     text = re.sub(r"__attribute__\s*\(\(.*?\)\)(?=\s*;)", "", text)
+    # these were macros of the Ninja library, the PS2 compiler folded the constants
+    text = re.sub(r"-\s*rand\(\)\s*/\s*-(?:2\.14748\d*E\+?0?9|2147483648\.0)f?", "njRandom()", text)
+    text = convert_angles(text)
+    # Ninja functions, these are only wrappers of the C library
+    text = re.sub(r"\bfloorf\(", "njRoundOff(", text)
+    text = re.sub(r"\bceilf\(", "njRoundUp(", text)
     return '#include "main.h"\n' + text
+
+def bracket_end(text, start):
+    """index after the bracket that closes the one at start"""
+    depth = 0
+    for i in range(start, len(text)):
+        depth += (text[i] == "(") - (text[i] == ")")
+        if not depth:
+            return i + 1
+    return len(text)
+
+def convert_angles(text):
+    """(int)(182.04445f * x) -> NJM_DEG_ANG(x)"""
+    factor = re.compile(r"-?(?:\((?:float|int|short|double)\)\s*)?(?:[\w.]+(?:(?:->|\.)\w+|\[[^\[\]]*\])*)?(\()?")
+    for constant, macro, divisor in ((r"182\.04\d*f?", "NJM_DEG_ANG", "360.0f"),
+                                     (r"10430\.3\d*f?", "NJM_RAD_ANG", "(2.0f * NJD_PI)")):
+        for m in reversed(list(re.finditer(constant + r"\s*\*\s*", text))):
+            x = factor.match(text, m.end())
+            end = bracket_end(text, x.end() - 1) if x[1] else x.end()
+            if end == m.end():
+                continue
+            value = text[m.end():end]
+            before = re.search(r"\(int\)\s*\($", text[:m.start()])
+            if before and text[end:end + 1] == ")":
+                if value.startswith("(") and bracket_end(value, 0) == len(value):
+                    value = value[1:-1]
+                text = f"{text[:before.start()]}{macro}({value}){text[end + 1:]}"
+            else:
+                text = f"{text[:m.start()]}{value} * 65536.0f / {divisor}{text[end:]}"
+        text = re.sub(r"\*\s*" + constant, f"* 65536.0f / {divisor}", text)
+    return text
 
 def compile_unit(unit, text, foreign):
     """compiles a file, functions that don't compile get dropped so the rest can still be checked.
@@ -350,11 +444,11 @@ def main():
         if args.ps2:
             text = prepare_ps2(text)
         else:
-            text = re.sub(r"(?m)^(INLINE_ASM|MERGE_LIST).*$", "", text)
+            text = strip_asm(text)
         wanted = [f[0] for f in split_functions(text) if f[0] in targets
                   and (not args.what or f[0] in only_functions or unit + ".c" in only_files)]
         if wanted:
-            units.append((unit, text, wanted))
+            units.append((unit, text if args.ps2 else with_asm(path, unit), wanted))
 
     with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
         compiled = list(pool.map(lambda u: compile_unit(u[0], u[1], bool(args.ps2)), units))

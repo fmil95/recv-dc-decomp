@@ -25,7 +25,7 @@ INLINE_ASM(_bhEne_SetAcidEffect, 0xc4, "asm/nonmatching/./zonzon1/_bhEne_SetAcid
 // MERGE_LIST([["h'0001ED1A", '_lbl_8C0B70E0'], ['_bhSetEffectTb', '_lbl_8C0B70E4'], ["h'0001ED14", '_lbl_8C0B70DC']]);
 INLINE_ASM(_bhEne_DirTarget, 0x4a, "asm/nonmatching/./zonzon1/_bhEne_DirTarget.src");
 
-// MERGE_LIST([['_lbl_8C132E28', '_lbl_8C0B70E8']]);
+// MERGE_LIST([['_abs', '_lbl_8C0B70E8']]);
 INLINE_ASM(_bhEne_CheckDirTarget, 0x42, "asm/nonmatching/./zonzon1/_bhEne_CheckDirTarget.src");
 
 INLINE_ASM(_bhEne_GetPartsPos, 0x92, "asm/nonmatching/./zonzon1/_bhEne_GetPartsPos.src");

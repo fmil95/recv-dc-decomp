@@ -120,7 +120,7 @@ INLINE_ASM(_func_8C0A40A6, 0x10e, "asm/nonmatching/./en22/_func_8C0A40A6.src");
 
 INLINE_ASM(_func_8C0A41B4, 0x7a, "asm/nonmatching/./en22/_func_8C0A41B4.src");
 
-// MERGE_LIST([['_lbl_8C1390C4', '_lbl_8C0A4304'], ['_lbl_8C132DF0', '_lbl_8C0A4308'], ['_lcmat', '_lbl_8C0A430C'], ['_bhEne_CalcPartsPos', '_lbl_8C0A4310'], ['_plp', '_lbl_8C0A4314'], ['_njDistanceP2P', '_lbl_8C0A4318'], ["h'40400000", '_lbl_8C0A431C']]);
+// MERGE_LIST([['_lbl_8C1390C4', '_lbl_8C0A4304'], ['__slow_mvn', '_lbl_8C0A4308'], ['_lcmat', '_lbl_8C0A430C'], ['_bhEne_CalcPartsPos', '_lbl_8C0A4310'], ['_plp', '_lbl_8C0A4314'], ['_njDistanceP2P', '_lbl_8C0A4318'], ["h'40400000", '_lbl_8C0A431C']]);
 INLINE_ASM(_func_8C0A422E, 0x9e, "asm/nonmatching/./en22/_func_8C0A422E.src");
 
 // MERGE_LIST([['_bhCheckWallType', '_lbl_8C0A4320'], ["h'00000360", 864], ["h'055802D8", 728], ["h'03600558", 1368]]);

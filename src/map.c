@@ -33,7 +33,7 @@ INLINE_ASM(_MapDrawMarker, 0x186, "asm/nonmatching/./map/_MapDrawMarker.src");
 // MERGE_LIST([['_njSetConstantMaterial', '_lbl_8C11B27C'], ['_njDrawSprite2D', '_lbl_8C11B280'], ["h'052C050C", 1292], ["h'02D0052C", 1324], ["h'ED0402D0", 720], ['_mwP', '_lbl_8C11B194'], ['_lbl_8C13D9F4', '_lbl_8C11B1B0'], ["h'000002D4", 724], ["h'3B808081", '_lbl_8C11B278']]);
 INLINE_ASM(_MapDrawBackground, 0x10e, "asm/nonmatching/./map/_MapDrawBackground.src");
 
-// MERGE_LIST([["h'C1800000", '_lbl_8C11B1A0'], ['_lbl_8C1976D4', '_lbl_8C11B1A4'], ["h'42000000", '_lbl_8C11B1A8'], ["h'04FC04F8", 1272], ["h'050C04FC", 1276], ['_MapDrawLine', '_lbl_8C11B1AC'], ['_mwP', '_lbl_8C11B194'], ['_MapDrawFill', '_lbl_8C11B198'], ['_ceilf', '_lbl_8C11B19C']]);
+// MERGE_LIST([["h'C1800000", '_lbl_8C11B1A0'], ['_njRoundOff', '_lbl_8C11B1A4'], ["h'42000000", '_lbl_8C11B1A8'], ["h'04FC04F8", 1272], ["h'050C04FC", 1276], ['_MapDrawLine', '_lbl_8C11B1AC'], ['_mwP', '_lbl_8C11B194'], ['_MapDrawFill', '_lbl_8C11B198'], ['_njRoundUp', '_lbl_8C11B19C']]);
 INLINE_ASM(_MapDrawSprite, 0xd6, "asm/nonmatching/./map/_MapDrawSprite.src");
 
 // MERGE_LIST([['_njDrawSprite2D', '_lbl_8C11B280'], ["h'000002D4", 724], ["h'3B808081", '_lbl_8C11B278'], ['_njSetConstantMaterial', '_lbl_8C11B27C']]);
@@ -76,7 +76,7 @@ INLINE_ASM(_FsprArrowDraw, 0x1f6, "asm/nonmatching/./map/_FsprArrowDraw.src");
 // MERGE_LIST([['_MapCncGet', '_lbl_8C11B900'], ['_MapCnc', '_lbl_8C11B904']]);
 INLINE_ASM(_FsprArrowDraw2, 0x13c, "asm/nonmatching/./map/_FsprArrowDraw2.src");
 
-// MERGE_LIST([["h'76D4038E", 910], ['_lbl_8C1976D4', '_lbl_8C11BA4C'], ['__quick_odd_mvn', '_lbl_8C11BA50'], ["h'00008000", '_lbl_8C11BA54']]);
+// MERGE_LIST([["h'76D4038E", 910], ['_njRoundOff', '_lbl_8C11BA4C'], ['__quick_odd_mvn', '_lbl_8C11BA50'], ["h'00008000", '_lbl_8C11BA54']]);
 INLINE_ASM(_MapEntryTask, 0x46, "asm/nonmatching/./map/_MapEntryTask.src");
 
 // MERGE_LIST([['_FsubTaskMain', '_lbl_8C11BA58'], ['_mwP', '_lbl_8C11BA5C']]);
@@ -124,7 +124,7 @@ INLINE_ASM(_func_8C11C6BA, 0x4, "asm/nonmatching/./map/_func_8C11C6BA.src");
 
 INLINE_ASM(_FsubZoomCursor, 0x22e, "asm/nonmatching/./map/_FsubZoomCursor.src");
 
-// MERGE_LIST([["h'02F80130", 304], ["h'000002F8", 760], ["h'C0E00000", '_lbl_8C11C90C'], ["h'3F000000", '_lbl_8C11C910'], ['_ceilf', '_lbl_8C11C914']]);
+// MERGE_LIST([["h'02F80130", 304], ["h'000002F8", 760], ["h'C0E00000", '_lbl_8C11C90C'], ["h'3F000000", '_lbl_8C11C910'], ['_njRoundUp', '_lbl_8C11C914']]);
 INLINE_ASM(_FsubZoomInfomation, 0x1d0, "asm/nonmatching/./map/_FsubZoomInfomation.src");
 
 INLINE_ASM(_MapCnvArgb2Color, 0x40, "asm/nonmatching/./map/_MapCnvArgb2Color.src");

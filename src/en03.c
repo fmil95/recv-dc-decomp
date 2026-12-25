@@ -139,7 +139,7 @@ INLINE_ASM(_bhEne03_SearchPlayer, 0x160, "asm/nonmatching/./en03/_bhEne03_Search
 
 INLINE_ASM(_bhEne03_DirTarget, 0x78, "asm/nonmatching/./en03/_bhEne03_DirTarget.src");
 
-// MERGE_LIST([['_njCalcPoint', '_lbl_8C05F9E0'], ['_bhArcTan2', '_lbl_8C05F9E4'], ['_lbl_8C132E28', '_lbl_8C05F9E8'], ["h'02D802E8", 744], ['_njSetMatrix', '_lbl_8C05F9D8'], ['_njInvertMatrix', '_lbl_8C05F9DC']]);
+// MERGE_LIST([['_njCalcPoint', '_lbl_8C05F9E0'], ['_bhArcTan2', '_lbl_8C05F9E4'], ['_abs', '_lbl_8C05F9E8'], ["h'02D802E8", 744], ['_njSetMatrix', '_lbl_8C05F9D8'], ['_njInvertMatrix', '_lbl_8C05F9DC']]);
 INLINE_ASM(_bhEne03_GoAHead, 0x56, "asm/nonmatching/./en03/_bhEne03_GoAHead.src");
 
 // MERGE_LIST([["h'02D802E8", 744]]);
