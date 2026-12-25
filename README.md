@@ -23,6 +23,8 @@ The game headers in `src/` come from the [PS2 decompile](https://github.com/fmil
 - `python3 tools/match.py --ps2 ../recvx-decomp` compiles the PS2 code with SHC and compares every function to the original code. Add file or function names to only check those, and `--diff` to see what's different
 - `python3 tools/match.py` does the same for the code in this repo
 - `python3 tools/check_structs.py` checks the struct layouts, run it after changing a header
+- `python3 tools/find_names.py --ps2 ../recvx-decomp` finds names for unnamed functions and data, `--apply` adds them to the symbols (run "make setup" and "make clean" afterwards) and `--review` lists the doubtful ones
+- `python3 tools/check_symbols.py` checks the symbol file for mistakes, "make setup" runs it too
 - `python3 tools/progress.py` shows the progress
 
 # Extra info 

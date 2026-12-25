@@ -42,7 +42,7 @@ INLINE_ASM(_bhSysCallEvent, 0x2a0, "asm/nonmatching/./system/_bhSysCallEvent.src
 
 INLINE_ASM(_bhSysCallMap, 0x268, "asm/nonmatching/./system/_bhSysCallMap.src");
 
-// MERGE_LIST([['_lbl_8C119DCA', '_lbl_8C017F00'], ["h'0002A6A8", '_lbl_8C017F04'], ['_lbl_8C11A038', '_lbl_8C017F08'], ['_bhControlScreenFade', '_lbl_8C017F0C'], ["h'0002A5C4", '_lbl_8C017F10'], ['_bhDrawScreenFade', '_lbl_8C017F14'], ['_lbl_8C119E0C', '_lbl_8C017F18'], ['_njFogEnable', '_lbl_8C017F1C'], ['_lbl_8C1141C6', '_lbl_8C017F20'], ['_njFogDisable', '_lbl_8C017EF8'], ["h'0002A5F0", '_lbl_8C017EFC'], ["h'02000400", 1024], ["h'FDFF0200", 512], ["h'A428FDFF", 65023]]);
+// MERGE_LIST([['_bhSetMap', '_lbl_8C017F00'], ["h'0002A6A8", '_lbl_8C017F04'], ['_bhControlMap', '_lbl_8C017F08'], ['_bhControlScreenFade', '_lbl_8C017F0C'], ["h'0002A5C4", '_lbl_8C017F10'], ['_bhDrawScreenFade', '_lbl_8C017F14'], ['_lbl_8C119E0C', '_lbl_8C017F18'], ['_njFogEnable', '_lbl_8C017F1C'], ['_StatusMapFlagInit', '_lbl_8C017F20'], ['_njFogDisable', '_lbl_8C017EF8'], ["h'0002A5F0", '_lbl_8C017EFC'], ["h'02000400", 1024], ["h'FDFF0200", 512], ["h'A428FDFF", 65023]]);
 INLINE_ASM(_bhSysCallItemselect, 0xbc, "asm/nonmatching/./system/_bhSysCallItemselect.src");
 
 // MERGE_LIST([['_bhDeleteYakkyou', '_lbl_8C018020'], ['_njFogEnable', '_lbl_8C018040'], ["h'40400000", '_lbl_8C018024'], ["h'0002A5F0", '_lbl_8C018028'], ['_bhSetScreenFade', '_lbl_8C01802C'], ['_bhDrawScreenFade', '_lbl_8C018030'], ["h'0001B14C", '_lbl_8C018034'], ["h'00008000", '_lbl_8C018038'], ['_njPrintSize', '_lbl_8C01803C']]);
@@ -54,10 +54,10 @@ INLINE_ASM(_bhSysCallMovie, 0x2e8, "asm/nonmatching/./system/_bhSysCallMovie.src
 // MERGE_LIST([['_njFogEnable', '_lbl_8C018500'], ["h'0002A714", '_lbl_8C018504'], ["h'0002A710", '_lbl_8C018508'], ["h'00008000", '_lbl_8C0184FC'], ["h'A70E01B0", 432], ["h'0002A70E", '_lbl_8C0184E4'], ['_bhCopyMainmem2Texmem', '_lbl_8C0184E8'], ["h'0002A718", '_lbl_8C0184EC'], ["h'0001B17C", '_lbl_8C0184F0'], ["h'0002A70C", '_lbl_8C0184F4'], ["h'0001B14C", '_lbl_8C0184F8']]);
 INLINE_ASM(_bhSysCallEnding, 0x6, "asm/nonmatching/./system/_bhSysCallEnding.src");
 
-// MERGE_LIST([['_lbl_8C11F894', '_lbl_8C01850C']]);
+// MERGE_LIST([['_ControlRanking', '_lbl_8C01850C']]);
 INLINE_ASM(_bhSysCallGameover, 0x6, "asm/nonmatching/./system/_bhSysCallGameover.src");
 
-// MERGE_LIST([['_lbl_8C11E680', '_lbl_8C018510']]);
+// MERGE_LIST([['_bhControlGameOver', '_lbl_8C018510']]);
 INLINE_ASM(_bhSysCallTypewriter, 0x58, "asm/nonmatching/./system/_bhSysCallTypewriter.src");
 
 INLINE_ASM(_bhSysCallOption, 0xe2, "asm/nonmatching/./system/_bhSysCallOption.src");
@@ -79,5 +79,5 @@ INLINE_ASM(_bhReturnTitle, 0x62, "asm/nonmatching/./system/_bhReturnTitle.src");
 // MERGE_LIST([["h'00200000", '_lbl_8C01A380'], ["h'00300008", '_lbl_8C01A384'], ["h'FFDFFFFF", '_lbl_8C01A388'], ["h'01001000", 4096], ["h'00300004", '_lbl_8C01A38C'], ["h'FFFDFFFF", '_lbl_8C01A390'], ['_sys', '_lbl_8C01A378'], ["h'00020000", '_lbl_8C01A37C']]);
 INLINE_ASM(_bhExitGame, 0x9c, "asm/nonmatching/./system/_bhExitGame.src");
 
-INLINE_ASM(_func_8C01A3B0, 0xb4, "asm/nonmatching/./system/_func_8C01A3B0.src");
+INLINE_ASM(_bhSetEventTimer, 0xb4, "asm/nonmatching/./system/_bhSetEventTimer.src");
 

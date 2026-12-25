@@ -240,7 +240,7 @@ def print_diff(ours, orig):
 # ---------------------------------------------------------------- compiling
 
 def split_functions(text):
-    """list of (name, start, end) for every function body"""
+    """list of (name, start of the body, end, start of the header)"""
     out, pos = [], 0
     for m in FUNCTION.finditer(text):
         if m.start() < pos:
@@ -260,7 +260,7 @@ def split_functions(text):
             elif text[i] == "}":
                 depth -= 1
             i += 1
-        out.append((m[1], m.end() - 1, i))
+        out.append((m[1], m.end() - 1, i, m.start()))
         pos = i
     return out
 
@@ -284,10 +284,13 @@ def compile_unit(unit, text, foreign):
     functions = split_functions(text)
     failed = {}
     dropped = set()
+    gone = set()  # functions that can't even stay as a prototype
     while True:
         code = text
-        for name, start, end in reversed(functions):
-            if name in failed:
+        for name, start, end, head in reversed(functions):
+            if name in gone:
+                code = code[:head] + "\n" * text.count("\n", head, end) + code[end:]
+            elif name in failed:
                 code = code[:start] + ";" + "\n" * text.count("\n", start, end) + code[end:]
         if dropped:
             code = "\n".join("" if i in dropped else l for i, l in enumerate(code.split("\n"), 1))
@@ -296,9 +299,10 @@ def compile_unit(unit, text, foreign):
         errors = compile_c(base + ".c", base + ".src")
         if not errors:
             return parse_compiled(base + ".src"), failed, None
-        lines = {name: (text.count("\n", 0, start) + 1, text.count("\n", 0, end) + 1)
-                 for name, start, end in functions}
+        lines = {name: (text.count("\n", 0, head) + 1, text.count("\n", 0, end) + 1)
+                 for name, start, end, head in functions}
         found = False
+        new = set()
         for error in errors:
             m = re.match(r"[^(]*?(\w+)\.c\((\d+)\) : \d+ \([EF]\) (.*)", error)
             if m and m[1] == unit:
@@ -308,6 +312,10 @@ def compile_unit(unit, text, foreign):
                     if name not in failed:
                         failed[name] = m[3].strip()
                         found = True
+                    elif name not in gone and name not in new:
+                        gone.add(name)
+                        found = True
+                    new.add(name)
                 if foreign and not inside and line not in dropped and len(dropped) < 50:
                     dropped.add(line)
                     found = True

@@ -1082,7 +1082,7 @@ typedef struct STCAM_WRK
 
 typedef struct FV_WORK
 {
-    // total size: 0xD0
+    // total size: 0xCC (the PS2 version has tex_flg at the end)
 	NJS_ARGB col;           // offset 0x0, size 0x10
 	NJS_TEXNAME fstx[1];    // offset 0x10, size 0xC
 	NJS_TEXLIST fstx_list;  // offset 0x1C, size 0x8
@@ -1116,7 +1116,6 @@ typedef struct FV_WORK
     unsigned char* fsp;     // offset 0xC0, size 0x4
     unsigned char* fspr;    // offset 0xC4, size 0x4
     unsigned char* fspl;    // offset 0xC8, size 0x4
-    unsigned short tex_flg; // offset 0xCC, size 0x2
 } FV_WORK;
 
 typedef struct PARTS

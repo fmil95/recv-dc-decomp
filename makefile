@@ -69,6 +69,7 @@ endif
 
 setup: 
 	$(MAKE) -C tools
+	$(PYTHON) tools/check_symbols.py
 	$(DCSPLIT) 1st_read.yaml
 
 clean:

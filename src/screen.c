@@ -31,13 +31,13 @@ INLINE_ASM(_bhDrawCinesco, 0x124, "asm/nonmatching/./screen/_bhDrawCinesco.src")
 
 INLINE_ASM(_bhDrawScope, 0x52c, "asm/nonmatching/./screen/_bhDrawScope.src");
 
-INLINE_ASM(_func_8C0F2CF0, 0xae, "asm/nonmatching/./screen/_func_8C0F2CF0.src");
+INLINE_ASM(_bhDrawScopeNumber, 0xae, "asm/nonmatching/./screen/_bhDrawScopeNumber.src");
 
 // MERGE_LIST([['_lbl_8C167CDC', '_lbl_8C0F2DA0'], ["h'41800000", '_lbl_8C0F2DA4'], ["h'80000060", '_lbl_8C0F2DA8'], ["h'BFB33333", '_lbl_8C0F2DAC'], ['_lbl_8C199168', '_lbl_8C0F2DB0']]);
 INLINE_ASM(_func_8C0F2D9E, 0x3d8, "asm/nonmatching/./screen/_func_8C0F2D9E.src");
 
 // MERGE_LIST([["h'0000008C", 140], ["h'0002A6DD", '_lbl_8C0F322C'], ["h'43900000", '_lbl_8C0F3230'], ["h'0002A6DC", '_lbl_8C0F3234'], ["h'0002A6DE", '_lbl_8C0F3238'], ["h'43A80000", '_lbl_8C0F323C'], ["h'0002A6DF", '_lbl_8C0F3240']]);
-INLINE_ASM(_func_8C0F3176, 0xe6, "asm/nonmatching/./screen/_func_8C0F3176.src");
+INLINE_ASM(_bhDrawThermoNumber, 0xe6, "asm/nonmatching/./screen/_bhDrawThermoNumber.src");
 
 INLINE_ASM(_bhDrawFullScreenRenderTexture, 0x454, "asm/nonmatching/./screen/_bhDrawFullScreenRenderTexture.src");
 

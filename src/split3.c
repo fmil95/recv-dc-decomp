@@ -37,7 +37,7 @@ INLINE_ASM(_bhCheckNearAttrOffCutRange, 0x182, "asm/nonmatching/./split3/_bhChec
 
 INLINE_ASM(_bhControlActiveCamera, 0xa3c, "asm/nonmatching/./split3/_bhControlActiveCamera.src");
 
-INLINE_ASM(_func_8C0F5EA4, 0x260, "asm/nonmatching/./split3/_func_8C0F5EA4.src");
+INLINE_ASM(_bhSetEventCamera, 0x260, "asm/nonmatching/./split3/_bhSetEventCamera.src");
 
 INLINE_ASM(_bhSetEventFixedCut, 0x1a4, "asm/nonmatching/./split3/_bhSetEventFixedCut.src");
 
