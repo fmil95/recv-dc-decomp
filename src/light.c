@@ -27,3 +27,8 @@ INLINE_ASM(_bhSetHalfLight, 0x1cc, "asm/nonmatching/./light/_bhSetHalfLight.src"
 INLINE_ASM(_bhGetLightVector, 0x4a, "asm/nonmatching/./light/_bhGetLightVector.src");
 
 // MERGE_LIST([['_lbl_8C13A51C', '_lbl_8C0F9CA4'], ['__quick_odd_mvn', '_lbl_8C0F9CA8'], ['_njUnitMatrix', '_lbl_8C0F9CAC'], ['_njRotateZ', '_lbl_8C0F9CB0'], ['_njRotateY', '_lbl_8C0F9CB4'], ['_njRotateX', '_lbl_8C0F9CB8'], ['_njCalcPoint', '_lbl_8C0F9CBC']]);
+INLINE_ASM(_func_8C0F9C08, 0x176, "asm/nonmatching/./light/_func_8C0F9C08.src");
+
+// MERGE_LIST([["h'00028934", '_lbl_8C0F9E60'], ['_njScalor', '_lbl_8C0F9E64'], ["h'00028930", '_lbl_8C0F9E68'], ["h'3F666666", '_lbl_8C0F9E6C'], ["h'437F0000", '_lbl_8C0F9E70'], ["h'00028928", '_lbl_8C0F9E5C']]);
+INLINE_ASM(_func_8C0F9D7E, 0x102, "asm/nonmatching/./light/_func_8C0F9D7E.src");
+

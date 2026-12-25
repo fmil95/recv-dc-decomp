@@ -27,5 +27,7 @@ The game headers in `src/` come from the [PS2 decompile](https://github.com/fmil
 - `python3 tools/check_symbols.py` checks the symbol file for mistakes, "make setup" runs it too
 - `python3 tools/progress.py` shows the progress
 
+The files in `src` are split like the PS2 version. The `unk_` ones are only in the Dreamcast version, so their real names are unknown. "make setup" runs dcsplit through `tools/split.py`, which separates functions that dcsplit merges and keeps the `INLINE_ASM` lines of files with C code up to date.
+
 # Extra info 
 This project has been created using Exant64's Sonic Adventure 2 decompilation repo (sa2dc) as a template, so some rightful credits to him.

@@ -4,9 +4,5 @@ INLINE_ASM(_njUserInit, 0x29a, "asm/nonmatching/./main/_njUserInit.src");
 INLINE_ASM(_njUserMain, 0x56, "asm/nonmatching/./main/_njUserMain.src");
 
 // MERGE_LIST([['_sys', '_lbl_8C010418'], ['_bhSysTaskJumpTab', '_lbl_8C010414'], ['_bhCheckSoftReset', '_lbl_8C01041C']]);
-INLINE_ASM(_njUserExit, 0x26, "asm/nonmatching/./main/_njUserExit.src");
+INLINE_ASM(_njUserExit, 0x8c, "asm/nonmatching/./main/_njUserExit.src");
 
-// MERGE_LIST([['_ExitSoundProgram', '_lbl_8C010420'], ['_BupExit', '_lbl_8C010424'], ['_njExitTexture', '_lbl_8C010428'], ['_njExitPrint', '_lbl_8C01042C'], ['_sbExitSystem', '_lbl_8C010430'], ['_syBtExit', '_lbl_8C010434']]);
-INLINE_ASM(_func_8C0103D2, 0x66, "asm/nonmatching/./main/_func_8C0103D2.src");
-
-// MERGE_LIST([["h'36C37601", 30209], ["h'0009420B", 16907], ["h'E04CFF27", 65319]]);

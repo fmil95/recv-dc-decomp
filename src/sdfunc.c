@@ -118,25 +118,39 @@ INLINE_ASM(_Reset3dSoundFlag, 0xb2, "asm/nonmatching/./sdfunc/_Reset3dSoundFlag.
 INLINE_ASM(_SetUserSoundVolume, 0x1fe, "asm/nonmatching/./sdfunc/_SetUserSoundVolume.src");
 
 // MERGE_LIST([['_DefEne', '_lbl_8C1056E4'], ['_DefBg', '_lbl_8C1056E8'], ['_RequestMidiFadeFunctionEx', '_lbl_8C1056EC'], ['_GsSlotInfoAx', '_lbl_8C1056F8'], ['_DefEvt', '_lbl_8C1056F0'], ['_ObjectInfo', '_lbl_8C1056F4'], ['_RequestAdxFadeFunctionEx', '_lbl_8C1056FC']]);
-INLINE_ASM(_SetUserSoundPan, 0x180, "asm/nonmatching/./sdfunc/_SetUserSoundPan.src");
+INLINE_ASM(_SetUserSoundPan, 0x192, "asm/nonmatching/./sdfunc/_SetUserSoundPan.src");
 
 // MERGE_LIST([['_GsSlotInfoMi', '_lbl_8C105760'], ['_RequestMidiPanFunctionEx', '_lbl_8C105764'], ['_ObjectInfo', '_lbl_8C105768'], ['_DefEvt', '_lbl_8C10575C']]);
-INLINE_ASM(_func_8C10575A, 0x268, "asm/nonmatching/./sdfunc/_func_8C10575A.src");
+INLINE_ASM(_PlayGameSe4Event, 0x11a, "asm/nonmatching/./sdfunc/_PlayGameSe4Event.src");
+
+INLINE_ASM(_CallSystemSeBasic, 0x96, "asm/nonmatching/./sdfunc/_CallSystemSeBasic.src");
+
+INLINE_ASM(_CallSystemSeEx, 0x4, "asm/nonmatching/./sdfunc/_CallSystemSeEx.src");
+
+INLINE_ASM(_CallSystemSe, 0xa, "asm/nonmatching/./sdfunc/_CallSystemSe.src");
+
+INLINE_ASM(_func_8C10592A, 0x2a, "asm/nonmatching/./sdfunc/_func_8C10592A.src");
+
+INLINE_ASM(_StopSystemSe, 0x6, "asm/nonmatching/./sdfunc/_StopSystemSe.src");
+
+INLINE_ASM(_SetSyukanModeSoundParam, 0x26, "asm/nonmatching/./sdfunc/_SetSyukanModeSoundParam.src");
+
+INLINE_ASM(_CallPlayerVoice, 0x42, "asm/nonmatching/./sdfunc/_CallPlayerVoice.src");
 
 // MERGE_LIST([['_ExPlaySe', '_lbl_8C105A40'], ['_RequestInfo', '_lbl_8C105A2C'], ['_lbl_8C32799F', '_lbl_8C105A50'], ['_lbl_8C3262BC', '_lbl_8C105A54'], ['_Room_SoundEnv', '_lbl_8C105A58']]);
-INLINE_ASM(_GetPlayerActionSeSlotNo, 0x60, "asm/nonmatching/./sdfunc/_GetPlayerActionSeSlotNo.src");
+INLINE_ASM(_GetPlayerActionSeSlotNo, 0xa2, "asm/nonmatching/./sdfunc/_GetPlayerActionSeSlotNo.src");
 
 // MERGE_LIST([['__quick_evn_mvn', '_lbl_8C105A28'], ['_lbl_8C168498', '_lbl_8C105A60'], ['_lbl_8C13B718', '_lbl_8C105A5C']]);
-INLINE_ASM(_func_8C105A22, 0x1f8, "asm/nonmatching/./sdfunc/_func_8C105A22.src");
+INLINE_ASM(_CallPlayerFootStepSeEx, 0x1b6, "asm/nonmatching/./sdfunc/_CallPlayerFootStepSeEx.src");
 
 // MERGE_LIST([['_CameraPos', '_lbl_8C105C60'], ["h'4F000000", '_lbl_8C105C80'], ['_lbl_8C327A1C', '_lbl_8C105C64'], ['_lbl_8C3262CC', '_lbl_8C105C84'], ["h'40800000", '_lbl_8C105C78'], ['_lbl_8C327998', '_lbl_8C105C48'], ['_lbl_8C327A18', '_lbl_8C105C68'], ['_ExPlaySe', '_lbl_8C105C88'], ['_RequestInfo', '_lbl_8C105C4C'], ['_lbl_8C327A10', '_lbl_8C105C6C'], ['_lbl_8C13B730', '_lbl_8C105C50'], ['_lbl_8C327A14', '_lbl_8C105C70'], ['_rand', '_lbl_8C105C7C'], ['_lbl_8C132DF0', '_lbl_8C105C54'], ["h'47000000", '_lbl_8C105C74'], ['_lbl_8C13B738', '_lbl_8C105C58'], ['_lbl_8C13B740', '_lbl_8C105C5C']]);
 INLINE_ASM(_CallPlayerFootStepSe, 0x12, "asm/nonmatching/./sdfunc/_CallPlayerFootStepSe.src");
 
 // MERGE_LIST([['_lbl_8C3262BC', '_lbl_8C105C8C']]);
-INLINE_ASM(_CallPlayerActionSe, 0x1a, "asm/nonmatching/./sdfunc/_CallPlayerActionSe.src");
+INLINE_ASM(_CallPlayerActionSe, 0x64, "asm/nonmatching/./sdfunc/_CallPlayerActionSe.src");
 
 // MERGE_LIST([['_lbl_8C3262BC', '_lbl_8C105C8C']]);
-INLINE_ASM(_func_8C105C46, 0xce, "asm/nonmatching/./sdfunc/_func_8C105C46.src");
+INLINE_ASM(_CallPlayerWeaponSeEx, 0x84, "asm/nonmatching/./sdfunc/_CallPlayerWeaponSeEx.src");
 
 // MERGE_LIST([['_RequestInfo', '_lbl_8C105DA0'], ["h'00000100", 256], ['_lbl_8C3262CD', '_lbl_8C105DA4'], ['_lbl_8C13B748', '_lbl_8C105D88'], ['_ExPlaySe', '_lbl_8C105DA8'], ['__quick_evn_mvn', '_lbl_8C105D8C'], ['_SpqFileReadRequestFlag', '_lbl_8C105D90'], ["h'FFFF00FF", '_lbl_8C105D94'], ['_lbl_8C1684A8', '_lbl_8C105D98'], ['_lbl_8C327998', '_lbl_8C105D9C']]);
 INLINE_ASM(_func_8C105D14, 0x4, "asm/nonmatching/./sdfunc/_func_8C105D14.src");
@@ -157,9 +171,9 @@ INLINE_ASM(_StopBackGroundSeEx, 0x4c, "asm/nonmatching/./sdfunc/_StopBackGroundS
 // MERGE_LIST([['_RequestMidiFadeFunction', '_lbl_8C105F08'], ['_lbl_8C1684B8', '_lbl_8C105F10'], ['__quick_odd_mvn', '_lbl_8C105EF4'], ['_lbl_8C13B75C', '_lbl_8C105F18'], ['_lbl_8C102644', '_lbl_8C105F1C']]);
 INLINE_ASM(_func_8C105ED8, 0x4, "asm/nonmatching/./sdfunc/_func_8C105ED8.src");
 
-INLINE_ASM(_func_8C105EDC, 0x44, "asm/nonmatching/./sdfunc/_func_8C105EDC.src");
+INLINE_ASM(_StopBackGroundSe2, 0x44, "asm/nonmatching/./sdfunc/_StopBackGroundSe2.src");
 
-INLINE_ASM(_func_8C105F20, 0x4e, "asm/nonmatching/./sdfunc/_func_8C105F20.src");
+INLINE_ASM(_CallDoorSe, 0x4e, "asm/nonmatching/./sdfunc/_CallDoorSe.src");
 
 // MERGE_LIST([['_lbl_8C13B768', '_lbl_8C106084'], ['_lbl_8C132DF0', '_lbl_8C106088'], ['_RequestInfo', '_lbl_8C10608C'], ['_lbl_8C3262CA', '_lbl_8C106090'], ['_lbl_8C10255E', '_lbl_8C106094']]);
 INLINE_ASM(_RequestEnemySeBasic, 0xac, "asm/nonmatching/./sdfunc/_RequestEnemySeBasic.src");
@@ -171,10 +185,10 @@ INLINE_ASM(_func_8C10602C, 0x10, "asm/nonmatching/./sdfunc/_func_8C10602C.src");
 
 INLINE_ASM(_RequestEnemySeEx, 0x16, "asm/nonmatching/./sdfunc/_RequestEnemySeEx.src");
 
-INLINE_ASM(_ChechPlayEnemySe, 0x30, "asm/nonmatching/./sdfunc/_ChechPlayEnemySe.src");
+INLINE_ASM(_ChechPlayEnemySe, 0x6e, "asm/nonmatching/./sdfunc/_ChechPlayEnemySe.src");
 
 // MERGE_LIST([['_EnemySlotInfo', '_lbl_8C1060BC']]);
-INLINE_ASM(_func_8C106082, 0x9a, "asm/nonmatching/./sdfunc/_func_8C106082.src");
+INLINE_ASM(_func_8C1060C0, 0x5c, "asm/nonmatching/./sdfunc/_func_8C1060C0.src");
 
 // MERGE_LIST([["h'030000C8", 200], ['_DefEne', '_lbl_8C1061CC'], ['_RequestSeFadeFunction', '_lbl_8C1061D0'], ['_EnemySlotInfo', '_lbl_8C1061D4'], ['_lbl_8C107C1C', '_lbl_8C1061D8']]);
 INLINE_ASM(_func_8C10611C, 0x6e, "asm/nonmatching/./sdfunc/_func_8C10611C.src");
@@ -307,14 +321,18 @@ INLINE_ASM(_Com_ExecRoomFadeIn, 0x118, "asm/nonmatching/./sdfunc/_Com_ExecRoomFa
 INLINE_ASM(_func_8C107316, 0x54, "asm/nonmatching/./sdfunc/_func_8C107316.src");
 
 // MERGE_LIST([['_lbl_8C3262E8', '_lbl_8C107380'], ["h'00E300A3", 163], ["h'019000E3", 227], ['_lbl_8C13B7E0', '_lbl_8C107394'], ["h'00000190", 400], ['__quick_evn_mvn', '_lbl_8C107398'], ['_ReqFadeBgmNo', '_lbl_8C10737C']]);
-INLINE_ASM(_Com_ExecCallBgm_And_BgSe, 0x4, "asm/nonmatching/./sdfunc/_Com_ExecCallBgm_And_BgSe.src");
+INLINE_ASM(_Com_ExecCallBgm_And_BgSe, 0x32, "asm/nonmatching/./sdfunc/_Com_ExecCallBgm_And_BgSe.src");
 
-INLINE_ASM(_Com_StartInitScript, 0x7a, "asm/nonmatching/./sdfunc/_Com_StartInitScript.src");
+INLINE_ASM(_Com_StartInitScript, 0x4c, "asm/nonmatching/./sdfunc/_Com_StartInitScript.src");
 
-// MERGE_LIST([['_GsSlotInfoAx', '_lbl_8C107600'], ['_CustomMidiSlotDef', '_lbl_8C107604'], ['_StartInitScriptFlag', '_lbl_8C1075EC'], ['_lbl_8C102644', '_lbl_8C1075F0'], ['_memset', '_lbl_8C1075F4'], ['_lbl_8C327998', '_lbl_8C1075F8'], ['_GsSlotInfoMi', '_lbl_8C1075FC']]);
 INLINE_ASM(_Com_FinishInitScript, 0x4, "asm/nonmatching/./sdfunc/_Com_FinishInitScript.src");
 
 INLINE_ASM(_ExecuteSoundCommand, 0x62, "asm/nonmatching/./sdfunc/_ExecuteSoundCommand.src");
+
+// MERGE_LIST([['_GsSlotInfoAx', '_lbl_8C107600'], ['_CustomMidiSlotDef', '_lbl_8C107604'], ['_StartInitScriptFlag', '_lbl_8C1075EC'], ['_lbl_8C102644', '_lbl_8C1075F0'], ['_memset', '_lbl_8C1075F4'], ['_lbl_8C327998', '_lbl_8C1075F8'], ['_GsSlotInfoMi', '_lbl_8C1075FC']]);
+
+
+
 
 // MERGE_LIST([['_lbl_8C168790', '_lbl_8C107608'], ['_lbl_8C327990', '_lbl_8C10760C']]);
 INLINE_ASM(_SendSoundCommand, 0x1e, "asm/nonmatching/./sdfunc/_SendSoundCommand.src");
@@ -335,9 +353,9 @@ INLINE_ASM(_func_8C107592, 0x32, "asm/nonmatching/./sdfunc/_func_8C107592.src");
 INLINE_ASM(_func_8C1075C4, 0x22, "asm/nonmatching/./sdfunc/_func_8C1075C4.src");
 
 // MERGE_LIST([['_lbl_8C103C24', '_lbl_8C107648'], ['_lbl_8C1684FC', '_lbl_8C10762C'], ['_lbl_8C3279C4', '_lbl_8C107634']]);
-INLINE_ASM(_func_8C1075E6, 0x4, "asm/nonmatching/./sdfunc/_func_8C1075E6.src");
+INLINE_ASM(_func_8C1075E6, 0x66, "asm/nonmatching/./sdfunc/_func_8C1075E6.src");
 
-INLINE_ASM(_func_8C1075EA, 0x9c, "asm/nonmatching/./sdfunc/_func_8C1075EA.src");
+INLINE_ASM(_func_8C10764C, 0x3a, "asm/nonmatching/./sdfunc/_func_8C10764C.src");
 
 // MERGE_LIST([['_lbl_8C1684FC', '_lbl_8C1077E0'], ['_lbl_8C3279C4', '_lbl_8C1077E4'], ['_lbl_8C103B22', '_lbl_8C1077E8'], ['_lbl_8C3279EC', '_lbl_8C1077EC'], ['_lbl_8C168500', '_FileReadStatus']]);
 INLINE_ASM(_func_8C107686, 0x2c, "asm/nonmatching/./sdfunc/_func_8C107686.src");
@@ -358,18 +376,18 @@ INLINE_ASM(_ExecFileManager, 0x5c, "asm/nonmatching/./sdfunc/_ExecFileManager.sr
 INLINE_ASM(_PlayStartMovieEx, 0x208, "asm/nonmatching/./sdfunc/_PlayStartMovieEx.src");
 
 // MERGE_LIST([['_lbl_8C103772', '_lbl_8C107980'], ["h'80000000", '_lbl_8C107984'], ['_lbl_8C103760', '_lbl_8C107988'], ["h'654E0080", 128], ['_StopBgm', '_lbl_8C10795C'], ['_StopVoice', '_lbl_8C107960'], ['_lbl_8C103DC0', '_lbl_8C107964'], ['_lbl_8C13B7E8', '_lbl_8C107968'], ['_sprintf', '_lbl_8C10796C'], ['_lbl_8C10369C', '_lbl_8C107970'], ['_SetSfdDislpaySize', '_lbl_8C107974'], ['_lbl_8C1687CC', '_lbl_8C107978'], ["h'4479C000", '_lbl_8C10797C']]);
-INLINE_ASM(_func_8C107956, 0x4, "asm/nonmatching/./sdfunc/_func_8C107956.src");
+INLINE_ASM(_func_8C107956, 0x36, "asm/nonmatching/./sdfunc/_func_8C107956.src");
 
-INLINE_ASM(_func_8C10795A, 0x64, "asm/nonmatching/./sdfunc/_func_8C10795A.src");
-
-// MERGE_LIST([['_StopMw', '_lbl_8C107BA0'], ['_bhReleaseFreeMemory', '_lbl_8C107BA4'], ['_AdxDef', '_lbl_8C107BA8'], ['_WakeupAdxStream', '_lbl_8C107BAC'], ['_MovieInfo', '_lbl_8C107B9C']]);
-INLINE_ASM(_func_8C1079BE, 0x4, "asm/nonmatching/./sdfunc/_func_8C1079BE.src");
+INLINE_ASM(_PlayStopMovieEx, 0x32, "asm/nonmatching/./sdfunc/_PlayStopMovieEx.src");
 
 // MERGE_LIST([['_StopMw', '_lbl_8C107BA0'], ['_bhReleaseFreeMemory', '_lbl_8C107BA4'], ['_AdxDef', '_lbl_8C107BA8'], ['_WakeupAdxStream', '_lbl_8C107BAC'], ['_MovieInfo', '_lbl_8C107B9C']]);
-INLINE_ASM(_func_8C1079C2, 0x6, "asm/nonmatching/./sdfunc/_func_8C1079C2.src");
+INLINE_ASM(_PlayStopMovie, 0x4, "asm/nonmatching/./sdfunc/_PlayStopMovie.src");
+
+// MERGE_LIST([['_StopMw', '_lbl_8C107BA0'], ['_bhReleaseFreeMemory', '_lbl_8C107BA4'], ['_AdxDef', '_lbl_8C107BA8'], ['_WakeupAdxStream', '_lbl_8C107BAC'], ['_MovieInfo', '_lbl_8C107B9C']]);
+INLINE_ASM(_CheckPlayEndMovie, 0x6, "asm/nonmatching/./sdfunc/_CheckPlayEndMovie.src");
 
 // MERGE_LIST([['_lbl_8C327A06', '_lbl_8C107BB0']]);
-INLINE_ASM(_func_8C1079C8, 0x12, "asm/nonmatching/./sdfunc/_func_8C1079C8.src");
+INLINE_ASM(_GetTimeMoive, 0x12, "asm/nonmatching/./sdfunc/_GetTimeMoive.src");
 
 // MERGE_LIST([['_lbl_8C327A06', '_lbl_8C107BB0'], ['_lbl_8C1034E8', '_lbl_8C107BB4']]);
 INLINE_ASM(_WaitPrePlayMovie, 0x8a, "asm/nonmatching/./sdfunc/_WaitPrePlayMovie.src");
@@ -381,10 +399,10 @@ INLINE_ASM(_PlayMovieMain, 0xd4, "asm/nonmatching/./sdfunc/_PlayMovieMain.src");
 INLINE_ASM(_SetEventVibrationMode, 0x6, "asm/nonmatching/./sdfunc/_SetEventVibrationMode.src");
 
 // MERGE_LIST([['_lbl_8C327A0C', '_lbl_8C107BE0']]);
-INLINE_ASM(_func_8C107B3E, 0x5c, "asm/nonmatching/./sdfunc/_func_8C107B3E.src");
+INLINE_ASM(_func_8C107B3E, 0xba, "asm/nonmatching/./sdfunc/_func_8C107B3E.src");
 
 // MERGE_LIST([['_lbl_8C327A0C', '_lbl_8C107BE0'], ['_sys', '_lbl_8C107BE4'], ["h'00400000", '_lbl_8C107BE8'], ['_lbl_8C16882C', '_lbl_8C107BEC'], ['_lbl_8C1688AC', '_lbl_8C107BF0'], ['_StartVibration', '_lbl_8C107BF4']]);
-INLINE_ASM(_func_8C107B9A, 0x70, "asm/nonmatching/./sdfunc/_func_8C107B9A.src");
+INLINE_ASM(_StartVibrationEx, 0x12, "asm/nonmatching/./sdfunc/_StartVibrationEx.src");
 
 // MERGE_LIST([['_CurrentPortId', '_lbl_8C107C78']]);
 INLINE_ASM(_StopVibrationBasic, 0x12, "asm/nonmatching/./sdfunc/_StopVibrationBasic.src");
@@ -408,11 +426,11 @@ INLINE_ASM(_func_8C107C6A, 0x4, "asm/nonmatching/./sdfunc/_func_8C107C6A.src");
 
 INLINE_ASM(_ReadPlayLog, 0x4, "asm/nonmatching/./sdfunc/_ReadPlayLog.src");
 
-INLINE_ASM(_func_8C107C72, 0x4, "asm/nonmatching/./sdfunc/_func_8C107C72.src");
+INLINE_ASM(_WritePlayLog, 0x1a, "asm/nonmatching/./sdfunc/_WritePlayLog.src");
 
-INLINE_ASM(_func_8C107C76, 0xa6, "asm/nonmatching/./sdfunc/_func_8C107C76.src");
+
 
 // MERGE_LIST([['_Pad', '_lbl_8C107DA0'], ['_lbl_8C327B1C', '_lbl_8C107DA4'], ["h'00020000", '_lbl_8C107DA8'], ["h'00010000", '_lbl_8C107DAC'], ['_lbl_8C327C3C', '_lbl_8C107DB0'], ['_CurrentPortId', '_lbl_8C107DB4'], ['_SoftResetFlag', '_lbl_8C107DB8'], ["h'00800120", 288], ["h'00000080", 128]]);
-INLINE_ASM(_func_8C107D1C, 0x4, "asm/nonmatching/./sdfunc/_func_8C107D1C.src");
+
 
 // MERGE_LIST([['_Pad', '_lbl_8C107DA0'], ['_lbl_8C327B1C', '_lbl_8C107DA4'], ["h'00020000", '_lbl_8C107DA8'], ["h'00010000", '_lbl_8C107DAC'], ['_lbl_8C327C3C', '_lbl_8C107DB0'], ['_CurrentPortId', '_lbl_8C107DB4'], ['_SoftResetFlag', '_lbl_8C107DB8'], ["h'00800120", 288], ["h'00000080", 128]]);
