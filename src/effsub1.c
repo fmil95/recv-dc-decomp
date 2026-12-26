@@ -1,188 +1,1875 @@
-INLINE_ASM(_bhEffDmy, 0x6, "asm/nonmatching/./effsub1/_bhEffDmy.src");
+#include "main.h"
+#include "effect.h"
+#include "effsub1.h"
+#include "flag.h"
+#include "hitchk.h"
+#include "njplus.h"
+#include "player.h"
+#include "pwksub.h"
+#include "sdfunc.h"
+#include "weapon.h"
+
+extern UV_WORK uvinfo_l[13];
+extern UV_WORK uvinfo_m[12];
+extern UV_WORK uvinfo_s[14];
+extern UV_WORK uvinfo_f0_bhEff010[5];
+extern UV_WORK uvinfo_t0_bhEff011[18];
+extern UV_WORK uvinfo_tb[17];
+extern UV_WORK uvinfo_c0[10];
+extern UV_WORK uvinfo_c1[11];
+extern UV_WORK uvinfo_c2[11];
+extern UV_WORK uvinfo_c3[6];
+extern UV_WORK uvinfo_c4[11];
+extern UV_WORK uvinfo_smk[9];
+extern UV_WORK uvinfo_oil_bhEff011[13];
+extern NJS_POINT3 pos[2];
+extern NJS_COLOR col[2];
+extern UV_WORK uvinfo_bhDraw107[6];
+extern NJS_TEXTURE_VTX tv_bhDraw107[4];
+extern UV_WORK uvinfo_p0_bhEff119[16];
+extern UV_WORK uvinfo_p0_bhEff121[9];
+extern UV_WORK uvinfo_p0_bhEff122[3];
+extern UV_WORK uvinfo_p0_bhEff123[4];
+
+void bhEffDmy(O_WRK* op)
+{
+    op->flg = 0;
+}
 
 INLINE_ASM(_bhEffFil, 0x20c, "asm/nonmatching/./effsub1/_bhEffFil.src");
 
-// MERGE_LIST([["h'049C0450", 1104], ["h'0458049C", 1180], ["h'A6120458", 1112], ["h'0002A612", '_lbl_8C0BE45C'], ["h'00FFFFFF", '_lbl_8C0BE460'], ['_cam', '_lbl_8C0BE464'], ['_sys', '_lbl_8C0BE468'], ["h'0002A610", '_lbl_8C0BE46C'], ["h'FEFFFFFF", '_lbl_8C0BE470'], ["h'00025EE8", '_lbl_8C0BE474'], ["h'000222DC", '_lbl_8C0BE478']]);
 INLINE_ASM(_bhEffBG, 0xae, "asm/nonmatching/./effsub1/_bhEffBG.src");
 
-// MERGE_LIST([["h'000222D0", '_lbl_8C0BE5BC'], ["h'00024CE8", '_lbl_8C0BE5B8'], ["h'04100001", '_lbl_8C0BE5A8'], ["h'3F200000", '_lbl_8C0BE5AC'], ["h'3EF00000", '_lbl_8C0BE5B0'], ['_sys', '_lbl_8C0BE5B4'], ["h'045804B0", 1200], ["h'04680458", 1112], ["h'04840468", 1128], ["h'02E00484", 1156]]);
 INLINE_ASM(_bhEff2D, 0x1ec, "asm/nonmatching/./effsub1/_bhEff2D.src");
 
 INLINE_ASM(_bhEff000, 0x982, "asm/nonmatching/./effsub1/_bhEff000.src");
 
-// MERGE_LIST([["h'03D003CC", 972], ["h'03D403D0", 976], ["h'039003D4", 980], ["h'01060390", 912], ["h'00000106", 262], ["h'3EB33333", '_lbl_8C0BF0A8'], ["h'3F000000", '_lbl_8C0BF0AC'], ["h'4BB40000", '_lbl_8C0BF0B0'], ['_CallYakkyouSe', '_lbl_8C0BF0B4'], ["h'000222B8", '_lbl_8C0BF0B8']]);
 INLINE_ASM(_bhEff001, 0x242, "asm/nonmatching/./effsub1/_bhEff001.src");
 
-// MERGE_LIST([["h'000222BC", '_lbl_8C0BF300'], ["h'00840088", 136], ["h'00000084", 132], ["h'01000000", '_lbl_8C0BF2EC'], ["h'40000000", '_lbl_8C0BF2F0'], ['_sys', '_lbl_8C0BF2F4'], ["h'FEFFFFFF", '_lbl_8C0BF2F8'], ["h'00022AE8", '_lbl_8C0BF2FC']]);
 INLINE_ASM(_bhEff002, 0x8a0, "asm/nonmatching/./effsub1/_bhEff002.src");
 
 INLINE_ASM(_func_8C0BFB44, 0x1152, "asm/nonmatching/./effsub1/_func_8C0BFB44.src");
 
-// MERGE_LIST([["h'400003F8", 1016], ["h'2AAA4000", 16384], ["h'01282AAA", 10922], ["h'04B00128", 296], ['_njRotateZ', '_lbl_8C0C0D0C'], ['_njColorBlendingMode', '_lbl_8C0C0D10']]);
 INLINE_ASM(_bhEff003, 0x216, "asm/nonmatching/./effsub1/_bhEff003.src");
 
-// MERGE_LIST([["h'04B003D4", 980], ["h'3F4CCCCD", '_lbl_8C0C0F44'], ['_sys', '_lbl_8C0C0F48'], ["h'000262E8", '_lbl_8C0C0F4C'], ["h'000222E4", '_lbl_8C0C0F50']]);
-INLINE_ASM(_bhEff004, 0x4, "asm/nonmatching/./effsub1/_bhEff004.src");
+void bhEff004()
+{
 
-INLINE_ASM(_bhEff005, 0x14e, "asm/nonmatching/./effsub1/_bhEff005.src");
+}
 
-// MERGE_LIST([["h'41000000", '_lbl_8C0C1084'], ['_sys', '_lbl_8C0C1088'], ["h'00023CE8", '_lbl_8C0C108C'], ["h'000222C8", '_lbl_8C0C1090'], ["h'03C003BC", 956], ["h'045003C0", 960], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'03D4049C", 1180], ["h'04B003D4", 980]]);
+MERGE_POOL(_bhEff004);
+
+void bhEff005(O_WRK* op)
+{
+    UV_WORK* uvp; 
+
+    switch (op->mode0) 
+    {
+    case 0:
+        op->tex_id = 5;
+
+        op->flg |= 0x4100000;
+
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->ct0 = 0;
+
+        op->ani_ct = op->mdlver;
+
+        op->mode0 = 1;
+        break;
+    }
+
+    switch (op->type) 
+    {                            
+    case 0:
+        uvp = &uvinfo_s[op->ct0];
+        break;
+    case 1:
+        uvp = &uvinfo_m[op->ct0];
+        break;
+    case 2:
+        uvp = &uvinfo_l[op->ct0];
+        break;
+    }
+
+    if (uvp->u == -1.0f) 
+    {
+        op->flg = 0;
+        return;
+    }
+
+    op->sx = 8.0f * (op->sxb * uvp->xs);
+    op->sy = 8.0f * (op->syb * uvp->ys);
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    op->ct0++;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff005);
+
 INLINE_ASM(_bhEff006, 0x20a, "asm/nonmatching/./effsub1/_bhEff006.src");
 
 INLINE_ASM(_bhEff007, 0x314, "asm/nonmatching/./effsub1/_bhEff007.src");
 
 INLINE_ASM(_bhEff008, 0x16a, "asm/nonmatching/./effsub1/_bhEff008.src");
 
-// MERGE_LIST([["h'03D402E8", 744], ["h'045003D4", 980], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'0444049C", 1180], ['_lbl_8C160314', '_lbl_8C0C1728'], ['_sys', '_lbl_8C0C172C'], ["h'00023CE8", '_lbl_8C0C1730'], ["h'000222C8", '_lbl_8C0C1734']]);
 INLINE_ASM(_bhEff009, 0x202, "asm/nonmatching/./effsub1/_bhEff009.src");
 
-INLINE_ASM(_bhEff010, 0x180, "asm/nonmatching/./effsub1/_bhEff010.src");
+void bhEff010(O_WRK* op) 
+{
+    UV_WORK* uvp;
 
-// MERGE_LIST([["h'03D403CC", 972], ["h'02E803D4", 980], ["h'045002E8", 744], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'0458049C", 1180], ["h'3F4CCCCD", '_lbl_8C0C1AC8'], ['_sys', '_lbl_8C0C1ACC'], ["h'00023CE8", '_lbl_8C0C1AD0'], ["h'000222C8", '_lbl_8C0C1AD4']]);
-INLINE_ASM(_bhEff011, 0x5b4, "asm/nonmatching/./effsub1/_bhEff011.src");
+    switch (op->mode0) 
+    {
+    case 0:
+        op->tex_id = 19;
 
-INLINE_ASM(_bhEff012, 0x254, "asm/nonmatching/./effsub1/_bhEff012.src");
+        op->flg |= 0x4100000;
+
+        op->tv[0].x = -1.0f;
+        op->tv[0].y = -2.0f;
+        op->tv[0].z = 0;
+
+        op->tv[1].x = 1.0f;
+        op->tv[1].y = -2.0f;
+        op->tv[1].z = 0;
+
+        op->tv[2].x = -1.0f;
+        op->tv[2].y = 0;
+        op->tv[2].z = 0;
+
+        op->tv[3].x = 1.0f;
+        op->tv[3].y = 0;
+        op->tv[3].z = 0;
+
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+
+        if (op->type < 2) 
+        {
+            op->bl_src = 11;
+            op->bl_dst = 3;
+        } 
+        else 
+        {
+            op->bl_src = 8;
+            op->bl_dst = 6;
+        }
+
+        op->yn = op->py;
+
+        op->ani_ct = 0;
+
+        op->ct0 = 0;
+
+        op->exp0 = (unsigned char*)uvinfo_f0_bhEff010;
+
+        op->mode0 = 1;
+        break;
+    }
+
+    uvp = (UV_WORK*)op->exp0 + op->ct0;
+
+    if (uvp->u == -1.0f) 
+    {
+        if (op->type != 0) 
+        {
+            op->flg = 0;
+            return;
+        }
+
+        op->py = op->yn;
+
+        op->ct0 = 0;
+
+        uvp = (UV_WORK*)op->exp0 + op->ct0;
+    }
+
+    if (op->type < 2) 
+    {
+        op->py += 0.8f;
+    }
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    op->ct0++;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff010);
+
+void bhEff011(O_WRK* op)
+{
+    UV_WORK* uvp;
+    switch (op->mode0)
+    {
+    case 0:
+        op->flg = 0x4100001;
+
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+
+        if (op->lkono == 1)
+        {
+            op->tv[0].x = 1.0f;
+            op->tv[0].y = -1.0f;
+            op->tv[0].z = 0;
+
+            op->tv[1].x = -1.0f;
+            op->tv[1].y = -1.0f;
+            op->tv[1].z = 0;
+
+            op->tv[2].x = 1.0f;
+            op->tv[2].y = 1.0f;
+            op->tv[2].z = 0;
+
+            op->tv[3].x = -1.0f;
+            op->tv[3].y = 1.0f;
+            op->tv[3].z = 0;
+        }
+
+        switch (op->mdlver)
+        {
+        case 0:
+            op->tex_id = 34;
+
+            op->bl_src = 8;
+            op->bl_dst = 10;
+
+            op->px -= 0.5f * njSin(op->ay);
+            op->pz -= 0.5f * njCos(op->ay);
+
+            op->ani_ct = 0;
+            op->ct0 = 0;
+
+            switch (op->type)
+            {
+            case 0:
+                op->xn = 0;
+
+                if (op->lkono < 2)
+                {
+                    op->yn = 0.4f;
+                }
+                else
+                {
+                    op->yn = 0.5f;
+                }
+
+                op->exp0 = (unsigned char*)uvinfo_tb;
+
+                op->ani_ct = 1;
+                break;
+            case 1:
+                op->xn = 0;
+
+                if (op->lkono < 2)
+                {
+                    op->yn = 0.8f;
+                }
+                else
+                {
+                    op->yn = 1.0f;
+                }
+
+                op->exp0 = (unsigned char*)uvinfo_tb;
+
+                op->ani_ct = 1;
+                break;
+            case 2:
+                op->tex_id = 36;
+
+                op->xn = 0;
+
+                if (op->lkono < 2)
+                {
+                    op->yn = 0.4f;
+                }
+                else
+                {
+                    op->yn = 0.5f;
+                }
+
+                op->exp0 = (unsigned char*)uvinfo_oil_bhEff011;
+                break;
+            case 10:
+                op->xn = 0;
+
+                if (op->lkono < 2)
+                {
+                    op->yn = 0.2f;
+                }
+                else
+                {
+                    op->yn = 0.25f;
+                }
+
+                op->exp0 = (unsigned char*)uvinfo_t0_bhEff011;
+                break;
+            case 11:
+                op->xn = 0;
+
+                if (op->lkono < 2)
+                {
+                    op->yn = 0.4f;
+                }
+                else
+                {
+                    op->yn = 0.5f;
+                }
+
+                op->exp0 = (unsigned char*)uvinfo_t0_bhEff011;
+                break;
+            }
+
+            break;
+        case 1:
+            op->tex_id = 11;
+
+            if (op->type != 3)
+            {
+                op->bl_src = 8;
+                op->bl_dst = 6;
+            }
+            else
+            {
+                op->bl_src = 8;
+                op->bl_dst = 10;
+            }
+
+            op->ct0 = 0;
+
+            switch (op->flr_no)
+            {
+            case 1:
+                op->px -= 0.5f * njSin(op->ay);
+                op->pz -= 0.5f * njCos(op->ay);
+
+                op->xn = 0.02f * op->sx;
+                op->yn = 0.333f * op->sy;
+                break;
+            default:
+                op->xn = 0;
+                op->yn = 0;
+                break;
+            }
+
+            op->ani_ct = op->type;
+
+            switch (op->type)
+            {
+            case 0:
+                op->exp0 = (unsigned char*)uvinfo_c0;
+                break;
+            case 1:
+                op->exp0 = (unsigned char*)uvinfo_c1;
+                break;
+            case 2:
+                op->exp0 = (unsigned char*)uvinfo_c2;
+                break;
+            case 3:
+                op->exp0 = (unsigned char*)uvinfo_c3;
+                break;
+            case 4:
+                op->exp0 = (unsigned char*)uvinfo_c4;
+                break;
+            default:
+                op->bl_src = 8;
+                op->bl_dst = 10;
+
+                op->exp0 = (unsigned char*)uvinfo_smk;
+
+                op->tex_id = 2;
+
+                op->tv[0].col = 0xC0FFDCC0;
+                op->tv[1].col = 0xC0FFDCC0;
+                op->tv[2].col = 0xC0FFDCC0;
+                op->tv[3].col = 0xC0FFDCC0;
+
+                op->ani_ct = 1;
+                break;
+            }
+
+            break;
+        }
+
+        op->mode0 = 1;
+        break;
+    }
+
+    uvp = (UV_WORK*)op->exp0 + op->ct0;
+
+    if (uvp->u == -1.0f)
+    {
+        op->flg = 0;
+        return;
+    }
+
+    op->sx = 8.0f * (op->sxb * uvp->xs);
+    op->sy = 8.0f * (op->syb * uvp->ys);
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    switch (op->mdlver)
+    {
+    case 0:
+        op->px -= njSin(op->ay) * op->xn;
+        op->pz -= njCos(op->ay) * op->xn;
+
+        switch (op->type)
+        {
+        case 0:
+        case 2:
+            op->py += op->yn;
+
+            op->xn += 0.02f;
+            op->yn -= 0.06f;
+            break;
+        case 1:
+            op->py += op->yn;
+
+            op->xn += 0.03f;
+            op->yn -= 0.15f;
+            break;
+        case 10:
+            op->py += op->yn;
+
+            op->xn += 0.02f;
+            op->yn -= 0.02f;
+            break;
+        case 11:
+            op->py += op->yn;
+
+            op->xn += 0.03f;
+            op->yn -= 0.035f;
+            break;
+        }
+
+        break;
+    case 1:
+        if (op->flr_no != 0)
+        {
+            op->px -= njSin(op->ay) * op->xn;
+            op->pz -= njCos(op->ay) * op->xn;
+            op->py += op->yn;
+
+            op->yn -= 0.03f;
+        }
+        else
+        {
+            op->px += op->lox;
+            op->py += op->loy;
+            op->pz += op->loz;
+
+            op->lox *= 0.7f;
+            op->loy *= 0.7f;
+            op->loz *= 0.7f;
+        }
+
+        break;
+    }
+
+    op->ct0++;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff011);
+
+void bhEff012(O_WRK* op)
+{
+    switch (op->mode0)
+    {
+    case 0:
+        op->flg = 0x4100001;
+
+        op->tex_id = 5;
+
+        op->pn = 3;
+
+        op->pv[0].x = -1.0f;
+        op->pv[0].y = -1.0f;
+        op->pv[0].z = 0;
+
+        op->pv[1].x = 1.0f;
+        op->pv[1].y = -1.0f;
+        op->pv[1].z = 0;
+
+        op->pv[2].x = -1.0f;
+        op->pv[2].y = 1.0f;
+        op->pv[2].z = 0;
+
+        op->pv[3].x = 1.0f;
+        op->pv[3].y = 1.0f;
+        op->pv[3].z = 0;
+
+        op->pv[0].col = 0xFF800000;
+        op->pv[1].col = 0xFF600000;
+        op->pv[2].col = 0xFF200000;
+        op->pv[3].col = 0xFF800000;
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->ani_ct = 0;
+
+        switch (op->type)
+        {
+        case 0:
+            op->xn = 0.5f * (0.2f + (njRandom()));
+            op->yn = 0.5f * (njRandom());
+            break;
+        case 1:
+            op->xn = 0.2f * (0.2f + (njRandom()));
+            op->yn = 0.2f * (njRandom());
+            break;
+        }
+
+        op->az = 65536.0f * (njRandom());
+
+        op->ct0 = 0;
+        op->mode0 = 1;
+        break;
+    }
+
+    op->px -= njSin(op->ay) * op->xn;
+    op->pz -= njCos(op->ay) * op->xn;
+    op->py += op->yn;
+
+    switch (op->type)
+    {
+    case 0:
+        op->sx -= 0.003f;
+        op->sy -= 0.003f;
+
+        op->ct0++;
+
+        if (op->ct0 >= 22)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        op->xn -= 0.05f * op->xn;
+        op->yn -= 0.04f;
+        break;
+    case 1:
+        op->ct0++;
+
+        if (op->ct0 >= 14)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        op->xn -= 0.02f * op->xn;
+        op->yn -= 0.025f;
+    }
+
+    sys->ef_ntx[sys->ef_ntxn++] = op;
+}
+
+MERGE_POOL(_bhEff012);
 
 INLINE_ASM(_bhEff013, 0xa66, "asm/nonmatching/./effsub1/_bhEff013.src");
 
-// MERGE_LIST([["h'009C03D4", 980], ["h'04B0009C", 156], ["h'0001ED18", '_lbl_8C0C2CD8'], ["h'04100001", '_lbl_8C0C2CDC'], ["h'40333333", '_lbl_8C0C2CE0'], ["h'0001ED2C", '_lbl_8C0C2CE4'], ["h'0001ED20", '_lbl_8C0C2CE8'], ["h'0001ED24", '_lbl_8C0C2CEC'], ["h'0001ED28", '_lbl_8C0C2CF0'], ["h'0001ED14", '_lbl_8C0C2CF4'], ["h'000222E8", '_lbl_8C0C2CF8'], ["h'000222B8", '_lbl_8C0C2CFC']]);
 INLINE_ASM(_bhEff014, 0x27a, "asm/nonmatching/./effsub1/_bhEff014.src");
 
-// MERGE_LIST([["h'045004A0", 1184], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'04B0049C", 1180], ["h'00FFFFFF", '_lbl_8C0C2F94'], ['_sys', '_lbl_8C0C2F98'], ["h'00023CE8", '_lbl_8C0C2F9C'], ["h'000222C8", '_lbl_8C0C2FA0'], ["h'045803D8", 984], ["h'04700458", 1112], ["h'04880470", 1136], ["h'04A00488", 1160]]);
 INLINE_ASM(_bhEff015, 0x5f4, "asm/nonmatching/./effsub1/_bhEff015.src");
 
 INLINE_ASM(_bhEff016, 0x36, "asm/nonmatching/./effsub1/_bhEff016.src");
 
-// MERGE_LIST([["h'02E402E0", 736], ["h'41A00000", '_lbl_8C0C3558'], ['_bhCheckBombAtari', '_lbl_8C0C355C'], ["h'02E003D4", 980]]);
-INLINE_ASM(_bhEff017, 0x52, "asm/nonmatching/./effsub1/_bhEff017.src");
+void bhEff017(O_WRK* op)
+{
+    ATR_WORK* hp; // not from DWARF
+
+    if ((((O_WRK*)op->lkwkp)->stflg & 0x1000000))
+    {
+        hp = &sys->mwalp[((O_WRK*)op->lkwkp)->ct0];
+
+        hp->flg &= ~0x1;  
+    }
+}
+
+MERGE_POOL(_bhEff017);
 
 INLINE_ASM(_bhEff018, 0x4f4, "asm/nonmatching/./effsub1/_bhEff018.src");
 
 INLINE_ASM(_bhEff019, 0x302, "asm/nonmatching/./effsub1/_bhEff019.src");
 
-// MERGE_LIST([['_sys', '_lbl_8C0C3D80'], ["h'00023CE8", '_lbl_8C0C3D84'], ["h'000222C8", '_lbl_8C0C3D88'], ["h'03C003BC", 956], ["h'045003C0", 960], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'03D4049C", 1180], ["h'000003D4", 980], ["h'41000000", '_lbl_8C0C3D7C']]);
 INLINE_ASM(_func_8C0C3D62, 0x2a, "asm/nonmatching/./effsub1/_func_8C0C3D62.src");
 
 INLINE_ASM(_bhDraw021, 0x148, "asm/nonmatching/./effsub1/_bhDraw021.src");
 
-// MERGE_LIST([['_lbl_8C199168', '_lbl_8C0C3F20'], ["h'BF666666", '_lbl_8C0C3F24'], ["h'42D00000", '_lbl_8C0C3F28'], ['_njColorBlendingMode', '_lbl_8C0C3F0C'], ["h'43DC0000", '_lbl_8C0C3F2C'], ["h'C2200000", '_lbl_8C0C3F10'], ["h'44020000", '_lbl_8C0C3F30'], ["h'FF000000", '_lbl_8C0C3F14'], ["h'43BC0000", '_lbl_8C0C3F34'], ["h'44200000", '_lbl_8C0C3F18'], ["h'42200000", '_lbl_8C0C3F1C']]);
-INLINE_ASM(_bhEff021, 0x90, "asm/nonmatching/./effsub1/_bhEff021.src");
+void bhEff021(O_WRK* op)
+{
+    if (op->mode1 != 0) 
+    {
+        sys->cb_flg |= 0x40;
+
+        op->func = bhDraw021;
+
+        sys->ef_fnc[sys->ef_fncn++] = op;
+    }
+    else 
+    {
+        sys->cb_flg &= ~0x40;
+
+        op->flg |= 0x1000000;
+    }
+}
+
+MERGE_POOL(_bhEff021);
 
 INLINE_ASM(_bhDraw022, 0x21c, "asm/nonmatching/./effsub1/_bhDraw022.src");
 
-// MERGE_LIST([['_njScaleEx', '_lbl_8C0C4224'], ['_lbl_8C161714', '_lbl_8C0C4228'], ['_njDrawTexture3DEx', '_lbl_8C0C422C'], ['_njColorBlendingMode', '_lbl_8C0C4230'], ['_njPopMatrixEx', '_lbl_8C0C4234']]);
-INLINE_ASM(_bhEff022, 0x224, "asm/nonmatching/./effsub1/_bhEff022.src");
+void bhEff022(O_WRK* op)
+{
+    NJS_VECTOR vc;
+    NJS_POINT3 ps;
+    int i;
+
+    op->flg |= 0x1000000;
+
+    if (!op->mode0)
+    {
+        if ((op->exp0 = (unsigned char*)bhSetExtraEffectWork()) == NULL)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        op->func = (void*)bhDraw022;
+
+        op->mode0 = 1;
+    }
+    else
+    {
+        op->px += op->lox;
+        op->py += op->loy;
+        op->pz += op->loz;
+
+        op->loy += op->yn;
+
+        op->yn -= 0.01f;
+
+        op->ct0++;
+
+        if (op->ct0 > 30)
+        {
+            op->flg = 0;
+
+            *(int*)op->exp0 = 0;
+            return;
+        }
+
+        if (op->ct0 < 16)
+        {
+            sys->ef.id = 132;
+
+            sys->ef.flg = 0x4100001;
+            sys->ef.type = 1;
+
+            sys->ef.mdlver = 0;
+
+            sys->ef.px = op->px;
+            sys->ef.py = op->py;
+            sys->ef.pz = op->pz;
+
+            sys->ef.sx = 1.0f;
+            sys->ef.sy = 1.0f;
+            sys->ef.sz = 0.0f;
+
+            vc.x = 0;
+            vc.z = 0.5f;
+            vc.y = 0.5f;
+
+            njUnitMatrix(NULL);
+
+            njRotateY(NULL, op->ay);
+            njRotateX(NULL, op->ax);
+
+            for (i = 0; i <= 0; i++)
+            {
+                njPushMatrixEx();
+
+                njRotateZ(NULL, NJM_DEG_ANG(360.0f * (njRandom())) & 0xFFFF);
+
+                njCalcPoint(NULL, &vc, &ps);
+
+                bhSetEffectTb(&sys->ef, &ps, NULL, 0);
+
+                njPopMatrixEx();
+            }
+        }
+
+        sys->ef_fnc[sys->ef_fncn++] = op;
+    }
+}
+
+MERGE_POOL(_bhEff022);
 
 INLINE_ASM(_bhEff023, 0x44c, "asm/nonmatching/./effsub1/_bhEff023.src");
 
 INLINE_ASM(_bhDraw024, 0x282, "asm/nonmatching/./effsub1/_bhDraw024.src");
 
-// MERGE_LIST([["h'03C003BC", 956], ["h'02E803C0", 960], ['_lbl_8C161A04', '_lbl_8C0C4AB0'], ['_lbl_8C1618F4', '_lbl_8C0C4AB4'], ['_lbl_8C241054', '_lbl_8C0C4AB8'], ['_njSetMatrix', '_lbl_8C0C4ABC'], ['_njTranslateEx', '_lbl_8C0C4AC0'], ['_lbl_8C197474', '_lbl_8C0C4AC4'], ['_njScaleEx', '_lbl_8C0C4AC8'], ['_njDrawTexture3DEx', '_lbl_8C0C4ACC'], ['_lbl_8C161A64', '_lbl_8C0C4AD0'], ['_njPopMatrixEx', '_lbl_8C0C4AD4']]);
 INLINE_ASM(_bhEff024, 0x29a, "asm/nonmatching/./effsub1/_bhEff024.src");
 
-INLINE_ASM(_func_8C0C4D0C, 0x202, "asm/nonmatching/./effsub1/_func_8C0C4D0C.src");
+INLINE_ASM(_bhDraw025, 0x202, "asm/nonmatching/./effsub1/_bhDraw025.src");
 
-// MERGE_LIST([['_njColorBlendingMode', '_lbl_8C0C5004'], ['_njPopMatrixEx', '_lbl_8C0C5008']]);
-INLINE_ASM(_bhEff025, 0x182, "asm/nonmatching/./effsub1/_bhEff025.src");
+void bhEff025(O_WRK* op)
+{
+    int i;
+    EXP_EFF025_WORK* exp;
 
-INLINE_ASM(_bhEff026, 0x324, "asm/nonmatching/./effsub1/_bhEff026.src");
+    op->flg |= 0x1000000;
 
-INLINE_ASM(_func_8C0C53B4, 0x206, "asm/nonmatching/./effsub1/_func_8C0C53B4.src");
+    if (!op->mode0)
+    {
+        if ((op->exp0 = (unsigned char*)bhSetExtraEffectWork()) == NULL)
+        {
+            op->flg = 0;
+            return;
+        }
 
-// MERGE_LIST([['_njColorBlendingMode', '_lbl_8C0C5608'], ['_njPopMatrixEx', '_lbl_8C0C560C']]);
-INLINE_ASM(_bhEff027, 0x27e, "asm/nonmatching/./effsub1/_bhEff027.src");
+        exp = (EXP_EFF025_WORK*)&op->exp0[4];
 
-// MERGE_LIST([["h'02E803D4", 980], ["h'02E402E8", 744], ['_njCalcPoint', '_lbl_8C0C58D8'], ["h'0001ED14", '_lbl_8C0C58DC'], ['_bhSetEffectTb', '_lbl_8C0C58E0'], ["h'000262E8", '_lbl_8C0C58E4'], ["h'000222E4", '_lbl_8C0C58E8']]);
-INLINE_ASM(_bhEff028, 0x4, "asm/nonmatching/./effsub1/_bhEff028.src");
+        for (i = 0; i < 8; i++, exp++)
+        {
+            exp->flg = 1;
+
+            exp->ct = 0;
+
+            exp->scl = 1.0f;
+
+            exp->px = op->px + ((2.0f * (njRandom())) - 1.0f);
+            exp->py = op->py + ((2.0f * (njRandom())) - 1.0f);
+            exp->pz = op->pz + ((2.0f * (njRandom())) - 1.0f);
+
+            exp->xn = (njRandom()) - 0.5f;
+            exp->yn = (njRandom()) - 0.5f;
+            exp->zn = (njRandom()) - 0.5f;
+
+            njUnitVector((NJS_VECTOR*)&exp->xn);
+        }
+
+        op->func = (void*)bhDraw025;
+
+        op->mode0 = 1;
+    }
+    else
+    {
+        op->ct0++;
+
+        if (op->ct0 >= 6)
+        {
+            if (op->ct0 > 14)
+            {
+                op->flg = 0;
+
+                *(int*)op->exp0 = 0;
+                return;
+            }
+
+            sys->ef_fnc[sys->ef_fncn++] = op;
+        }
+    }
+}
+
+MERGE_POOL(_bhEff025);
+
+void bhEff026(O_WRK* op)
+{
+    unsigned int argb;
+    POINT pnt;
+
+    if (!op->mode0)
+    {
+        op->tex_id = 2;
+
+        op->ani_ct = 0;
+
+        op->gidx = bhGetGidx(op);
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->tv[0].u = 0.75f;
+        op->tv[0].v = 0;
+
+        op->tv[1].u = 0.875f;
+        op->tv[1].v = 0;
+
+        op->tv[2].u = 0.75f;
+        op->tv[2].v = 0.125f;
+
+        op->tv[3].u = 0.875f;
+        op->tv[3].v = 0.125f;
+
+        op->px = 160.0f + (320.0f * (njRandom()));
+        op->py = 120.0f + (240.0f * (njRandom()));
+
+        op->sx = 1024.0f;
+        op->sy = 1.0f;
+        op->sz = 1.0f + (0.1f * (njRandom()));
+
+        op->spd = (2.0f * (njRandom())) - 1.0f;
+
+        op->mode0 = 1;
+    }
+
+    op->ct1++;
+
+    if (op->ct1 == 16)
+    {
+        bhSetEffect(26, &pnt, NULL, 0);
+    }
+
+    op->az += NJM_DEG_ANG(op->spd) & 0xFFFF;
+
+    op->ct0 = (op->ct0 + 1024) & 0x7FFF;
+
+    if (op->ct0 == 0)
+    {
+        op->flg = 0;
+        return;
+    }
+
+    argb = ((int)(128.0f * njSin(op->ct0)) << 24) | 0xC8B440;
+
+    op->tv[0].col = argb;
+    op->tv[1].col = argb;
+    op->tv[2].col = argb;
+    op->tv[3].col = argb;
+
+    op->tv[0].x = op->px + (njSin(op->az - 8192) * op->sx);
+    op->tv[0].y = op->py + (njCos(op->az - 8192) * op->sx);
+    op->tv[0].z = 1.0f / op->sz;
+
+    op->tv[1].x = op->px + (njSin(op->az + 8192) * op->sx);
+    op->tv[1].y = op->py + (njCos((op->sz + 8192.0f)) * op->sx);
+    op->tv[1].z = 1.0f / op->sz;
+
+    op->tv[2].x = op->px + (njSin(op->az - 24576) * op->sx);
+    op->tv[2].y = op->py + (njCos(op->az - 24576) * op->sx);
+    op->tv[2].z = 1.0f / op->sz;
+
+    op->tv[3].x = op->px + (njSin(24576 + op->az) * op->sx);
+    op->tv[3].y = op->py + (njCos((24576.0f + op->sz)) * op->sx);
+    op->tv[3].z = 1.0f / op->sz;
+
+    sys->ef_trs2d[sys->ef_trs2dn++] = op;
+}
+
+MERGE_POOL(_bhEff026);
+
+INLINE_ASM(_bhDraw027, 0x206, "asm/nonmatching/./effsub1/_bhDraw027.src");
+
+void bhEff027(O_WRK* op)
+{
+    NJS_POINT3 ps;
+    EXP_EFF025_WORK* exp;
+    int i;
+
+    op->flg |= 0x1000000;
+
+    if (!op->mode0)
+    {
+        if ((op->exp0 = (unsigned char*)bhSetExtraEffectWork()) == NULL)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        njCalcPoint(&plp->mlwP->owP[9].mtx, (NJS_POINT3*)&WpnTab[20].wp_fps2, (NJS_POINT3*)&op->px);
+
+        exp = (EXP_EFF025_WORK*)&op->exp0[4];
+
+        for (i = 0; i < 16; i++, exp++)
+        {
+            exp->flg = 1;
+
+            exp->ct = 0;
+
+            exp->scl = 1.0f;
+
+            exp->px = op->px + ((njRandom()) - 0.5f);
+            exp->py = op->py + ((njRandom()) - 0.5f);
+            exp->pz = op->pz + ((njRandom()) - 0.5f);
+
+            njSetMatrix(NULL, &plp->mlwP->owP[9].mtx);
+
+            ps.x = -(1.0f + (njRandom()));
+            ps.y = (njRandom()) - 0.5f;
+            ps.z = (njRandom()) - 0.5f;
+
+            njCalcVector(NULL, &ps, (NJS_VECTOR*)&exp->xn);
+        }
+
+        op->func = (void*)bhDraw027;
+
+        op->mode0 = 1;
+    }
+
+    op->ct0++;
+
+    if (op->ct0 > 6)
+    {
+        sys->ef.id = 2;
+
+        sys->ef.flg = 0x4100001;
+
+        sys->ef.type = 9;
+
+        sys->ef.flr_no = 3;
+
+        sys->ef.mdlver = 1;
+
+        sys->ef.sx = 0.5f * op->ct0;
+        sys->ef.sy = 0.5f * op->ct0;
+        sys->ef.sz = 0.25f * (op->ct0 - 6);
+
+        sys->ef.ay = sys->ef.ax = 0;
+
+        njCalcPoint(&plp->mlwP->owP[9].mtx, (NJS_POINT3*)&WpnTab[20].wp_fps2, (NJS_POINT3*)&sys->ef.px);
+
+        bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+    }
+
+    if (op->ct0 > 8)
+    {
+        op->flg = 0;
+
+        *(int*)op->exp0 = 0;
+        return;
+    }
+
+    sys->ef_fnc[sys->ef_fncn++] = op;
+}
+
+MERGE_POOL(_bhEff027);
+
+void bhEff028()
+{
+
+}
+
+MERGE_POOL(_bhEff028);
 
 INLINE_ASM(_bhEff029, 0x28, "asm/nonmatching/./effsub1/_bhEff029.src");
 
-// MERGE_LIST([["h'008802E4", 740], ["h'02E803D4", 980]]);
 INLINE_ASM(_bhEff100, 0x142, "asm/nonmatching/./effsub1/_bhEff100.src");
 
-// MERGE_LIST([['_sys', '_lbl_8C0C5A30'], ["h'000262E8", '_lbl_8C0C5A34'], ["h'000222E4", '_lbl_8C0C5A38']]);
 INLINE_ASM(_bhEff101, 0x7c, "asm/nonmatching/./effsub1/_bhEff101.src");
 
-// MERGE_LIST([["h'0001ED18", '_lbl_8C0C5A40'], ["h'0001ED2C", '_lbl_8C0C5A44'], ["h'03B00088", 136], ["h'03B403B0", 944], ["h'0001ED30", '_lbl_8C0C5A48'], ["h'03B803B4", 948], ["h'000003B8", 952], ["h'0001ED34", '_lbl_8C0C5A4C'], ['_sys', '_lbl_8C0C5A30'], ["h'0001ED14", '_lbl_8C0C5A50'], ['_bhSetEffectTb', '_lbl_8C0C5A54'], ["h'01000000", '_lbl_8C0C5A3C']]);
 INLINE_ASM(_func_8C0C5A22, 0x36, "asm/nonmatching/./effsub1/_func_8C0C5A22.src");
 
-INLINE_ASM(_bhEff102, 0xdc, "asm/nonmatching/./effsub1/_bhEff102.src");
+void bhEff102(O_WRK* op)
+{
+    op->flg |= 0x1000000;
 
-// MERGE_LIST([["h'00022264", '_lbl_8C0C5B80'], ['_njSin', '_lbl_8C0C5BA0'], ["h'00022260", '_lbl_8C0C5B84'], ["h'49A00000", '_lbl_8C0C5BA4'], ["h'43B40000", '_lbl_8C0C5B88'], ["h'0000FFFF", '_lbl_8C0C5B9C'], ["h'03B802E0", 736], ['_rand', '_lbl_8C0C5B8C'], ["h'03D403B8", 952], ["h'03B403D4", 980], ["h'47000000", '_lbl_8C0C5B90'], ["h'000003B4", 948], ["h'01000000", '_lbl_8C0C5B74'], ["h'47800000", '_lbl_8C0C5B98'], ["h'3F000000", '_lbl_8C0C5B94'], ['_sys', '_lbl_8C0C5B78'], ["h'0002225C", '_lbl_8C0C5B7C']]);
+    sys->windrb = sys->windr;
+    sys->windsb = sys->winds;
+
+    if (op->lkono != 0)
+    {
+        sys->windr += NJM_DEG_ANG(((njRandom()) * op->sz) - (0.5f * op->sz)) & 0xFFFF;
+    }
+    else
+    {
+        sys->windr = op->ay + (NJM_DEG_ANG(20.0f * njSin(op->ct0)) & 0xFFFF);
+    }
+
+    sys->winds = op->sx + (njSin(op->ct0) * op->sy);
+
+    op->ct0 = (unsigned short)(op->ct0 + (op->type * 256));
+}
+
+MERGE_POOL(_bhEff102);
+
 INLINE_ASM(_bhEff103, 0x284, "asm/nonmatching/./effsub1/_bhEff103.src");
 
-// MERGE_LIST([["h'03B003D4", 980], ["h'03B403B0", 944], ["h'03B803B4", 948], ["h'000003B8", 952], ["h'0001ED18", '_lbl_8C0C5E34'], ["h'0001ED20", '_lbl_8C0C5E38'], ["h'0001ED24", '_lbl_8C0C5E3C'], ["h'0001ED28", '_lbl_8C0C5E40'], ["h'0001ED2C", '_lbl_8C0C5E44'], ["h'0001ED30", '_lbl_8C0C5E48'], ["h'0001ED34", '_lbl_8C0C5E4C'], ["h'0001ED14", '_lbl_8C0C5E50'], ['_bhSetEffectTb', '_lbl_8C0C5E54']]);
-INLINE_ASM(_bhEff104, 0x1b8, "asm/nonmatching/./effsub1/_bhEff104.src");
+void bhEff104(O_WRK* op)
+{
+    int i, j;
 
-// MERGE_LIST([["h'ED1A03D4", 980], ["h'0001ED1A", '_lbl_8C0C5FA0'], ["h'0001ED20", '_lbl_8C0C5FA4'], ["h'0001ED24", '_lbl_8C0C5FA8'], ["h'0001ED28", '_lbl_8C0C5FAC'], ["h'0001ED2C", '_lbl_8C0C5FB0'], ["h'C2340000", '_lbl_8C0C5FB4'], ["h'42B40000", '_lbl_8C0C5FB8'], ["h'47800000", '_lbl_8C0C5FBC'], ["h'43B40000", '_lbl_8C0C5FC0'], ["h'0000FFFF", '_lbl_8C0C5FC4'], ["h'0001ED14", '_lbl_8C0C5FC8'], ['_bhSetEffectTb', '_lbl_8C0C5FCC']]);
-INLINE_ASM(_bhEff105, 0x218, "asm/nonmatching/./effsub1/_bhEff105.src");
+    op->flg |= 0x1000000;
+
+    for (i = 0, j = op->type; i < j; i++) 
+    {
+        sys->ef.id = 12;
+
+        sys->ef.flg = 0x100001;
+
+        sys->ef.mdlver = 0;
+
+        if (op->flr_no == -1) 
+        {
+            sys->ef.type = 1;
+        }
+        else 
+        {
+            sys->ef.type = 0;
+        }
+
+        sys->ef.px = op->px + ((2.0f * (njRandom())) - 1.0f);
+        sys->ef.py = op->py + ((2.0f * (njRandom())) - 1.0f);
+        sys->ef.pz = op->pz + ((2.0f * (njRandom())) - 1.0f);
+
+        sys->ef.sx = 0.1f;
+        sys->ef.sy = 0.1f;
+        sys->ef.sz = 0.1f;
+
+        sys->ef.ay = op->ay + (NJM_DEG_ANG((90.0f * (njRandom())) - 45.0f) & 0xFFFF);
+
+        bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+    } 
+
+    op->ct0++;
+
+    if (op->ct0 > op->mdlver) 
+    {
+        op->flg = 0;
+    }
+}
+
+MERGE_POOL(_bhEff104);
+
+void bhEff105(O_WRK* op) 
+{
+    op->flg |= 0x1000000;
+
+    switch (op->mode0) 
+    {                             
+    case 0:
+        if (op->mode1 != 0) 
+        {
+            op->mode1 = 0;
+
+            CallBackGroundSe(1, 770);
+
+            op->ct0 = 16384;
+
+            op->mode2 = 0;
+            op->mode0 = 1;
+        }
+
+        break;
+    case 1:
+        if (op->ct0 > 0) 
+        {
+            if (((op->ct0 < 14336) && (op->ct0 > 10240)) && (op->mode2 == 0) && ((njRandom()) > 0.7f))
+            {
+                op->mode2 = 1;
+
+                op->ct0 = 16384;
+
+                CallBackGroundSe(1, 770);
+            }
+        } 
+        else
+        {
+            op->ct0 = 0;
+            op->ct1 = 0;
+            op->ct2 = 0;
+
+            sys->thunder = 0;
+
+            op->mode0 = 2;
+        }
+
+        break;
+    case 2:
+        op->ct1++;
+
+        if (((op->ct1 < 120) && (op->ct2 < 3)) && ((njRandom()) > 0.97f)) 
+        {
+            op->ct0 = (int)(1024.0f * (njRandom())) + 2048;
+            op->ct2++;
+        }
+
+        if (op->ct1 == 30) 
+        {
+            CallBackGroundSe(1, 771);
+        }
+
+        if (op->ct1 > 180) 
+        {
+            op->mode0 = 0;
+        }
+
+        break;
+    }
+
+    if (op->mode0 != 0) 
+    {
+        op->ct0 -= 1536;
+
+        if (op->ct0 < 0) 
+        {
+            op->ct0 = 0;
+        }
+
+        sys->thunder = fabsf(255.0f * njSin(op->ct0));
+    }
+}
+
+MERGE_POOL(_bhEff105);
 
 INLINE_ASM(_bhEff106, 0x204, "asm/nonmatching/./effsub1/_bhEff106.src");
 
-INLINE_ASM(_bhDraw107, 0x160, "asm/nonmatching/./effsub1/_bhDraw107.src");
+void bhDraw107(O_WRK* op)
+{
+    ER_WORK* erp;
+    UV_WORK* uvp;
+    int i;
+    njPushMatrixEx();
+
+    njSetTexture(&sys->ef_tlist);
+    njSetTextureNum(sys->ef_tn[32]);
+
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 10);
+
+    njTextureFilterMode(0);
+
+    erp = (ER_WORK*)&op->exp0[4];
+
+    i = 8;
+
+    while (i-- != 0)
+    {
+        uvp = &uvinfo_bhDraw107[erp->ay];
+
+        tv_bhDraw107[0].u = uvp->u;
+        tv_bhDraw107[0].v = uvp->v;
+
+        tv_bhDraw107[1].u = uvp->u + uvp->xs;
+        tv_bhDraw107[1].v = uvp->v;
+
+        tv_bhDraw107[2].u = uvp->u;
+        tv_bhDraw107[2].v = uvp->v + uvp->ys;
+
+        tv_bhDraw107[3].u = uvp->u + uvp->xs;
+        tv_bhDraw107[3].v = uvp->v + uvp->ys;
+
+        if ((sys->sp_flg & 0x8))
+        {
+            erp->ay++;
+        }
+
+        if ((erp->ay < 5) && (erp->ax))
+        {
+            njSetMatrix(NULL, cam.mtx);
+
+            njTranslateEx((NJS_VECTOR*)&erp->px);
+            njUnitRotPortion(NULL);
+
+            njDrawTexture3DEx(tv_bhDraw107, 4, 1);
+        }
+
+        erp++;
+    }
+
+    njPopMatrixEx();
+}
+
+MERGE_POOL(_bhDraw107);
 
 INLINE_ASM(_bhEff107, 0x168, "asm/nonmatching/./effsub1/_bhEff107.src");
 
 INLINE_ASM(_bhEff108, 0x36a, "asm/nonmatching/./effsub1/_bhEff108.src");
 
-// MERGE_LIST([["h'03D403B4", 948], ["h'3C03126F", '_lbl_8C0C6A6C'], ["h'3C23D70A", '_lbl_8C0C6A70']]);
-INLINE_ASM(_bhEff109, 0xc2, "asm/nonmatching/./effsub1/_bhEff109.src");
+void bhEff109(O_WRK* op)
+{
+    POINT pos;
+
+    op->flg |= 0x1000000;
+
+    if (!(sys->gm_flg & 0x1)) 
+    {
+        if (op->type == 0) 
+        {
+            op->ct0 = (op->ct0 + 1) & 0xF;
+
+            if (op->ct0 == 0) 
+            {
+                pos.px = op->px;
+                pos.py = op->py;
+                pos.pz = op->pz;
+
+                bhSetEffect(108, &pos, NULL, 13);
+            }
+        } 
+        else 
+        {
+            op->ct0++;
+
+            if (op->ct0 > op->lkono) 
+            {
+                op->ct0 = 0;
+
+                pos.px = op->px;
+                pos.py = op->py;
+                pos.pz = op->pz;
+
+                bhSetEffect(108, &pos, NULL, op->type);
+            }
+        }
+    }
+}
+
+MERGE_POOL(_bhEff109);
 
 INLINE_ASM(_bhEff110, 0x646, "asm/nonmatching/./effsub1/_bhEff110.src");
 
-// MERGE_LIST([["h'03D803D4", 980], ["h'03B003D8", 984], ["h'03DC03B0", 944], ["h'03B403DC", 988], ["h'010003B4", 948], ["h'02000100", 256], ["h'00100100", '_lbl_8C0C7128'], ['_njSin', '_lbl_8C0C712C'], ["h'44200000", '_lbl_8C0C7130'], ['_njCos', '_lbl_8C0C7134'], ["h'00026CB8", '_lbl_8C0C7138']]);
 INLINE_ASM(_bhEff111, 0x536, "asm/nonmatching/./effsub1/_bhEff111.src");
 
-// MERGE_LIST([["h'FFC0C0C0", '_lbl_8C0C7700']]);
 INLINE_ASM(_bhEff112, 0x8c, "asm/nonmatching/./effsub1/_bhEff112.src");
 
-// MERGE_LIST([['_cmat', '_lbl_8C0C7720'], ['_lbl_8C13998C', '_lbl_8C0C7704'], ['_njSetMatrix', '_lbl_8C0C7724'], ['__quick_odd_mvn', '_lbl_8C0C7708'], ['_njRotateXYZ', '_lbl_8C0C7728'], ["h'01000000", '_lbl_8C0C770C'], ["h'00028900", '_lbl_8C0C772C'], ['_sys', '_lbl_8C0C7710'], ['_njCalcVector', '_lbl_8C0C7730'], ["h'01000084", 132], ["h'000288F4", '_lbl_8C0C7714'], ["h'FEFF0100", 256], ["h'0085FEFF", 65279], ["h'000288F8", '_lbl_8C0C7718'], ["h'000288FC", '_lbl_8C0C771C']]);
 INLINE_ASM(_bhEff113, 0x354, "asm/nonmatching/./effsub1/_bhEff113.src");
 
-INLINE_ASM(_bhDraw114, 0x190, "asm/nonmatching/./effsub1/_bhDraw114.src");
+void bhDraw114(O_WRK* op)
+{
+    NJS_TEXTUREH_VTX* tvp;
+    NJS_VECTOR vc0, vc1;
+    float it;
+    int pt;
+
+    njPushMatrixEx();
+
+    vc0.x = vc0.y = 0;
+    vc0.z = -1.0f;
+
+    njUnitMatrix(NULL);
+
+    njRotateXYZ(NULL, op->ax, op->ay, 0);
+    njCalcVector(NULL, &vc0, &vc1);
+
+    it = fabsf(njInnerProduct((NJS_VECTOR*)&vc1, (NJS_VECTOR*)&cam.vx));
+
+    pt = (int)(128.0f * njCos(NJM_DEG_ANG(360.0f * it) & 0xFFFF)) + 32;
+
+    njTextureFilterMode(1);
+
+    njSetTexture(&sys->ef_tlist);
+    njSetTextureNum(sys->ef_tn[op->tex_id]);
+
+    njSetMatrix(NULL, cam.mtx);
+
+    njTranslateEx((NJS_VECTOR*)&op->px);
+    njRotateEx(&op->ax, 0);
+    njScaleEx((NJS_VECTOR*)&op->sx);
+
+    tvp = (NJS_TEXTUREH_VTX*)op->tvp;
+
+    tvp[0].ocol = tvp[1].ocol = tvp[2].ocol = tvp[3].ocol = (pt << 0) | (((pt << 24) | (pt << 16)) | (pt << 8));
+
+    njColorBlendingMode(0, op->bl_src);
+    njColorBlendingMode(1, op->bl_dst);
+
+    njDrawTexture3DHEx(tvp, 4, 1);
+
+    njColorBlendingMode(0, 8);
+    njColorBlendingMode(1, 6);
+
+    njPopMatrixEx();
+}
+
+MERGE_POOL(_bhDraw114);
 
 INLINE_ASM(_bhEff114, 0x496, "asm/nonmatching/./effsub1/_bhEff114.src");
 
-// MERGE_LIST([["h'038C03CC", 972], ["h'0000038C", 908], ["h'C1200000", '_lbl_8C0C805C'], ["h'000262E8", '_lbl_8C0C8060'], ["h'000222E4", '_lbl_8C0C8064']]);
 INLINE_ASM(_bhEff115, 0x32c, "asm/nonmatching/./effsub1/_bhEff115.src");
 
-// MERGE_LIST([["h'0001ED14", '_lbl_8C0C8400'], ["h'0001ED28", '_lbl_8C0C83FC'], ["h'0001ED24", '_lbl_8C0C83F8'], ["h'03B403B0", 944], ["h'03B803B4", 948], ["h'03E003B8", 952], ["h'0001ED18", '_lbl_8C0C83E0'], ["h'3DCCCCCD", '_lbl_8C0C83E4'], ["h'0001ED2C", '_lbl_8C0C83E8'], ["h'0001ED30", '_lbl_8C0C83EC'], ["h'0001ED34", '_lbl_8C0C83F0'], ["h'0001ED20", '_lbl_8C0C83F4']]);
-INLINE_ASM(_bhEff116, 0xee, "asm/nonmatching/./effsub1/_bhEff116.src");
+void bhEff116(O_WRK* op) 
+{
+    op->flg |= 0x1000000;
+
+    op->ct3 = (op->ct3 + 1) & 0x3;
+
+    if (op->ct3 != 0) 
+    {
+        return;
+    }
+
+    switch (op->type) 
+    {
+    case 0:
+        sys->ef.id = 15;
+
+        sys->ef.flg = 0x4100001;
+
+        sys->ef.mdlver = op->ct3 & 0x7;
+
+        sys->ef.type = 5;
+
+        sys->ef.sx = op->sx;
+        sys->ef.sy = op->sy;
+        sys->ef.sz = op->sz;
+
+        sys->ef.ay = op->ay;
+
+        sys->ef.px = op->px;
+        sys->ef.py = op->py;
+        sys->ef.pz = op->pz;
+
+        bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+        break;
+    }
+}
+
+MERGE_POOL(_bhEff116);
 
 INLINE_ASM(_bhEff117, 0x168, "asm/nonmatching/./effsub1/_bhEff117.src");
 
 INLINE_ASM(_bhEff118, 0x29c, "asm/nonmatching/./effsub1/_bhEff118.src");
 
-INLINE_ASM(_bhEff119, 0x2e8, "asm/nonmatching/./effsub1/_bhEff119.src");
+void bhEff119(O_WRK* op)
+{
+    UV_WORK* uvp;
+    switch (op->mode0)
+    {
+    case 0:
+        op->tex_id = 39;
+
+        op->flg |= 0x4100000;
+
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+
+        op->bl_src = 11;
+        op->bl_dst = 3;
+
+        op->gpy = op->py;
+
+        op->ani_ct = 0;
+        op->ct0 = 0;
+
+        op->xn = (0.4f * (njRandom())) - 0.2f;
+        op->zn = (0.4f * (njRandom())) - 0.2f;
+
+        switch (op->type)
+        {
+        case 0:
+            op->tv[0].col = 0xC0FFFFFF;
+            op->tv[1].col = 0xC0FFFFFF;
+            op->tv[2].col = 0xC0FFFFFF;
+            op->tv[3].col = 0xC0FFFFFF;
+
+            op->ct2 = 192;
+
+            op->exp0 = (unsigned char*)uvinfo_p0_bhEff119;
+
+            op->spd = 0.1f * op->sz;
+            break;
+        case 1:
+            op->exp0 = (unsigned char*)&uvinfo_p0_bhEff119[5];
+            break;
+        }
+
+        op->mode0 = 1;
+        break;
+    }
+
+    uvp = (UV_WORK*)op->exp0 + op->ct0;
+
+    if (uvp->u == -1.0f)
+    {
+        op->flg = 0;
+        return;
+    }
+
+    switch (op->type)
+    {
+    case 0:
+        op->tv[0].col = (op->ct2 << 24) | 0xFFFFFF;
+        op->tv[1].col = (op->ct2 << 24) | 0xFFFFFF;
+        op->tv[2].col = (op->ct2 << 24) | 0xFFFFFF;
+        op->tv[3].col = (op->ct2 << 24) | 0xFFFFFF;
+
+        op->spd *= 0.9f;
+
+        op->px -= njSin(op->ay) * op->spd;
+        op->pz -= njCos(op->ay) * op->spd;
+        op->py += 0.5f;
+
+        op->ct2 -= 8;
+        break;
+    case 1:
+        op->px += op->xn;
+        op->pz += op->zn;
+        op->py = op->gpy + (njSin(op->ct0 * 1024) * op->sz);
+
+        op->sx = 8.0f * (op->sxb * uvp->xs);
+        op->sy = 8.0f * (op->syb * uvp->ys);
+        break;
+    }
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    op->ct0++;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff119);
 
 INLINE_ASM(_bhEff120, 0x164, "asm/nonmatching/./effsub1/_bhEff120.src");
 
-INLINE_ASM(_bhEff121, 0x14c, "asm/nonmatching/./effsub1/_bhEff121.src");
+void bhEff121(O_WRK* op) 
+{
+    UV_WORK* uvp;
 
-INLINE_ASM(_bhEff122, 0xc8, "asm/nonmatching/./effsub1/_bhEff122.src");
+    switch (op->mode0) 
+    {
+    case 0:
+        op->tex_id = 40;
 
-// MERGE_LIST([["h'04980484", 1156], ["h'049C0498", 1176], ["h'03DC049C", 1180], ["h'04000000", '_lbl_8C0C8EE8'], ['_lbl_8C161FEC', '_lbl_8C0C8EEC'], ["h'044404B0", 1200], ['_sys', '_lbl_8C0C8EF0'], ["h'000222C8", '_lbl_8C0C8EF8'], ["h'03D40444", 1092], ["h'02E803D4", 980], ["h'04AC02E8", 744], ["h'00023CE8", '_lbl_8C0C8EF4'], ["h'045004AC", 1196], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132]]);
-INLINE_ASM(_bhEff123, 0x226, "asm/nonmatching/./effsub1/_bhEff123.src");
+        op->flg |= 0x4000000;
 
-// MERGE_LIST([["h'04A00458", 1112], ["h'03D404A0", 1184], ["h'02E803D4", 980], ["h'045002E8", 744], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'0000049C", 1180], ['_sys', '_lbl_8C0C90EC'], ["h'00023CE8", '_lbl_8C0C90F0'], ["h'000222C8", '_lbl_8C0C90F4']]);
+        op->tv[0].x = -1.0f;
+        op->tv[0].y = 0;
+        op->tv[0].z = 0;
+
+        op->tv[1].x = 1.0f;
+        op->tv[1].y = 0;
+        op->tv[1].z = 0;
+
+        op->tv[2].x = -1.0f;
+        op->tv[2].y = -2.0f;
+        op->tv[2].z = 0;
+
+        op->tv[3].x = 1.0f;
+        op->tv[3].y = -2.0f;
+        op->tv[3].z = 0;
+
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->ani_ct = 0;
+
+        op->ct0 = 0;
+
+        op->exp0 = (unsigned char*)uvinfo_p0_bhEff121;
+
+        op->mode0 = 1;
+        break;
+    }
+
+    uvp = (UV_WORK*)op->exp0 + op->ct0;
+
+    if (uvp->u == -1.0f)
+    {
+        op->ct0 = 0;
+
+        uvp = (UV_WORK*)op->exp0 + op->ct0;
+    }
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    op->ct0++;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff121);
+
+void bhEff122(O_WRK* op)
+{
+    UV_WORK* uvp;
+
+    switch (op->mode0) 
+    {
+    case 0:
+        op->tex_id = 41;
+
+        op->flg |= 0x4000000;
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->tv[0].col = op->tv[1].col = op->tv[2].col = op->tv[3].col = -1;
+
+        op->ct0 = 0;
+
+        op->exp0 = (unsigned char*)uvinfo_p0_bhEff122;
+
+        op->mode0 = 1;
+        break;
+    }
+
+    op->ani_ct = op->type;
+
+    uvp = (UV_WORK*)op->exp0 + op->mode1;
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff122);
+
+void bhEff123(O_WRK* op) 
+{
+    UV_WORK* uvp;
+
+    switch (op->mode0) 
+    {                             
+    case 0:                                         
+        op->tex_id = 2;
+
+        op->flg |= 0x4100000;
+
+        op->bl_src = 8;
+        op->bl_dst = 10;
+
+        op->ani_ct = 0;
+
+        op->ct0 = 0;
+
+        op->exp0 = (unsigned char*)uvinfo_p0_bhEff123;
+
+        op->ct2 = 0;
+
+        op->mode0 = 1;
+        break;
+    case 1:                                         
+        op->ct1++;
+
+        if ((op->ct1 > op->ct2) || (op->mode1 != 0)) 
+        {
+            op->ct1 = 0;
+            op->ct2 = 20.0f + (10.0f * (njRandom()));
+
+            op->mode1 = 0;
+            op->mode0 = 2;
+        }
+
+        return;
+    }
+
+    switch (op->type) 
+    {                          
+    case 1:
+        op->tv[0].col = 0xFFFF0000;
+        op->tv[1].col = 0xFFFF0000;
+        op->tv[2].col = 0xFFFF0000;
+        op->tv[3].col = 0xFFFF0000;
+        break;
+    case 2:                                     
+        op->tv[0].col = 0xFF00FF00;
+        op->tv[1].col = 0xFF00FF00;
+        op->tv[2].col = 0xFF00FF00;
+        op->tv[3].col = 0xFF00FF00;
+        break;
+    case 3:                                     
+        op->tv[0].col = 0xFF0000FF;
+        op->tv[1].col = 0xFF0000FF;
+        op->tv[2].col = 0xFF0000FF;
+        op->tv[3].col = 0xFF0000FF;
+        break;
+    case 4:                                     
+        op->tv[0].col = 0xFF00FFFF;
+        op->tv[1].col = 0xFF00FFFF;
+        op->tv[2].col = 0xFF00FFFF;
+        op->tv[3].col = 0xFF00FFFF;
+        break;
+    case 5:                                     
+        op->tv[0].col = ~0xFF;
+        op->tv[1].col = ~0xFF;
+        op->tv[2].col = ~0xFF;
+        op->tv[3].col = ~0xFF;
+        break;
+    default: 
+        op->tv[0].col = -1;
+        op->tv[1].col = -1;
+        op->tv[2].col = -1;
+        op->tv[3].col = -1;
+        break;
+    }
+
+    uvp = (UV_WORK*)op->exp0 + op->ct0;
+
+    op->az = op->ct0 * 4096;
+
+    op->tv[0].u = uvp->u;
+    op->tv[0].v = uvp->v;
+
+    op->tv[1].u = uvp->u + uvp->xs;
+    op->tv[1].v = uvp->v;
+
+    op->tv[2].u = uvp->u;
+    op->tv[2].v = uvp->v + uvp->ys;
+
+    op->tv[3].u = uvp->u + uvp->xs;
+    op->tv[3].v = uvp->v + uvp->ys;
+
+    op->ct0 = (op->ct0 + 1) & 3;
+
+    if (op->ct0 == 0) 
+    {
+        op->mode0 = 1;
+    }
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff123);
+
 INLINE_ASM(_bhEff124, 0x240, "asm/nonmatching/./effsub1/_bhEff124.src");
 
-// MERGE_LIST([["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'11F4049C", 1180], ['_sys', '_lbl_8C0C9338'], ["h'00023CE8", '_lbl_8C0C933C'], ["h'000222C8", '_lbl_8C0C9340']]);
-INLINE_ASM(_bhEff125, 0x166, "asm/nonmatching/./effsub1/_bhEff125.src");
+void bhEff125(O_WRK* op)
+{
+    op->flg |= 0x1000000;
+
+    if ((!(sys->gm_flg & 0x1)) )
+    {
+        if ( (op->mode1))
+        {
+            sys->ef.id = 126;
+
+            sys->ef.flg = 0x4100001;
+
+            sys->ef.mdlver = op->type % 4;
+
+            sys->ef.type = op->mode1 - 1;
+
+            sys->ef.sx = 0.25f * op->sx;
+            sys->ef.sy = 0.25f * op->sy;
+            sys->ef.sz = op->sz;
+
+            sys->ef.px = op->px + ((njRandom()) - 0.5f);
+            sys->ef.py = op->py;
+            sys->ef.pz = op->pz + ((njRandom()) - 0.5f);
+
+            sys->ef.ay = op->ay;
+
+            bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+
+            op->mode1 = 0;
+        }
+    }
+}
+
+MERGE_POOL(_bhEff125);
 
 INLINE_ASM(_bhEff126, 0x308, "asm/nonmatching/./effsub1/_bhEff126.src");
 
-// MERGE_LIST([["h'03D403CC", 972], ["h'02E803D4", 980], ["h'045002E8", 744], ["h'04540450", 1104], ["h'04680454", 1108], ["h'046C0468", 1128], ["h'0484046C", 1132], ["h'04980484", 1156], ["h'049C0498", 1176], ["h'0090049C", 1180], ['_sys', '_lbl_8C0C97B8'], ["h'00023CE8", '_lbl_8C0C97BC'], ["h'000222C8", '_lbl_8C0C97C0']]);
 INLINE_ASM(_bhEff127, 0x548, "asm/nonmatching/./effsub1/_bhEff127.src");
 
-INLINE_ASM(_bhEff128, 0x216, "asm/nonmatching/./effsub1/_bhEff128.src");
+void bhEff128(O_WRK* op)
+{
+    unsigned int argb;
+    float x, y;
 
-// MERGE_LIST([["h'03D403B4", 948], ["h'03D803D4", 980], ["h'020003D8", 984], ["h'7FFF0200", 512], ["h'04587FFF", 32767], ["h'FF6C0458", 1112], ["h'47800000", '_lbl_8C0C9F1C'], ["h'43B40000", '_lbl_8C0C9F20'], ["h'0000FFFF", '_lbl_8C0C9F24'], ['_njSin', '_lbl_8C0C9F28'], ["h'43200000", '_lbl_8C0C9F2C'], ["h'00C8B440", '_lbl_8C0C9F30'], ["h'00FFFFFF", '_lbl_8C0C9F34'], ['_sys', '_lbl_8C0C9F38'], ["h'00023CE8", '_lbl_8C0C9F3C'], ["h'000222C8", '_lbl_8C0C9F40']]);
-INLINE_ASM(_bhEff129, 0x4, "asm/nonmatching/./effsub1/_bhEff129.src");
+    switch (op->mode0)
+    {
+    case 0:
+        switch (op->type)
+        {
+        case 0:
+            op->tex_id = 2;
+
+            op->ani_ct = 1;
+
+            op->tv[0].u = 0.1875f;
+            op->tv[0].v = 0.3125f;
+
+            op->tv[1].u = 0.375f;
+            op->tv[1].v = 0.3125f;
+
+            op->tv[2].u = 0.1875f;
+            op->tv[2].v = 0.5f;
+
+            op->tv[3].u = 0.375f;
+            op->tv[3].v = 0.5f;
+            break;
+        default:
+            op->tex_id = 43;
+
+            x = 0.5f * (op->flr_no % 2);
+            y = 0.5f * (op->flr_no / 2);
+
+            op->tv[0].u = x;
+            op->tv[0].v = y;
+
+            op->tv[1].u = 0.5f + x;
+            op->tv[1].v = y;
+
+            op->tv[2].u = x;
+            op->tv[2].v = 0.5f + y;
+
+            op->tv[3].u = 0.5f + x;
+            op->tv[3].v = 0.5f + y;
+            break;
+        }
+
+        op->tv[0].x = -1.0f;
+        op->tv[0].y = 0;
+        op->tv[0].z = -1.0f;
+
+        op->tv[1].x = 1.0f;
+        op->tv[1].y = 0;
+        op->tv[1].z = -1.0f;
+
+        op->tv[2].x = -1.0f;
+        op->tv[2].y = 0;
+        op->tv[2].z = 1.0f;
+
+        op->tv[3].x = 1.0f;
+        op->tv[3].y = 0;
+        op->tv[3].z = 1.0f;
+
+        op->xn = 0.1f * op->sx;
+
+        op->bl_src = 8;
+        op->bl_dst = 6;
+
+        op->ct1 = 192;
+
+        op->mode0 = 1;
+        break;
+    }
+
+    if (!op->type)
+    {
+        op->ct1 -= 4;
+
+        if (op->ct1 <= 0)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        op->sx += op->xn;
+        op->sz += op->xn;
+    }
+    else
+    {
+        op->ay += NJM_DEG_ANG(op->sy) & 0xFFFF;
+
+        op->ct1 = 160.0f * njSin(op->ct0);
+        op->ct0 = (op->ct0 + 512) & 0x7FFF;
+
+        if (op->ct0 == 0)
+        {
+            op->flg = 0;
+            return;
+        }
+    }
+
+    switch (op->mdlver)
+    {
+    case 0:
+        argb = (op->ct1 << 24) | 0xC8B440;
+        break;
+    case 1:
+        argb = (op->ct1 << 24) | 0xFFFFFF;
+        break;
+    }
+
+    op->tv[0].col = argb;
+    op->tv[1].col = argb;
+    op->tv[2].col = argb;
+    op->tv[3].col = argb;
+
+    sys->ef_trs[sys->ef_trsn++] = op;
+}
+
+MERGE_POOL(_bhEff128);
+
+void bhEff129()
+{
+
+}
+
+MERGE_POOL(_bhEff129);
 
 INLINE_ASM(_bhEff130, 0x1cba, "asm/nonmatching/./effsub1/_bhEff130.src");
 
 INLINE_ASM(_bhEff131, 0x178, "asm/nonmatching/./effsub1/_bhEff131.src");
 
 INLINE_ASM(_bhEff132, 0x52c, "asm/nonmatching/./effsub1/_bhEff132.src");
-

@@ -1,39 +1,187 @@
-INLINE_ASM(_func_8C0B7D54, 0x4, "asm/nonmatching/./en55/_func_8C0B7D54.src");
+#include "main.h"
+#include "MdlPut.h"
+#include "en55.h"
+#include "njplus.h"
+#include "subpl.h"
+#include "zonzon.h"
 
-INLINE_ASM(_func_8C0B7D58, 0x4, "asm/nonmatching/./en55/_func_8C0B7D58.src");
+typedef void (*bhEne55_Mode0_proc)(BH_PWORK* epw);
+typedef void (*bhEne55_MoveType_proc)(BH_PWORK* epw);
+typedef void (*bhEne55_MoveMode2_proc)(BH_PWORK* epw);
+typedef void (*bhEne55_DamageType_proc)(BH_PWORK* epw);
+typedef void (*bhEne55_DamageMode2_proc)(BH_PWORK* epw);
 
-INLINE_ASM(_func_8C0B7D5C, 0x4, "asm/nonmatching/./en55/_func_8C0B7D5C.src");
+extern bhEne55_MoveType_proc bhEne55_MoveType[1];
+extern bhEne55_MoveMode2_proc bhEne55_MoveMode2[1];
+extern bhEne55_DamageType_proc bhEne55_DamageType[1];
+extern bhEne55_DamageMode2_proc bhEne55_DamageMode2[1];
 
-INLINE_ASM(_func_8C0B7D60, 0x4, "asm/nonmatching/./en55/_func_8C0B7D60.src");
+void func_8C0B7D54()
+{
 
-INLINE_ASM(_bhEne55, 0x38, "asm/nonmatching/./en55/_bhEne55.src");
+}
 
-// MERGE_LIST([["h'C18C0000", '_lbl_8C0B7EA0'], ["h'03F002F0", 752], ["h'02E803F0", 1008], ["h'03880420", 1056], ["h'40800000", '_lbl_8C0B7EA4'], ["h'000002E8", 744], ["h'20000000", '_lbl_8C0B7EA8'], ['_ene', '_lbl_8C0B7EAC'], ["h'03600578", 1400], ['_npCollisionCheckSC', '_lbl_8C0B7EB0'], ["h'0001B130", '_lbl_8C0B8034'], ['_sys', '_lbl_8C0B7E98'], ["h'04200100", 256], ['_njCalcPoint', '_lbl_8C0B7E9C']]);
-INLINE_ASM(_func_8C0B7D9C, 0x50, "asm/nonmatching/./en55/_func_8C0B7D9C.src");
+void func_8C0B7D58()
+{
 
-// MERGE_LIST([['_lbl_8C15CC2C', '_lbl_8C0B7E88'], ['_bhSetMotion', '_lbl_8C0B7E8C'], ["h'02000000", '_lbl_8C0B7E90'], ["h'FDFFFFFF", '_lbl_8C0B7E94'], ["h'02F00388", 904]]);
-INLINE_ASM(_bhEne55_CollCheck, 0xee, "asm/nonmatching/./en55/_bhEne55_CollCheck.src");
+}
 
-// MERGE_LIST([["h'03600578", 1400], ["h'0001B130", '_lbl_8C0B8034']]);
-INLINE_ASM(_bhEne55_CalcEnemy, 0x72, "asm/nonmatching/./en55/_bhEne55_CalcEnemy.src");
+void func_8C0B7D5C()
+{
 
-// MERGE_LIST([["h'04080404", 1028], ["h'00FA0408", 1032], ["h'40400000", '_lbl_8C0B803C'], ["h'02D80360", 864], ["h'03F002D8", 728], ["h'03F403F0", 1008], ['_bhCalcModel', '_lbl_8C0B8038'], ["h'03F803F4", 1012], ["h'03FC03F8", 1016], ["h'040003FC", 1020], ["h'04040400", 1024]]);
-INLINE_ASM(_bhEne55_Init, 0x8e, "asm/nonmatching/./en55/_bhEne55_Init.src");
+}
 
-// MERGE_LIST([["h'40C00000", '_lbl_8C0B8040'], ["h'041C00FA", 250], ["h'41A00000", '_lbl_8C0B8044'], ["h'0088041C", 1052], ["h'01000088", 136], ["h'00008000", '_lbl_8C0B8048'], ["h'04200100", 256], ["h'03740420", 1056], ["h'03500374", 884], ["h'00840350", 848], ["h'B1300084", 132]]);
-INLINE_ASM(_bhEne55_Move, 0x12, "asm/nonmatching/./en55/_bhEne55_Move.src");
+void func_8C0B7D60()
+{
 
-// MERGE_LIST([['_bhEne55_MoveType', '_lbl_8C0B804C']]);
-INLINE_ASM(_bhEne55_Damage, 0x12, "asm/nonmatching/./en55/_bhEne55_Damage.src");
+}
 
-// MERGE_LIST([['_bhEne55_DamageType', '_lbl_8C0B8050']]);
-INLINE_ASM(_bhEne55_MVType00, 0x5a, "asm/nonmatching/./en55/_bhEne55_MVType00.src");
+void bhEne55(BH_PWORK* epw)
+{
+    int i;
 
-INLINE_ASM(_bhEne55_MV00, 0x34, "asm/nonmatching/./en55/_bhEne55_MV00.src");
+    bhEne55_MainLoop(epw);
 
-// MERGE_LIST([['_bhEne_ChgMtn', '_lbl_8C0B811C'], ["h'036C0380", 896]]);
-INLINE_ASM(_bhEne55_DGType00, 0x12, "asm/nonmatching/./en55/_bhEne55_DGType00.src");
+    if ((epw->flg & 0x4))
+    {
+        for (i = 0; i < 64; i++)
+        {
+            epw->dam[i] = 0;
+        }
 
-// MERGE_LIST([['_bhEne55_DamageMode2', '_lbl_8C0B8120']]);
+        epw->flg &= ~0x4;
+    }
+
+    bhEne55_CalcEnemy(epw);
+
+    bhEne55_CollCheck(epw);
+}
+
+MERGE_POOL(_bhEne55);
+
+INLINE_ASM(_bhEne55_MainLoop, 0x50, "asm/nonmatching/./en55/_bhEne55_MainLoop.src", void bhEne55_MainLoop(BH_PWORK* epw));
+
+INLINE_ASM(_bhEne55_CollCheck, 0xee, "asm/nonmatching/./en55/_bhEne55_CollCheck.src", void bhEne55_CollCheck(BH_PWORK* epw));
+
+void bhEne55_CalcEnemy(BH_PWORK* epw)
+{
+    O_WORK* owk;
+
+    bhCalcModel(epw);
+
+    owk = &epw->mlwP->owP[12];
+
+    epw->cah = epw->ah = owk->mtx[13] - epw->py;
+
+    owk = &epw->mlwP->owP[12];
+
+    epw->watr.c1.x = owk->mtx[12];
+    epw->watr.c1.y = owk->mtx[13];
+    epw->watr.c1.z = owk->mtx[14];
+
+    owk = epw->mlwP->owP;
+
+    epw->watr.c2.x = owk->mtx[12];
+    epw->watr.c2.y = owk->mtx[13];
+    epw->watr.c2.z = owk->mtx[14];
+
+    epw->watr.r = 3.0f;
+}
+
+MERGE_POOL(_bhEne55_CalcEnemy);
+
+void bhEne55_Init(BH_PWORK* epw)
+{
+    int i;
+
+    epw->ar = 6.0f;
+
+    epw->ah = 20.0f;
+    epw->aw = 0;
+
+    epw->ad = 0;
+
+    epw->car = 6.0f;
+    epw->cah = 20.0f;
+
+    epw->hp = 250;
+
+    epw->stflg = 0;
+
+    for (i = 0; i < 64; i++)
+    {
+        epw->dam[i] = 0;
+    }
+
+    epw->hokan_rate = 0;
+    epw->hokan_count = 0;
+
+    epw->mtn_no = 0;
+    epw->mtn_add = 0;
+
+    epw->frm_no = 0;
+
+    epw->mtn_tp = NULL;
+    epw->mtn_md = 0;
+
+    epw->flg |= 0x8000;
+    epw->flg &= ~0x2;
+
+    epw->clp_jno[0] = -1;
+
+    epw->mdflg |= 0x20;
+
+    epw->mode0 = 1;
+    epw->mode1 = 0;
+    epw->mode2 = 0;
+    epw->mode3 = 0;
+}
+
+MERGE_POOL(_bhEne55_Init);
+
+void bhEne55_Move(BH_PWORK* epw)
+{
+    bhEne55_MoveType[epw->type](epw);
+}
+
+MERGE_POOL(_bhEne55_Move);
+
+void bhEne55_Damage(BH_PWORK* epw)
+{
+    bhEne55_DamageType[epw->type](epw);
+}
+
+MERGE_POOL(_bhEne55_Damage);
+
+void bhEne55_MVType00(BH_PWORK* epw)
+{
+    bhEne55_MoveMode2[epw->mode2](epw);
+}
+
+MERGE_POOL(_bhEne55_MVType00);
+
+void bhEne55_MV00(BH_PWORK* epw)
+{
+    switch (epw->mode3)                               
+    {
+    case 0:
+        bhEne_ChgMtn(epw, 0, 0, 0);
+
+        epw->mtn_add = 0;
+
+        epw->mode3++;
+    case 1:
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne55_MV00);
+
+void bhEne55_DGType00(BH_PWORK* epw)
+{
+    bhEne55_DamageMode2[epw->mode2](epw);
+}
+
+MERGE_POOL(_bhEne55_DGType00);
+
 INLINE_ASM(_bhEne55_DG00, 0x8a, "asm/nonmatching/./en55/_bhEne55_DG00.src");
-

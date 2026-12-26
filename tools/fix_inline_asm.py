@@ -50,6 +50,36 @@ def split_code(lines, label):
             labels[i - 2], pools[i - 2] = behind, block
     return code, labels, pools
 
+# a branch that is too far away needs a second one: BT x -> BF y, BRA x, NOP, y:
+# how far it is depends on where the literals are
+def same_branches(code, labels, original):
+    def op(lines, i):
+        return lines[i].split()[0].upper() if i < len(lines) else ""
+
+    opposite = {"BT": "BF", "BF": "BT"}
+    i = 0
+    while i < len(code) and len(code) != len(original):
+        a, b = op(code, i), op(original, i)
+        if a in opposite and b == opposite[a]:
+            target = re.search(r"L\d+", code[i])[0]
+            if op(original, i + 1) == "BRA" and op(original, i + 2) == "NOP" and op(code, i + 1) != "BRA":
+                near = "L9%05d" % i
+                code[i:i + 1] = ["          %s  %s\n" % (b, near), "          BRA  %s\n" % target, "          NOP\n"]
+                moved = {k if k <= i else k + 2: v for k, v in labels.items()}
+                labels.clear()
+                labels.update(moved)
+                labels.setdefault(i + 3, []).append(near + ":\n")
+                i += 2
+            elif op(code, i + 1) == "BRA" and op(code, i + 2) == "NOP" and op(original, i + 1) != "BRA":
+                target = re.search(r"L\d+", code[i + 1])[0]
+                code[i:i + 3] = ["          %s  %s\n" % (b, target)]
+                moved = {}
+                for k, v in labels.items():
+                    moved.setdefault(k if k <= i else max(i + 1, k - 2), []).extend(v)
+                labels.clear()
+                labels.update(moved)
+        i += 1
+
 # MERGE_POOL(_name); after a function that shares literals with functions that are still asm.
 # the instructions are the same as in the original, so the literals and labels of the original
 # are put between them instead of the ones from the compiler
@@ -73,6 +103,7 @@ def merge_pool(name):
         # labels in front of a jump that isn't needed anymore
         code_labels[i] = [l for l in block if re.match(r"L\d+:", l) and l not in code_labels.get(i, [])] + code_labels.get(i, [])
     code_orig, labels_orig, pools_orig = split_code(original, r"\w+:")
+    same_branches(code, code_labels, code_orig)
     if len(code) != len(code_orig):
         fail("it has %d instructions instead of %d" % (len(code), len(code_orig)))
 
@@ -98,12 +129,19 @@ def merge_pool(name):
 
 # literals that nothing uses anymore after merge_pool
 def remove_unused_pools(lines):
-    used = set(re.findall(r"\bL\d+\b", "".join(l for l in lines if not re.match(r"L\d+:", l))))
+    while True:
+        out = remove_unused(lines)
+        if len(out) == len(lines):
+            return out
+        lines = out  # strings that were only used by removed literals
+
+def remove_unused(lines):
+    used = set(re.findall(r"\bL\d+\b", "".join(l.partition(";")[0] + "\n" for l in lines if not re.match(r"L\d+:", l))))
     out = []
     i = 0
     while i < len(lines):
         k = i + 1
-        while k < len(lines) and re.match(r"\s+\.(DATA|RES)", lines[k]):
+        while k < len(lines) and re.match(r"\s+\.(DATA|RES|SDATA)", lines[k]):
             k += 1
         m = re.match(r"(L\d+):", lines[i])
         if m and m[1] not in used and k > i + 1:

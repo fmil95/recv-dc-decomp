@@ -1,18 +1,84 @@
+#include "main.h"
+#include "en17sub.h"
+
+typedef void (*LArm_Mode0_proc)(BH_PWORK*);
+typedef void (*RArm_Mode0_proc)(BH_PWORK*);
+
+extern RArm_Mode0_proc bhEne17RArm_Mode0[4];
+
 INLINE_ASM(_bhEne17LArm, 0x5c, "asm/nonmatching/./en17sub/_bhEne17LArm.src");
 
-// MERGE_LIST([['_bhCalcModel', '_lbl_8C098BA0'], ["h'80000000", '_lbl_8C098BA4'], ["h'40000000", '_lbl_8C098BA8'], ["h'02D802E4", 740], ["h'008802D8", 728], ['_bhEne17LArm_Mode0', '_lbl_8C098B9C']]);
-INLINE_ASM(_bhEne17LArm_Init, 0x72, "asm/nonmatching/./en17sub/_bhEne17LArm_Init.src");
+void bhEne17LArm_Init(BH_PWORK* epw) 
+{
+    BH_PWORK* epp;
+    float *ax_p1, *ax_p2;
+    int i;
 
-// MERGE_LIST([["h'00008000", '_lbl_8C098BAC'], ["h'02D802E4", 740], ["h'02EC0088", 136], ["h'013802EC", 748], ["h'01800138", 312], ["h'00000180", 384]]);
-INLINE_ASM(_bhEne17LArm_Move, 0x4, "asm/nonmatching/./en17sub/_bhEne17LArm_Move.src");
+    epp = (BH_PWORK*)epw->lkwkp;
 
-INLINE_ASM(_bhEne17RArm, 0x1e, "asm/nonmatching/./en17sub/_bhEne17RArm.src");
+    epw->stflg = 0;
+    epw->flg |= 0x8000;
+    epw->mdflg |= 0x20;
 
-// MERGE_LIST([['_bhEne17RArm_Mode0', '_lbl_8C098BB0'], ['_bhCalcModel', '_lbl_8C098BA0']]);
-INLINE_ASM(_bhEne17RArm_Init, 0x26, "asm/nonmatching/./en17sub/_bhEne17RArm_Init.src");
+    ax_p1 = (float *)epp->exp1;
+    ax_p2 = (float *)(epp->exp1 + 0x138);
 
-// MERGE_LIST([["h'02EC0088", 136], ["h'00008000", '_lbl_8C098BAC']]);
-INLINE_ASM(_bhEne17RArm_Move, 0x2a, "asm/nonmatching/./en17sub/_bhEne17RArm_Move.src");
+    for (i = 0; i < 0xF; i++, ax_p1++, ax_p2++)
+    {
+        *ax_p1 = 0;
+        *ax_p2 = 0;
+    }
+
+    ax_p1 = (float *)(epp->exp1 + 0x48);
+    ax_p2 = (float *)(epp->exp1 + 0x180);
+
+    for (i = 0; i < 0x3C; i++, ax_p1++, ax_p2++)
+    {
+        *ax_p1 = 0;
+        *ax_p2 = 0;
+    }
+
+    epw->mode0 = 1;
+    epw->mode1 = 0;
+    epw->mode2 = 0;
+    epw->mode3 = 0;
+}
+
+MERGE_POOL(_bhEne17LArm_Init);
+
+void bhEne17LArm_Move()
+{
+
+}
+
+MERGE_POOL(_bhEne17LArm_Move);
+
+void bhEne17RArm(BH_PWORK* epw) 
+{
+    bhEne17RArm_Mode0[epw->mode0](epw);
+    bhCalcModel(epw);
+}
+
+MERGE_POOL(_bhEne17RArm);
+
+void bhEne17RArm_Init(BH_PWORK* epw)
+{
+    epw->stflg = 0;
+    epw->flg |= 0x8000;
+    epw->mdflg |= 0x20;
+    epw->mode0 = 1;
+    epw->mode1 = 0;
+    epw->mode2 = 0;
+    epw->mode3 = 0;
+}
+
+MERGE_POOL(_bhEne17RArm_Init);
+
+void bhEne17RArm_Move() 
+{
+
+}
+
+MERGE_POOL(_bhEne17RArm_Move);
 
 INLINE_ASM(_bhEne17_AxsCheck, 0x2b4, "asm/nonmatching/./en17sub/_bhEne17_AxsCheck.src");
-

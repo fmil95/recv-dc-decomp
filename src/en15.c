@@ -1,46 +1,122 @@
+#include "main.h"
+#include "Motion.h"
+#include "effect.h"
+#include "en15.h"
+#include "hitchkl.h"
+#include "njplus.h"
+#include "pwksub.h"
+#include "sdfunc.h"
+#include "subpl.h"
+#include "zonzon.h"
+#include "zonzon1.h"
+
+extern char dbgout_buf[256];
+extern char rfoot_joint_tree[6];
+extern char lfoot_joint_tree[6];
+extern LEGLOCK_TAB leglock_tab[11];
+extern EFF_INFO eff_info[5];
+extern void (*Move_func[5])(BH_PWORK*);
+
 INLINE_ASM(_target_direction, 0x68, "asm/nonmatching/./en15/_target_direction.src");
 
-// MERGE_LIST([["h'47800000", '_lbl_8C08F984'], ["h'43B40000", '_lbl_8C08F988'], ['_plp', '_lbl_8C08F98C'], ['_NitenDir_ck', '_lbl_8C08F990'], ["h'43340000", '_lbl_8C08F994'], ["h'C3B40000", '_lbl_8C08F998'], ["h'C3340000", '_lbl_8C08F99C']]);
 INLINE_ASM(_target_distance, 0x34, "asm/nonmatching/./en15/_target_distance.src");
 
-// MERGE_LIST([['_njDistanceP2P', '_lbl_8C08F9A0'], ["h'008002D8", 728], ['_plp', '_lbl_8C08F98C']]);
-INLINE_ASM(_GetLocalEneNo, 0x7c, "asm/nonmatching/./en15/_GetLocalEneNo.src");
+static int GetLocalEneNo(BH_PWORK* epw)
+{
+    int i;
+
+    for (i = 0; i < 128; i++) 
+    {
+        if (&ene[i] == epw) 
+        {
+            return i;
+        }
+    }
+
+    sprintf(dbgout_buf, "GetLocalEneNo : Not Found Enemy Object!!\n");
+
+    write(1, dbgout_buf, sizeof(dbgout_buf));
+
+    return -1;
+}
+
+MERGE_POOL(_GetLocalEneNo);
 
 INLINE_ASM(_func_8C08F9B8, 0x172, "asm/nonmatching/./en15/_func_8C08F9B8.src");
 
-// MERGE_LIST([['__quick_odd_mvn', '_lbl_8C08FBA0'], ["h'05200100", 256], ["h'3BA3D70A", '_lbl_8C08FB9C'], ['_lbl_8C13837C', '_lbl_8C08FB8C'], ['_sprintf', '_lbl_8C08FB90'], ['_njDistanceP2P', '_lbl_8C08FB98'], ['_write', '_lbl_8C08FB94']]);
 INLINE_ASM(_func_8C08FB2A, 0x17a, "asm/nonmatching/./en15/_func_8C08FB2A.src");
 
-// MERGE_LIST([["h'00000520", 1312], ['_njTranslate', '_lbl_8C08FCC4'], ['_njRotateXYZ', '_lbl_8C08FCC8'], ['_njInvertMatrix', '_lbl_8C08FCCC'], ['_njCalcPoint', '_lbl_8C08FCD0'], ["h'052002D8", 728]]);
 INLINE_ASM(_SetMtnSE, 0x86, "asm/nonmatching/./en15/_SetMtnSE.src");
 
-// MERGE_LIST([["h'0388036C", 876], ["h'036C0368", 872]]);
 INLINE_ASM(_bhEne15, 0x1b2, "asm/nonmatching/./en15/_bhEne15.src");
 
 INLINE_ASM(_Init, 0x294, "asm/nonmatching/./en15/_Init.src");
 
-INLINE_ASM(_Move, 0x44, "asm/nonmatching/./en15/_Move.src");
+static void Move(BH_PWORK* epw)
+{
+    Move_func[epw->mode1](epw);
 
-// MERGE_LIST([["h'03D803D4", 980], ["h'03D403DC", 988], ['_Move_func', '_lbl_8C09027C'], ["h'041203D8", 984]]);
+    if (epw->ct2 != 0)
+    {
+        epw->ct2--;
+    }
+
+    if (epw->ct0 != 0)
+    {
+        epw->ct0--;
+    }
+
+    if (epw->ct1 != 0)
+    {
+        epw->ct1--;
+    }
+}
+
+MERGE_POOL(_Move);
+
 INLINE_ASM(_Stand, 0x110, "asm/nonmatching/./en15/_Stand.src");
 
 INLINE_ASM(_func_8C0902C4, 0x30a, "asm/nonmatching/./en15/_func_8C0902C4.src");
 
-// MERGE_LIST([["h'8000C000", 49152], ["h'40008000", 32768], ["h'03E04000", 16384], ["h'03DC03E0", 992], ["h'041203DC", 988], ["h'03D40412", 1042], ["h'014703D4", 980], ["h'00008000", '_lbl_8C090620'], ["h'41B00000", '_lbl_8C090624'], ['_plp', '_lbl_8C090628'], ['_ReqMtn', '_lbl_8C09062C']]);
 INLINE_ASM(_CloseTurn, 0xec, "asm/nonmatching/./en15/_CloseTurn.src");
 
-// MERGE_LIST([["h'071CF8E4", 63716], ["h'03DC071C", 1820], ["h'041203DC", 988], ["h'05B00412", 1042], ["h'014705B0", 1456], ["h'40E00000", '_lbl_8C09074C'], ['_plp', '_lbl_8C090750'], ["h'41100000", '_lbl_8C090758'], ['_ReqMtn', '_lbl_8C090754']]);
 INLINE_ASM(_Chase, 0x42, "asm/nonmatching/./en15/_Chase.src");
 
-// MERGE_LIST([["h'41C80000", '_lbl_8C090760'], ["h'05B00412", 1042], ["h'00000147", 327], ['_plp', '_lbl_8C090750'], ['_ReqMtn', '_lbl_8C090754'], ['_ikou', '_lbl_8C09075C']]);
-INLINE_ASM(___goalAng, 0x78, "asm/nonmatching/./en15/___goalAng.src");
+static void __goalAng(BH_PWORK* epw, NJS_VECTOR* vec, NJS_VECTOR* ans)
+{
+    NJS_VECTOR v = { 0.0f, 1.0f, 0.0f };
 
-INLINE_ASM(__goalAng, 0x2e, "asm/nonmatching/./en15/__goalAng.src");
+    *vec = *(NJS_POINT3*)&plp->px;
 
-// MERGE_LIST([['_atan2f', '_lbl_8C090868'], ["h'47800000", '_lbl_8C09086C'], ["h'40C90FD8", '_lbl_8C090870']]);
-INLINE_ASM(__goalAng2, 0x38, "asm/nonmatching/./en15/__goalAng2.src");
+    njSubVector(vec, (NJS_VECTOR*)&epw->px);
+    njOuterProduct(vec, &v, ans);
+}
 
-// MERGE_LIST([['_atan2f', '_lbl_8C090868'], ["h'47800000", '_lbl_8C09086C'], ['_njAddVector', '_lbl_8C090874'], ["h'40C90FD8", '_lbl_8C090870']]);
+MERGE_POOL(___goalAng);
+
+static int _goalAng(BH_PWORK* epw)
+{
+    NJS_POINT3 vec;
+    NJS_POINT3 ans;
+
+    __goalAng(epw, &vec, &ans);   
+    return njArcTan2(ans.x, ans.z);
+}
+
+MERGE_POOL(__goalAng);
+
+static int _goalAng2(BH_PWORK* epw)
+{
+    NJS_POINT3 vec;
+    NJS_POINT3 ans;
+
+    __goalAng(epw, &vec, &ans);   
+    njAddVector(&ans, &vec);
+    return njArcTan2(ans.x, ans.z);
+}
+
+MERGE_POOL(__goalAng2);
+
 INLINE_ASM(_KeepFar, 0xb2, "asm/nonmatching/./en15/_KeepFar.src");
 
 INLINE_ASM(_Attack, 0xff4, "asm/nonmatching/./en15/_Attack.src");
@@ -49,10 +125,8 @@ INLINE_ASM(_Throw, 0x4b8, "asm/nonmatching/./en15/_Throw.src");
 
 INLINE_ASM(_Damage, 0xc0, "asm/nonmatching/./en15/_Damage.src");
 
-// MERGE_LIST([['_bhEne15_RotChar', '_lbl_8C091E60'], ["h'036C0368", 872], ["h'02E8036C", 876], ["h'400002E8", 744], ["h'038E4000", 16384], ["h'0091038E", 910], ["h'04120091", 145], ["h'03D80412", 1042], ["h'02D803D8", 984]]);
 INLINE_ASM(_Die, 0x128, "asm/nonmatching/./en15/_Die.src");
 
-// MERGE_LIST([['_sys', '_lbl_8C091FC0'], ["h'01000000", '_lbl_8C091FC4'], ["h'00800000", '_lbl_8C091FC8'], ["h'FF7FFFFF", '_lbl_8C091FCC'], ["h'FFF7FFFF", '_lbl_8C091FD0'], ["h'03800368", 872], ["h'FF7F0380", 896], ["h'0800FF7F", 65407], ["h'040C0800", 2048]]);
 INLINE_ASM(_NearestCapsule, 0x1dc, "asm/nonmatching/./en15/_NearestCapsule.src");
 
 INLINE_ASM(_CheckDamage, 0x654, "asm/nonmatching/./en15/_CheckDamage.src");
@@ -61,51 +135,477 @@ INLINE_ASM(_GetRelay, 0x12c, "asm/nonmatching/./en15/_GetRelay.src");
 
 INLINE_ASM(_SetMtn, 0x112, "asm/nonmatching/./en15/_SetMtn.src");
 
-// MERGE_LIST([["h'03880368", 872], ["h'19990388", 904], ["h'00001999", 6553], ["h'FDFFFFFF", '_lbl_8C0929B8'], ['_bhSetMotion', '_lbl_8C0929A8'], ["h'47800000", '_lbl_8C0929AC'], ["h'00010000", '_lbl_8C0929B0'], ["h'02000000", '_lbl_8C0929B4'], ["h'4CCC02E8", 744], ["h'03744CCC", 19660], ["h'036C0374", 884], ["h'0368036C", 876]]);
 INLINE_ASM(_ReqMtn, 0x2e, "asm/nonmatching/./en15/_ReqMtn.src");
 
-INLINE_ASM(_SetPlyMtn, 0x92, "asm/nonmatching/./en15/_SetPlyMtn.src");
+static void SetPlyMtn(unsigned int mtn_no)
+{
+    plp->hokan_rate = 13107;
+    plp->hokan_count = 10;
+    plp->frm_no = 0;
+    plp->mtn_add = 65536;
+    plp->mtn_no = mtn_no;
 
-// MERGE_LIST([["h'00000368", 872], ['_plp', '_lbl_8C092B04'], ["h'412C2196", '_lbl_8C092B1C'], ["h'00010000", '_lbl_8C092B08'], ['_bhSetMotion', '_lbl_8C092B0C'], ["h'02000000", '_lbl_8C092B10'], ["h'FDFFFFFF", '_lbl_8C092B14'], ["h'412AC155", '_lbl_8C092B18'], ["h'03743333", 13107], ["h'03680374", 884]]);
-INLINE_ASM(_VacumeToPoint, 0x90, "asm/nonmatching/./en15/_VacumeToPoint.src");
+    if (bhSetMotion(plp, 0, plp->mtn_md, plp->mtn_tp) != 0)
+    {
+        plp->flg |= 0x2000000;
+    } 
+    else
+    {
+        plp->flg &= ~0x2000000;
+    }
 
-// MERGE_LIST([['__quick_odd_mvn', '_lbl_8C092B20'], ['_njSubVector', '_lbl_8C092B24'], ['_njScalor', '_lbl_8C092B28'], ['_njUnitVector', '_lbl_8C092B2C'], ['_njAddVector', '_lbl_8C092B30']]);
-INLINE_ASM(_LockLeg, 0xfc, "asm/nonmatching/./en15/_LockLeg.src");
+    if (plp->mtn_no == 26)
+    {
+        plp->py -= 10.6722f;
+    }
 
-// MERGE_LIST([["h'036C0368", 872], ["h'03F0036C", 876]]);
-INLINE_ASM(_bhEne15_AttackPlayerCC, 0x1d6, "asm/nonmatching/./en15/_bhEne15_AttackPlayerCC.src");
+    if (plp->mtn_no == 25)
+    {
+        plp->py -= 10.7582f;
+    }
+}
 
-INLINE_ASM(_bhEne15_AttackPlayerBC, 0x204, "asm/nonmatching/./en15/_bhEne15_AttackPlayerBC.src");
+MERGE_POOL(_SetPlyMtn);
 
-INLINE_ASM(_bhEne15_AttackPlayerSS, 0xfa, "asm/nonmatching/./en15/_bhEne15_AttackPlayerSS.src");
+static int VacumeToPoint(BH_PWORK* pw, NJS_VECTOR* pos)
+{
+    NJS_VECTOR v;
 
-// MERGE_LIST([["h'40C90FD8", '_lbl_8C093120'], ["h'02D80168", 360], ["h'47800000", '_lbl_8C093124'], ["h'052802D8", 728], ["h'052C0528", 1320], ['_atan2f', '_lbl_8C093128'], ["h'053C052C", 1324], ["h'0520053C", 1340], ['__quick_odd_mvn', '_lbl_8C09312C'], ["h'05300520", 1312], ["h'04340530", 1328], ["h'041C0434", 1076], ["h'0101041C", 1052], ['_plp', '_lbl_8C093118'], ['_njCollisionCheckSS', '_lbl_8C09311C']]);
-INLINE_ASM(_SetSmoke, 0x9e, "asm/nonmatching/./en15/_SetSmoke.src");
+    v = *pos;
 
-INLINE_ASM(_SpecialAttack, 0x10c, "asm/nonmatching/./en15/_SpecialAttack.src");
+    njSubVector(&v, (NJS_VECTOR*)&pw->px);
+    if (njScalor(&v) > pw->spd)
+    {
+        njUnitVector(&v);
+        v.x *= pw->spd;
+        v.y *= pw->spd;
+        v.z *= pw->spd;
+        njAddVector((NJS_VECTOR*)&pw->px, &v);
+        return 0;
+    }
 
-INLINE_ASM(__bhEne_SetPoison, 0x2e0, "asm/nonmatching/./en15/__bhEne_SetPoison.src");
+    *(NJS_POINT3*)&pw->px = *pos;
 
-INLINE_ASM(__bhEne_SetPoison2, 0x128, "asm/nonmatching/./en15/__bhEne_SetPoison2.src");
+    return 1;
+}
+
+MERGE_POOL(_VacumeToPoint);
+
+void LockLeg(BH_PWORK* epw)
+{
+    int i;
+    int j;
+    char lock_leg;
+
+    for (i = 0; (leglock_tab[i].mtn_no != leglock_tab[i].default_lr || (leglock_tab[i].mtn_no != -0x1)); i++)
+    {
+        if (leglock_tab[i].mtn_no == epw->mtn_no)
+        {
+            lock_leg = leglock_tab[i].default_lr;
+            for (j = 0; leglock_tab[i].list[j].start != leglock_tab[i].list[j].end || leglock_tab[i].list[j].start != -1; j++)
+            {
+                if (leglock_tab[i].list[j].start <= (epw->frm_no >> 16) && (epw->frm_no >> 16) < leglock_tab[i].list[j].end)
+                {
+                    if (lock_leg == 0)
+                        lock_leg = 1;
+                    else lock_leg = 0;
+                }
+            }
+            if (lock_leg == 0)
+            {
+                bhFixPosition(epw, rfoot_joint_tree);
+            }
+            else
+            {
+                bhFixPosition(epw, lfoot_joint_tree);
+            }
+
+            return;
+        }
+    }
+}
+
+MERGE_POOL(_LockLeg);
+
+int bhEne15_AttackPlayerCC(NJS_CAPSULE* cap, NJS_VECTOR* attack_v, int damage)
+{
+    int j;
+    int kno;
+    float latest;
+    NJS_POINT3 hit_p;
+    float distance;
+    NJS_POINT3 tar_p;
+
+    if (njCollisionCheckCC(cap, &plp->watr) != 0)
+    {
+        hit_p.x = (cap->c1.x + cap->c2.x) / 2.0f;
+        hit_p.y = (cap->c1.y + cap->c2.y) / 2.0f;
+        hit_p.z = (cap->c1.z + cap->c2.z) / 2.0f;
+
+        for (j = 0; j < plp->mlwP->obj_num; j++)
+        {
+            tar_p.x = plp->mlwP->owP[j].mtx[12];
+            tar_p.y = plp->mlwP->owP[j].mtx[13];
+            tar_p.z = plp->mlwP->owP[j].mtx[14];
+            if (j == 0)
+            {
+                latest = njDistanceP2P(&hit_p, &tar_p);
+                kno = 0;
+            }
+            else
+            {
+                if ((distance = njDistanceP2P(&hit_p, &tar_p)) < latest)
+                {
+                    kno = j;
+                    latest = distance;
+                }
+            }
+        }
+
+        plp->dax = njArcTan2(attack_v->y, attack_v->z);
+        plp->day = njArcTan2(attack_v->x, attack_v->z);
+        plp->dvx = attack_v->x;
+        plp->dvy = attack_v->y;
+        plp->dvz = attack_v->z;
+        plp->djnt_no = kno;
+        plp->dpx = hit_p.x;
+        plp->dpy = hit_p.y;
+        plp->dpz = hit_p.z;
+        plp->dam[kno] = damage;
+        plp->hp -= damage;
+        plp->flg |= 4;
+        return 1;
+    }
+
+    return 0;
+}
+
+MERGE_POOL(_bhEne15_AttackPlayerCC);
+
+int bhEne15_AttackPlayerBC(NJS_BOX* box, NJS_VECTOR* attack_v, int damage)
+{
+    int j;
+    int kno;
+    float latest;
+    NJS_POINT3 hit_p;
+    float distance;
+    NJS_POINT3 tar_p;
+
+    if (njCollisionCheckBC2(box, &plp->watr) != 0)
+    {
+        hit_p.x = (box->v[1].x + box->v[2].x + box->v[5].x + box->v[6].x) / 4.0f;
+        hit_p.y = (box->v[1].y + box->v[2].y + box->v[5].y + box->v[6].y) / 4.0f;
+        hit_p.z = (box->v[1].z + box->v[2].z + box->v[5].z + box->v[6].z) / 4.0f;
+
+        for (j = 0; j < plp->mlwP->obj_num; j++)
+        {
+            tar_p.x = plp->mlwP->owP[j].mtx[12];
+            tar_p.y = plp->mlwP->owP[j].mtx[13];
+            tar_p.z = plp->mlwP->owP[j].mtx[14];
+            if (j == 0)
+            {
+                latest = njDistanceP2P(&hit_p, &tar_p);
+                kno = 0;
+            }
+            else
+            {
+                if ((distance = njDistanceP2P(&hit_p, &tar_p)) < latest)
+                {
+                    kno = j;
+                    latest = distance;
+                }
+            }
+        }
+
+        plp->dax = njArcTan2(attack_v->y, attack_v->z);
+        plp->day = njArcTan2(attack_v->x, attack_v->z);
+        plp->dvx = attack_v->x;
+        plp->dvy = attack_v->y;
+        plp->dvz = attack_v->z;
+        plp->djnt_no = kno;
+        plp->dpx = hit_p.x;
+        plp->dpy = hit_p.y;
+        plp->dpz = hit_p.z;
+        plp->dam[kno] = damage;
+        plp->hp -= damage;
+        plp->flg |= 4;
+        return 1;
+    }
+
+    return 0;
+}
+
+MERGE_POOL(_bhEne15_AttackPlayerBC);
+
+int bhEne15_AttackPlayerSS(NJS_SPHERE* spr, NJS_VECTOR* attack_v, int damage)
+{
+    NJS_SPHERE plcol;
+
+    plcol.c.x = plp->mlwP->owP[5].mtx[12];
+    plcol.c.y = plp->mlwP->owP[5].mtx[13];
+    plcol.c.z = plp->mlwP->owP[5].mtx[14];
+    plcol.r = 2.0f;
+
+    if (njCollisionCheckSS(&plcol, spr) != 0)
+    {
+        plp->dax = NJM_RAD_ANG(atan2f(attack_v->y, attack_v->z));
+        plp->day = NJM_RAD_ANG(atan2f(attack_v->x, attack_v->z));
+        *(NJS_POINT3*)&plp->dvx = *attack_v;
+        plp->djnt_no = 5;
+        *(NJS_POINT3*)&plp->dpx = spr->c;
+
+        plp->dam[5] = damage;
+        plp->hp -= damage;
+        plp->flg |= 4;
+        return 1;
+    }
+
+    return 0;
+}
+
+MERGE_POOL(_bhEne15_AttackPlayerSS);
+
+void SetSmoke(NJS_VECTOR* pos, float x)
+{
+    sys->ef.id = 257;
+    sys->ef.flg = 1;
+    sys->ef.type = 0;
+
+    *(NJS_POINT3*)&sys->ef.px = *(NJS_POINT3*)&pos->x;
+
+    sys->ef.sx = sys->ef.sy = sys->ef.sz = 0.5f;
+
+    bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+}
+
+MERGE_POOL(_SetSmoke);
+
+static void SpecialAttack(BH_PWORK* epw, NJS_VECTOR* splash_v)
+{
+    int eno;
+
+    if (epw->ct3 == 0)
+    {
+        sys->ef.flg = 1;
+        {
+            NJS_POINT3 _p = { 0.0f, 8.0f, 0.0f };
+            njCalcPoint(&epw->mlwP->owP[10].mtx, &_p, (NJS_POINT3*)&sys->ef.px);
+        }
+
+        sys->ef.ay = 0;
+        sys->ef.mdlver = 0;
+        sys->ef.id = 397;
+        sys->ef.type = 4;
+
+        eno = bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+        if (eno != -1)
+        {
+            eff[eno].stflg |= 0x20;
+            eff[eno].txp[0] = epw->mlwP->texP;
+            eff[eno].tex_id = eff_info[sys->ef.type].texid;
+            eff[eno].mode3 = 0;
+            eff[eno].exp0 = (unsigned char*)epw;            
+            *(NJS_POINT3*)&eff[eno].xn = *splash_v;        
+        }
+    }
+}
+
+MERGE_POOL(_SpecialAttack);
+
+static void _bhEne_SetPoison(BH_PWORK* epw, NJS_VECTOR* ofp, short ry)
+{
+    int eno;
+
+    sys->ef.id = 397;
+    sys->ef.type = 1;
+    sys->ef.flg = 1;
+    sys->ef.px = sys->ef.py = sys->ef.pz = 0.0f;
+    sys->ef.sx = sys->ef.sy = 1.0f;
+    sys->ef.sz = 0.0f;
+    sys->ef.ay = ry;
+    sys->ef.ax = 0;
+    sys->ef.mdlver = 0;
+    eno = bhSetEffectTb(&sys->ef, ofp, (unsigned char*)epw, epw->djnt_no);
+    if (eno != -1)
+    {
+        eff[eno].stflg |= 0x20;
+        eff[eno].txp[0] = epw->mlwP->texP;
+        eff[eno].tex_id = eff_info[sys->ef.type].texid;
+        eff[eno].exp0 = (unsigned char*)epw;
+        eff[eno].xn = eff[eno].yn = eff[eno].zn = 0.0f;
+    }
+
+    sys->ef.id = 397;
+    sys->ef.type = 0;
+    sys->ef.flg = 1;
+    sys->ef.px = sys->ef.py = sys->ef.pz = 0.0f;
+    sys->ef.sx = sys->ef.sy = 1.0f;
+    sys->ef.sz = 0.0f;
+    sys->ef.ay = ry - NJM_DEG_ANG(90.0f);
+    sys->ef.ax = 0;
+    sys->ef.mdlver = 0;
+    eno = bhSetEffectTb(&sys->ef, ofp, (unsigned char*)epw, epw->djnt_no);
+    if (eno != -1)
+    {
+        eff[eno].stflg |= 0x20;
+        eff[eno].txp[0] = epw->mlwP->texP;
+        eff[eno].tex_id = eff_info[sys->ef.type].texid;
+        eff[eno].mode3 = 0;
+        eff[eno].exp0 = (unsigned char*)epw;
+        eff[eno].tv[0].x = 2.0f;
+        eff[eno].tv[0].y = -1.0f;
+        eff[eno].tv[1].x = 0.0f;
+        eff[eno].tv[1].y = -1.0f;
+        eff[eno].tv[2].x = 2.0f;
+        eff[eno].tv[2].y = 1.0f;
+        eff[eno].tv[3].x = 0.0f;
+        eff[eno].tv[3].y = 1.0f;
+    }
+
+    sys->ef.id = 397;
+    sys->ef.type = 0;
+    sys->ef.flg = 1;
+    sys->ef.px = sys->ef.py = sys->ef.pz = 0.0f;
+    sys->ef.sx = sys->ef.sy = 1.0f;
+    sys->ef.sz = 0.0f;
+    sys->ef.ay = ry - NJM_DEG_ANG(90.0f);
+    sys->ef.ax = NJM_DEG_ANG(90.0f);
+    sys->ef.mdlver = 0;
+    eno = bhSetEffectTb(&sys->ef, ofp, (unsigned char*)epw, epw->djnt_no);
+    if (eno != -1)
+    {
+        eff[eno].stflg |= 0x20;
+        eff[eno].txp[0] = epw->mlwP->texP;
+        eff[eno].tex_id = eff_info[sys->ef.type].texid;
+        eff[eno].exp0 = (unsigned char*)epw;
+        eff[eno].tv[0].x = 2.0f;
+        eff[eno].tv[0].y = -1.0f;
+        eff[eno].tv[1].x = 0.0f;
+        eff[eno].tv[1].y = -1.0f;
+        eff[eno].tv[2].x = 2.0f;
+        eff[eno].tv[2].y = 1.0f;
+        eff[eno].tv[3].x = 0.0f;
+        eff[eno].tv[3].y = 1.0f;
+    }
+}
+
+MERGE_POOL(__bhEne_SetPoison);
+
+static void _bhEne_SetPoison2(O_WRK* op, int type, NJS_VECTOR* ofp, int param)
+{
+    int eno;
+
+    sys->ef.id = 397;
+    sys->ef.type = type;
+    sys->ef.flg = 1;
+
+    *(NJS_VECTOR*)&sys->ef.px = *(NJS_VECTOR*)&op->px;
+
+    njAddVector((NJS_VECTOR*)&sys->ef.px, ofp);
+
+    sys->ef.sx = sys->ef.sy = 2.0f;
+
+    sys->ef.sz = 0.0f;
+
+    if (type == 2)
+    {
+        sys->ef.ax = NJM_DEG_ANG(90.0f);
+        sys->ef.ay = 0;
+    }
+    else
+    {
+        sys->ef.ax = sys->ef.ay = 0;
+    }
+
+    sys->ef.mdlver = 0;
+
+    eno = bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+    if (eno != -1)
+    {
+        eff[eno].stflg |= 0x20;
+        eff[eno].txp[0] = op->txp[0];
+        eff[eno].tex_id = eff_info[type].texid;
+        eff[eno].exp0 = op->exp0;
+        *(NJS_VECTOR*)&eff[eno].xn = *(NJS_VECTOR*)&op->xn;
+    }
+}
+
+MERGE_POOL(__bhEne_SetPoison2);
 
 INLINE_ASM(_bhEne_SetPoison, 0x17c, "asm/nonmatching/./en15/_bhEne_SetPoison.src");
 
 INLINE_ASM(_PoisonAttack, 0x138, "asm/nonmatching/./en15/_PoisonAttack.src");
 
-INLINE_ASM(_AddWindForce, 0xc2, "asm/nonmatching/./en15/_AddWindForce.src");
+static void AddWindForce(O_WRK* op, float reg)
+{
+    NJS_VECTOR vec1;
+    NJS_VECTOR vec2;
 
-// MERGE_LIST([['_njCos', '_lbl_8C093A60'], ["h'00022268", '_lbl_8C093A64'], ['_njSubVector', '_lbl_8C093A68'], ['_njAddVector', '_lbl_8C093A6C'], ["h'045803C8", 968], ['_sys', '_lbl_8C093A54'], ["h'00022260", '_lbl_8C093A58'], ['_njSin', '_lbl_8C093A5C']]);
+    vec1.x = reg * sys->winds * -njSin(sys->windr);
+    vec1.y = 0.0f;
+    vec1.z = reg * sys->winds * -njCos(sys->windr);
+
+    vec2.x = reg * sys->windsb * -njSin(sys->windrb);
+    vec2.y = 0.0f;
+    vec2.z = reg * sys->windsb * -njCos(sys->windrb);
+
+    njSubVector(&vec1, &vec2);
+    njAddVector((NJS_VECTOR*)&op->xn, &vec1);
+    njAddVector((NJS_VECTOR*)&op->px, (NJS_VECTOR*)&op->xn);
+}
+
+MERGE_POOL(_AddWindForce);
+
 INLINE_ASM(_bhEff_E15_Poison, 0x6a2, "asm/nonmatching/./en15/_bhEff_E15_Poison.src");
 
-// MERGE_LIST([["h'04700458", 1112], ["h'04880470", 1136], ["h'04A00488", 1160], ["h'02D804A0", 1184], ["h'00FFFFFF", '_lbl_8C09410C'], ["h'00FF03D4", 980], ["h'045800FF", 255]]);
-INLINE_ASM(_bhEne15_RotChar, 0x40, "asm/nonmatching/./en15/_bhEne15_RotChar.src");
+void bhEne15_RotChar(BH_PWORK* pw, int goal, int add_ang)
+{
+    int rot;
 
-// MERGE_LIST([["h'80000000", '_lbl_8C094110'], ["h'00008000", '_lbl_8C094114']]);
-INLINE_ASM(_AbleToFall, 0x64, "asm/nonmatching/./en15/_AbleToFall.src");
+    if (!(pw->flg & 0x80))
+    {
+        if (add_ang & 0x80000000)
+        {
+            add_ang = -add_ang;
+            goal = (unsigned short)(goal + NJM_DEG_ANG(180.0f));
+        }
+
+        rot = (unsigned short)((goal - pw->ay) + add_ang);
+
+        if (rot < (add_ang + add_ang))
+        {
+            pw->ay = goal;
+        }
+        else
+        {
+            pw->ay = pw->ay - add_ang;
+            if (rot <= NJM_DEG_ANG(180.0f))
+            {
+                pw->ay += (add_ang + add_ang);
+            }
+        }
+    }
+}
+
+MERGE_POOL(_bhEne15_RotChar);
+
+static int AbleToFall(BH_PWORK* pp)
+{
+    O_WORK* owk;
+
+    owk = &pp->mlwP->owP[1];
+
+    if (((owk->mtx[12] <= rom->posp[1].px) || (owk->mtx[12] >= rom->posp[4].px))
+      || (owk->mtx[14] <= rom->posp[2].pz) || (owk->mtx[14] >= rom->posp[3].pz))
+        return 1;
+
+    return 0;
+}
+
+MERGE_POOL(_AbleToFall);
 
 INLINE_ASM(__DrivePlayer, 0x1b0, "asm/nonmatching/./en15/__DrivePlayer.src");
 
-// MERGE_LIST([["h'3F666666", '_lbl_8C094360'], ["h'053C0540", 1344], ["h'4000053C", 1340]]);
 INLINE_ASM(_DrivePlayer, 0x238, "asm/nonmatching/./en15/_DrivePlayer.src");
 
 INLINE_ASM(_FallingPlayer, 0x13c, "asm/nonmatching/./en15/_FallingPlayer.src");
@@ -114,31 +614,104 @@ INLINE_ASM(_SlidePlayer, 0x2c0, "asm/nonmatching/./en15/_SlidePlayer.src");
 
 INLINE_ASM(_StandupPlayer, 0xc0, "asm/nonmatching/./en15/_StandupPlayer.src");
 
-// MERGE_LIST([["h'03600368", 872], ["h'01180360", 864], ["h'00880118", 280], ["h'02E80088", 136], ["h'200002E8", 744], ['_plp', '_lbl_8C0949EC'], ["h'000C0000", '_lbl_8C0949F0'], ['_SetPlyMtn', '_lbl_8C0949F4'], ["h'FFCEFFFB", '_lbl_8C0949F8'], ["h'FFFAFB7F", '_lbl_8C0949FC']]);
 INLINE_ASM(_HoldPlayer, 0xec, "asm/nonmatching/./en15/_HoldPlayer.src");
 
-// MERGE_LIST([['_njSubVector', '_lbl_8C094B60'], ['_njAddVector', '_lbl_8C094B64'], ['_ikou', '_lbl_8C094B68'], ['_njSin', '_lbl_8C094B6C'], ['_njCos', '_lbl_8C094B70'], ['_njUnitVector', '_lbl_8C094B74'], ['_VacumeToPoint', '_lbl_8C094B78'], ["h'02D82000", 8192], ["h'02D002D8", 728], ['__quick_odd_mvn', '_lbl_8C094B5C']]);
 INLINE_ASM(_FlyingPlayer, 0x8e, "asm/nonmatching/./en15/_FlyingPlayer.src");
 
-// MERGE_LIST([['_njCalcPoint', '_lbl_8C094B80'], ['_njSubVector', '_lbl_8C094B60'], ['_plp', '_lbl_8C094B84'], ['_njAddVector', '_lbl_8C094B64'], ['__quick_odd_mvn', '_lbl_8C094B5C'], ["h'02D002D8", 728], ["h'2C9802D0", 720], ['_1754', '_lbl_8C094B7C']]);
 INLINE_ASM(_FallDiePlayer, 0xd2, "asm/nonmatching/./en15/_FallDiePlayer.src");
 
-// MERGE_LIST([["h'FFCEFFFB", '_lbl_8C094CA0'], ["h'FFFEFB7F", '_lbl_8C094CA4'], ['_CallPlayerVoice', '_lbl_8C094CA8'], ['_StartVibrationEx', '_lbl_8C094CAC'], ["h'FEE70360", 864], ["h'0088FEE7", 65255], ['_sys', '_lbl_8C094CB0'], ["h'04010088", 136], ["h'02E80401", 1025], ["h'400002E8", 744], ["h'036C4000", 16384]]);
 INLINE_ASM(_DiePlayer, 0x7e, "asm/nonmatching/./en15/_DiePlayer.src");
 
-// MERGE_LIST([['_CallPlayerVoice', '_lbl_8C094CA8'], ['_sys', '_lbl_8C094CB0'], ['_plp', '_lbl_8C094CB4'], ["h'02E80401", 1025], ["h'400002E8", 744], ["h'036C4000", 16384], ["h'0380036C", 876], ["h'00000380", 896]]);
-INLINE_ASM(_ChangeAmbient, 0xa8, "asm/nonmatching/./en15/_ChangeAmbient.src");
+INLINE_ASM(_ChangeAmbient, 0xa8, "asm/nonmatching/./en15/_ChangeAmbient.src", static void ChangeAmbient(short* plist, unsigned char add));
 
-INLINE_ASM(_SetMince, 0x182, "asm/nonmatching/./en15/_SetMince.src");
+static void SetMince(BH_PWORK* epw, int type, int num)
+{
+    int i;
+    int eno;
 
-INLINE_ASM(_CoreInit, 0xce, "asm/nonmatching/./en15/_CoreInit.src");
+    sys->ef.id = 250;
+    sys->ef.flg = 1;
+    sys->ef.type = type;
 
-// MERGE_LIST([["h'0084FE87", 65159], ["h'034C0084", 132], ["h'00B2034C", 844], ["h'00D800B2", 178], ["h'00DC00D8", 216], ["h'00E000DC", 220], ["h'02D800E0", 224], ["h'034402D8", 728], ["h'03480344", 836], ["h'00000348", 840]]);
-INLINE_ASM(_CoreMove, 0x110, "asm/nonmatching/./en15/_CoreMove.src");
+    *(NJS_POINT3*)&sys->ef.px = *(NJS_POINT3*)&epw->dpx;
 
-// MERGE_LIST([["h'43160000", '_lbl_8C0950E0'], ["h'AB850348", 840], ["h'03D4034C", 844], ["h'00E003D4", 980], ["h'00DC00E0", 224], ["h'4326AB85", '_lbl_8C0950DC'], ["h'034400DC", 220], ["h'00D80344", 836], ["h'034800D8", 216]]);
-INLINE_ASM(_CoreDie, 0x3e6, "asm/nonmatching/./en15/_CoreDie.src");
+    sys->ef.sx = sys->ef.sy = 0.1f + (0.3f * njRandom());
+    sys->ef.sz = 0.0f;
+    sys->ef.mdlver = 0;
 
-// MERGE_LIST([["h'05340530", 1328], ["h'05380534", 1332], ["h'F93C0538", 1336], ['_GetLocalEneNo', '_lbl_8C0954C0'], ["h'8000020A", '_lbl_8C0954C4'], ['_RequestEnemySe', '_lbl_8C0954C8']]);
-INLINE_ASM(_bhEne53, 0x58, "asm/nonmatching/./en15/_bhEne53.src");
+    for (i = 0; i < num; i++)
+    {
+        sys->ef.ay = ((bhArcTan2(epw->dvx, epw->dvz) + (21845.0f * njRandom())) - 10922.0f);
+        eno = bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+        if (eno != -1)
+        {
+            eff[eno].stflg |= 0x20;
+            eff[eno].txp[0] = epw->txp[0];
+            eff[eno].tex_id = 1;
+            *(NJS_POINT3*)&eff[eno].xn = *(NJS_POINT3*)&epw->dvx;
+        }
+    }
+}
 
+MERGE_POOL(_SetMince);
+
+static void CoreInit(BH_PWORK* epw) 
+{
+    epw->flg &= ~0x178;
+    epw->flg &= ~6;
+    epw->mdflg |= 4;
+    epw->aoz = 0.0f;
+    epw->aoy = 0.0f;
+    epw->aox = 0.0f;
+    epw->loz = 0.0f;
+    epw->loy = 0.0f;
+    epw->lox = 0.0f;
+    epw->mdflg |= 2;
+    epw->shp_ct = 0.0f;
+    epw->mtn_md = 0;
+    epw->mtn_no = 0;
+    epw->mtn_tp = NULL;
+    epw->mtn_add = 0;
+    epw->hokan_rate = 0;
+    epw->hokan_count = 0;
+    epw->frm_no = 0;
+    epw->mtn_add = 0;
+    ChangeAmbient(epw->mbp[0]->child->model->plist, 178);
+    ChangeAmbient(epw->mbp[1]->child->model->plist, 178);
+    ChangeAmbient(epw->mbp[2]->child->model->plist, 178);
+    epw->mlwP->objP = epw->mbp[0];
+    epw->obj_a = epw->mbp[0];
+    epw->obj_b = epw->mbp[1];
+    epw->shp_ct = 0.0f;
+    epw->mode0++;
+    epw->mode1 = 0;
+}
+
+MERGE_POOL(_CoreInit);
+
+INLINE_ASM(_CoreMove, 0x110, "asm/nonmatching/./en15/_CoreMove.src", static void CoreMove(BH_PWORK* epw));
+
+INLINE_ASM(_CoreDie, 0x3e6, "asm/nonmatching/./en15/_CoreDie.src", static void CoreDie(BH_PWORK* epw));
+
+void bhEne53(BH_PWORK* epw)
+{
+    switch (epw->mode0)
+    {
+    case 0:
+        CoreInit(epw);
+
+    case 1:
+        CoreMove(epw);
+        break;
+
+    case 3:
+        CoreDie(epw);
+        break;
+
+    case 5:
+        bhEne_Event(epw);
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne53);

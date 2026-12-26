@@ -1,22 +1,228 @@
-INLINE_ASM(_bhEne02sub, 0x12, "asm/nonmatching/./en02sub/_bhEne02sub.src");
+#include "main.h"
+#include "en02.h"
+#include "en02sub.h"
+#include "pwksub.h"
+#include "zonzon1.h"
 
-// MERGE_LIST([['_bhEne02sub_Mode0', '_lbl_8C059020']]);
-INLINE_ASM(_bhEne02sub_Init, 0x3e, "asm/nonmatching/./en02sub/_bhEne02sub_Init.src");
+typedef void (*bhEne02sub_Mode0_proc)(BH_PWORK* epw);
+typedef void (*bhEne02sub_MoveMode2_proc)(BH_PWORK* epw);
 
-// MERGE_LIST([["h'03D40084", 132], ["h'41A00000", '_lbl_8C059028'], ["h'41200000", '_lbl_8C059024']]);
-INLINE_ASM(_bhEne02sub_Move, 0x12, "asm/nonmatching/./en02sub/_bhEne02sub_Move.src");
+extern P_WORK Open[4];
+extern bhEne02sub_Mode0_proc bhEne02sub_Mode0[2];
+extern bhEne02sub_MoveMode2_proc bhEne02sub_MoveMode2[5];
 
-// MERGE_LIST([['_bhEne02sub_MoveMode2', '_lbl_8C05902C']]);
-INLINE_ASM(_bhEne02sub_MV00, 0x4, "asm/nonmatching/./en02sub/_bhEne02sub_MV00.src");
+void bhEne02sub(BH_PWORK* epw)
+{
+    bhEne02sub_Mode0[epw->mode0](epw);
+}
 
-INLINE_ASM(_bhEne02sub_MV01, 0xac, "asm/nonmatching/./en02sub/_bhEne02sub_MV01.src");
+MERGE_POOL(_bhEne02sub);
 
-// MERGE_LIST([["h'41800000", '_lbl_8C059040'], ["h'41200000", '_lbl_8C059024'], ['_lbl_8C149824', '_lbl_8C059038'], ['_bhEne_GetShapeCnt', '_lbl_8C05903C'], ["h'00008000", '_lbl_8C059030'], ["h'3DCCCCCD", '_lbl_8C059034'], ["h'03D40084", 132], ["h'02E403D4", 980], ["h'034C02E4", 740], ["h'985C034C", 844]]);
+void bhEne02sub_Init(BH_PWORK* epw) 
+{
+    epw->mdflg |= 0x4;
+    epw->mdflg |= 0x1;
+
+    epw->flg2 |= 0x1;
+
+    if (epw->type == 0) 
+    {
+        epw->car = 10.0f;
+        epw->cah = 20.0f;
+    }
+
+    epw->mode0 = 1;
+    epw->mode1 = 0;
+    epw->mode2 = 0;
+    epw->mode3 = 0;
+}
+
+MERGE_POOL(_bhEne02sub_Init);
+
+void bhEne02sub_Move(BH_PWORK* epw)
+{
+    bhEne02sub_MoveMode2[epw->mode2](epw);
+}
+
+MERGE_POOL(_bhEne02sub_Move);
+
+void bhEne02sub_MV00()
+{
+
+}
+
+MERGE_POOL(_bhEne02sub_MV00);
+
+void bhEne02sub_MV01(BH_PWORK* epw)
+{
+    BH_PWORK* ep;
+
+    switch (epw->mode3)
+    { 
+    case 0:
+        epw->flg |= 0x48;
+
+        epw->mdflg |= 0x2;
+        epw->mdflg &= ~0x1;
+
+        epw->ct0 = 0;
+
+        ep = (BH_PWORK*)epw->lkwkp;
+
+        epw->px = ep->px;
+        epw->py = ep->py;
+        epw->pz = ep->pz;
+
+        epw->ay = (ep->ay + 32767) + 1;
+
+        epw->car = 0.1f;
+
+        epw->mode3++;
+    case 1:
+        epw->shp_ct = bhEne_GetShapeCnt(Open, epw->ct0);
+
+        if (epw->ct0 > 30) 
+        {
+            epw->mode2 = 0;
+        }
+
+        epw->car += (10.0f - epw->car) / 16.0f;
+
+        epw->ct0++;
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne02sub_MV01);
+
 INLINE_ASM(_bhEne02sub_MV02, 0xc2, "asm/nonmatching/./en02sub/_bhEne02sub_MV02.src");
 
-// MERGE_LIST([["h'41200000", '_lbl_8C059144'], ['_lbl_8C149844', '_lbl_8C059148'], ['_bhEne_GetShapeCnt', '_lbl_8C05914C'], ["h'41800000", '_lbl_8C059150'], ["h'03D40084", 132], ["h'034C03D4", 980], ["h'02E4034C", 844]]);
-INLINE_ASM(_bhEne02sub_MV03, 0x186, "asm/nonmatching/./en02sub/_bhEne02sub_MV03.src");
+void bhEne02sub_MV03(BH_PWORK* epw)
+{
+    BH_PWORK* ep;
+    NJS_POINT3 pos;
 
-// MERGE_LIST([['_bhEne_AttackHitCheck', '_lbl_8C059280'], ["h'00010004", '_lbl_8C059284'], ["h'00010000", '_lbl_8C059288'], ["h'3ECCCCCD", '_lbl_8C05928C'], ['_lbl_8C056FEE', '_lbl_8C059290'], ["h'3DCCCCCD", '_lbl_8C059294'], ["h'041C0088", 136], ["h'03CC041C", 1052], ["h'03D403CC", 972], ["h'008403D4", 980], ["h'02E40084", 132], ['_plp', '_lbl_8C059278'], ["h'40A00000", '_lbl_8C05927C']]);
-INLINE_ASM(_bhEne02sub_MV04, 0x13a, "asm/nonmatching/./en02sub/_bhEne02sub_MV04.src");
+    ep = (BH_PWORK*)epw->lkwkp;
 
+    switch (epw->mode3)
+    {
+    case 0:
+        epw->mdflg &= ~0x1;
+
+        epw->yn = -2.0f;
+
+        epw->ct0 = (int)(60.0f * (njRandom()));
+
+        epw->mode3++;
+    case 1:
+        if (epw->ct0-- == 0)
+        {
+            epw->mode3++;
+        }
+
+        break;
+    case 2:
+        if ((!(plp->flg & 0x4)) )
+        {
+            if ( (bhEne_AttackHitCheck(plp, (NJS_POINT3*)&epw->px, 5.0f)))
+            {
+                plp->flg |= 0x10004;
+                plp->stflg |= 0x10000;
+
+                plp->mode0 = 2;
+                plp->mode1 = 0;
+                plp->mode2 = 0;
+                plp->mode3 = 0;
+
+                plp->hp -= 20;
+
+                if (plp->hp < 0)
+                {
+                    plp->hp = 0;
+                }
+            }
+        }
+
+        epw->yn -= 0.4f;
+
+        epw->py += epw->yn;
+
+        if (epw->py < ep->py)
+        {
+            epw->py = ep->py;
+
+            pos.x = epw->px;
+            pos.z = epw->pz;
+            pos.y = ep->py;
+
+            bhEne02_SetSandEffect(ep, &pos, 7);
+
+            epw->ct0 = 30;
+
+            epw->mode3++;
+        }
+
+        break;
+    case 3:
+        epw->py -= 0.1f;
+
+        if (epw->ct0-- == 0)
+        {
+            epw->mdflg |= 0x1;
+
+            epw->mode2 = 0;
+        }
+
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne02sub_MV03);
+
+void bhEne02sub_MV04(BH_PWORK* epw)
+{
+    BH_PWORK* ep;
+
+    ep = (BH_PWORK*)epw->lkwkp;
+
+    switch (epw->mode3)
+    {                         
+    case 0:
+        epw->flg |= 0x48;
+        epw->mdflg &= ~0x1;
+
+        epw->ct0 = 0;
+
+        epw->px = ep->px + (20.0f * njSin(ep->ay));
+        epw->pz = ep->pz + (20.0f * njCos(ep->ay));
+
+        epw->ax = 0;
+        epw->ay = ep->ay;
+
+        epw->yn = ep->py - 5.0f;
+
+        epw->spd = 1.0f;
+
+        epw->mode3++;
+    case 1:
+        epw->ax += 2184;
+
+        bhAddSpeed(epw, 0);
+
+        epw->py = epw->yn + (2.0f * njSin((epw->ct0 * 2184) - 16384));
+
+        bhEne02_SetSandEffect(ep, (NJS_POINT3*)&epw->px, 8);
+
+        if (epw->ct0++ > 30)
+        {
+            epw->mdflg |= 0x1;
+            epw->flg &= ~0x40;
+
+            epw->mode2 = 0;
+        }
+
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne02sub_MV04);

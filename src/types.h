@@ -1065,7 +1065,7 @@ typedef struct SDCOM_FUNCTBL
 
 typedef struct STCAM_WRK
 {
-	// total size: 0xC0
+	// total size: 0xB4
     NJS_MATRIX cmat1;  // offset 0x0, size 0x40
     NJS_MATRIX rotmat; // offset 0x40, size 0x40
     NJS_POINT3 pos_0;  // offset 0x80, size 0xC
@@ -1077,7 +1077,6 @@ typedef struct STCAM_WRK
     int cay;           // offset 0xA8, size 0x4
     int caz;           // offset 0xAC, size 0x4
     float dis;         // offset 0xB0, size 0x4
-    float Dummy[3];    // offset 0xB4, size 0xC
 } STCAM_WRK;
 
 typedef struct FV_WORK

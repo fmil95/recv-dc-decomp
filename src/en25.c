@@ -1,32 +1,100 @@
-INLINE_ASM(_bhEne25, 0x58, "asm/nonmatching/./en25/_bhEne25.src");
+#include "main.h"
+#include "MdlPut.h"
+#include "Motion.h"
+#include "effect.h"
+#include "en25.h"
+#include "eneset.h"
+#include "sdfunc.h"
+#include "subpl.h"
+#include "zonzon1.h"
+
+extern void (*bhEne25_Mode0[6])(BH_PWORK*);
+
+void bhEne25(BH_PWORK* epw)
+{
+    bhEne25_Mode0[epw->mode0](epw);
+
+    bhSetMotion(epw, epw->mtn_add, epw->mtn_md, epw->mtn_tp);
+    bhCalcModel(epw);
+
+    if (EXP0_UC(0x8) == 1)
+    {
+        bhEne25_PlayerControl(epw);
+    }
+}
+
+MERGE_POOL(_bhEne25);
 
 INLINE_ASM(_bhEne25_Init, 0x176, "asm/nonmatching/./en25/_bhEne25_Init.src");
 
-// MERGE_LIST([["h'00028A90", '_lbl_8C0AB520'], ['_bhEne_CallocWork', '_lbl_8C0AB518'], ["h'00028A9C", '_lbl_8C0AB524'], ["h'40800000", '_lbl_8C0AB528'], ["h'41F00000", '_lbl_8C0AB52C'], ["h'041C02E8", 744], ["h'41600000", '_lbl_8C0AB530'], ["h'0368041C", 1052], ["h'00840368", 872], ["h'C0E00000", '_lbl_8C0AB534'], ["h'00000084", 132], ["h'00008000", '_lbl_8C0AB538'], ['_sys', '_lbl_8C0AB51C']]);
-INLINE_ASM(_bhEne25_Brain, 0x32, "asm/nonmatching/./en25/_bhEne25_Brain.src");
+void bhEne25_Brain(BH_PWORK* epw)
+{
+    return;
+}
+
+MERGE_POOL(_bhEne25_Brain);
 
 INLINE_ASM(_bhEne25_Move, 0xca, "asm/nonmatching/./en25/_bhEne25_Move.src");
 
-// MERGE_LIST([["h'CCCD02E8", 744], ["h'C0DCCCCD", '_lbl_8C0AB628'], ["h'40DCCCCD", '_lbl_8C0AB62C'], ['_plp', '_lbl_8C0AB630'], ["h'C0D9999A", '_lbl_8C0AB634'], ["h'40D9999A", '_lbl_8C0AB638'], ['_bhEne25_MoveMode2', '_lbl_8C0AB63C']]);
-INLINE_ASM(_bhEne25_MV00, 0x3a, "asm/nonmatching/./en25/_bhEne25_MV00.src");
+void bhEne25_MV00(BH_PWORK* epw)
+{
+    if ((epw->mode1 == 1) && (EXP0_UC(0x0) == 1))
+    {
+        epw->mode2 = 1;
+        epw->mode3 = 0;
+    }
+}
+
+MERGE_POOL(_bhEne25_MV00);
 
 INLINE_ASM(_bhEne25_MV01, 0x20c, "asm/nonmatching/./en25/_bhEne25_MV01.src");
 
-// MERGE_LIST([["h'0380036C", 876], ["h'03D40380", 896], ["h'036803D4", 980]]);
 INLINE_ASM(_bhEne25_MV02, 0x98, "asm/nonmatching/./en25/_bhEne25_MV02.src");
 
-// MERGE_LIST([["h'000002E8", 744], ["h'00010000", '_lbl_8C0AB944'], ["h'80000203", '_lbl_8C0AB948'], ['_CallSystemSe', '_lbl_8C0AB94C'], ["h'41F00000", '_lbl_8C0AB950'], ["h'0380036C", 876], ["h'03D40380", 896], ["h'02E80368", 872]]);
-INLINE_ASM(_bhEne25_MV03, 0x48, "asm/nonmatching/./en25/_bhEne25_MV03.src");
+void bhEne25_MV03(BH_PWORK* epw)
+{
+    switch (epw->mode3)
+    {
+    case 0:
+        epw->mtn_no = 0;
+        epw->frm_no = 0;
+        epw->hokan_count = 0;
+        epw->hokan_rate = 0;
+        epw->mtn_add = 0;
+        epw->ct0 = 20;
+        epw->mode3++;
+    case 1:
+        if (epw->ct0-- == 0)
+        {
+            epw->mode2 = 0;
+            epw->mode3 = 0;
+        }
+    }
+}
 
-// MERGE_LIST([["h'036803D4", 980], ["h'02E80368", 872]]);
-INLINE_ASM(_bhEne25_Nage, 0x4, "asm/nonmatching/./en25/_bhEne25_Nage.src");
+MERGE_POOL(_bhEne25_MV03);
 
-INLINE_ASM(_bhEne25_Damage, 0x4, "asm/nonmatching/./en25/_bhEne25_Damage.src");
+void bhEne25_Nage(BH_PWORK* epw)
+{
+    return;
+}
 
-INLINE_ASM(_bhEne25_Die, 0x20, "asm/nonmatching/./en25/_bhEne25_Die.src");
+MERGE_POOL(_bhEne25_Nage);
+
+void bhEne25_Damage(BH_PWORK* epw)
+{
+    return;
+}
+
+MERGE_POOL(_bhEne25_Damage);
+
+void bhEne25_Die(BH_PWORK* epw)
+{
+    return;
+}
+
+MERGE_POOL(_bhEne25_Die);
 
 INLINE_ASM(_func_8C0AB954, 0x168, "asm/nonmatching/./en25/_func_8C0AB954.src");
 
-// MERGE_LIST([["h'0001ED18", '_lbl_8C0ABB00'], ["h'3FC00000", '_lbl_8C0ABB04'], ["h'00100001", '_lbl_8C0ABAE8'], ["h'0001ED20", '_lbl_8C0ABB08'], ['_bhSetEffectTb', '_lbl_8C0ABAEC'], ["h'0001ED28", '_lbl_8C0ABB0C'], ["h'40F00000", '_lbl_8C0ABAF0'], ["h'0001ED14", '_lbl_8C0ABB10'], ["h'41380000", '_lbl_8C0ABAF4'], ["h'C0F00000", '_lbl_8C0ABAF8'], ['_sys', '_lbl_8C0ABAFC']]);
-INLINE_ASM(_bhEne25_PlayerControl, 0xe4, "asm/nonmatching/./en25/_bhEne25_PlayerControl.src");
-
+INLINE_ASM(_bhEne25_PlayerControl, 0xe4, "asm/nonmatching/./en25/_bhEne25_PlayerControl.src", void bhEne25_PlayerControl(BH_PWORK* epw));

@@ -1,215 +1,786 @@
+#include "main.h"
+#include "adv.h"
+#include "adxwrap.h"
+#include "effect.h"
+#include "message.h"
+#include "padman.h"
+#include "pwksub.h"
+#include "sdc.h"
+#include "sdfunc.h"
+#include "vibman.h"
+
+extern ADV_WORK AdvWork;
+extern int AdvFirstInitFlag;
+extern NJS_TEXLIST AdvTexList[2];
+
 INLINE_ASM(_CallPlayerDeadVoice, 0x14, "asm/nonmatching/./adv/_CallPlayerDeadVoice.src");
 
-// MERGE_LIST([['_lbl_8C1683E0', '_lbl_8C1239F0'], ['_PlayBgmEx2', '_lbl_8C1239F4']]);
 INLINE_ASM(_CallSystemVoice, 0x24, "asm/nonmatching/./adv/_CallSystemVoice.src");
 
-// MERGE_LIST([['_lbl_8C1683E0', '_lbl_8C1239F0'], ['_PlayVoiceEx2', '_lbl_8C1239F8']]);
-INLINE_ASM(_GetSamurai, 0x3a, "asm/nonmatching/./adv/_GetSamurai.src");
+float GetSamurai(int Time)
+{ 
+    return 1.0f / (((Time / 100) * 30) + (((Time % 100) * 6) / 10));
+}
 
-// MERGE_LIST([['__divls', '_lbl_8C123A00'], ['__modls', '_lbl_8C1239FC']]);
-INLINE_ASM(_InitAdvSystem, 0x52, "asm/nonmatching/./adv/_InitAdvSystem.src");
+MERGE_POOL(_GetSamurai);
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123B40'], ['_lbl_8C1683E0', '_lbl_8C123B50']]);
-INLINE_ASM(_ResetAdvSystem, 0xb6, "asm/nonmatching/./adv/_ResetAdvSystem.src");
+void InitAdvSystem()
+{ 
+    ADV_WORK* ap;
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123B40'], ['_AdvWork', '_lbl_8C124020'], ["h'460CA000", '_lbl_8C124024'], ['_ExitApplication', '_lbl_8C123B44'], ['_njSetBackColor', '_lbl_8C123B48'], ['_njFogDisable', '_lbl_8C123B4C'], ["h'00B30094", 148], ["h'00B500B3", 179], ["h'009900B5", 181], ["h'00A70099", 153]]);
-INLINE_ASM(_MountAdvAfs, 0xa, "asm/nonmatching/./adv/_MountAdvAfs.src");
+    ap = &AdvWork;
 
-// MERGE_LIST([['_lbl_8C1683E0', '_lbl_8C123B50'], ['_AdvWork', '_lbl_8C123B40']]);
-INLINE_ASM(_func_8C123AD0, 0x4, "asm/nonmatching/./adv/_func_8C123AD0.src");
+    if (AdvFirstInitFlag == 0) 
+    { 
+        memset(&AdvWork, 0, sizeof(ADV_WORK)); 
 
-INLINE_ASM(_AdvGetResourcePtr, 0xa, "asm/nonmatching/./adv/_AdvGetResourcePtr.src");
+        ap->PatId = -1; 
 
-INLINE_ASM(_AdvSetSoundMode, 0x20, "asm/nonmatching/./adv/_AdvSetSoundMode.src");
+        ap->Active = 0; 
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123B40'], ["h'00A400A7", 167], ['_syCfgSetSoundMode', '_lbl_8C123B54']]);
-INLINE_ASM(_AdvCheckSoftReset, 0x78, "asm/nonmatching/./adv/_AdvCheckSoftReset.src");
+        AdvFirstInitFlag = 1; 
+    } 
 
-INLINE_ASM(_AdvPushRoomTexture, 0x64, "asm/nonmatching/./adv/_AdvPushRoomTexture.src");
+    MountAdvAfs(); 
+}
 
-// MERGE_LIST([["h'0001B17C", '_lbl_8C123CA0'], ['_bhCopyTexmem2MainmemSub', '_lbl_8C123CA4'], ['_njReleaseTexture', '_lbl_8C123CA8'], ["h'01B000A6", 166], ["h'010001B0", 432], ['_tbuf', '_lbl_8C123CAC'], ["h'04000100", 256], ['_bhGarbageTexture', '_lbl_8C123CB0'], ['_AdvWork', '_lbl_8C123C94'], ['_rom', '_lbl_8C123C98'], ['_sys', '_lbl_8C123C9C']]);
+MERGE_POOL(_InitAdvSystem);
+
+void ResetAdvSystem()
+{ 
+    ADV_WORK* ap; 
+    int i;
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    if (ap->Active != 0) 
+    {
+        ExitApplication();
+    }
+
+    ap->Active = 1; 
+
+    njSetBackColor(0x00000000, 0x00000000, 0x00000000);  
+
+    njFogDisable(); 
+
+    for (i = 0; i < 8; i++) 
+    { 
+        ap->ptr[i] = NULL; 
+    } 
+
+    for (i = 0; i < 2; i++) 
+    { 
+        ap->SetTexture[i] = 0; 
+    } 
+
+    for (i = 0; i < 7; i++) 
+    { 
+        ap->KeyCommandCount[i] = 0; 
+    } 
+
+    ap->NextReturnCode = 0; 
+
+    ap->Count = 0; 
+
+    ap->OptIndex = 0; 
+
+    ap->ErrorId = 0; 
+    ap->ErrorMsgFlushCount = 0; 
+
+    ap->ExtraFlag = 0; 
+
+    ap->Mode2 = 0; 
+    ap->NextMode = 0; 
+
+    ap->DepthLevel = 0; 
+
+    ap->GenFlag = 0; 
+
+    ap->OptFadeType = 0; 
+
+    ap->PalNo = 0; 
+    ap->PalFlag = 1; 
+
+    ap->TexFlag = 0; 
+
+    ap->SrFlag = 0; 
+
+    ap->SoundMode = -1; 
+
+    ap->OptSaveFlag = 0; 
+
+    ap->vMode = 0; 
+
+    ap->DriveNo = 0;  
+
+    ap->VmOpMode = ap->OldVmOpMode = 0; 
+
+    StopAdvScreenSaver(1); 
+}
+
+MERGE_POOL(_ResetAdvSystem);
+
+void MountAdvAfs() 
+{ 
+    ADV_WORK* temp; // not from the DWARF
+
+    temp = (ADV_WORK*)&AdvWork;
+
+    temp->PatId = PatId[3]; 
+}
+
+MERGE_POOL(_MountAdvAfs);
+
+void func_8C123AD0()
+{
+
+}
+
+unsigned char* AdvGetResourcePtr(unsigned char* bp, unsigned int ResId) 
+{ 
+    return &bp[((int*)bp)[ResId]]; 
+}
+
+MERGE_POOL(_AdvGetResourcePtr);
+
+void AdvSetSoundMode() 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    if (ap->SoundMode >= 0) 
+    { 
+        syCfgSetSoundMode(ap->SoundMode); 
+
+        ap->SoundMode = -1; 
+    }
+}
+
+MERGE_POOL(_AdvSetSoundMode);
+
+void AdvCheckSoftReset(int Flag)
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    if ((ap->SrFlag == 0) && (!(sys->ss_flg & 0x20000)) && (CheckSoftResetKeyFlag(-1) != 0)) 
+    {
+        if (Flag == 0) 
+        { 
+            ap->Mode = -1;
+        }
+        else 
+        { 
+            ap->Mode2 = -1; 
+        } 
+
+        AdvSetSoundMode(); 
+    } 
+}
+
+MERGE_POOL(_AdvCheckSoftReset);
+
+void AdvPushRoomTexture(int param) // parameter is not present on the DWARF
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    ap->TexFlag = 0; 
+
+    if (rom->mdl.texP != NULL)
+    { 
+        ap->SysMemPtr = sys->memp; 
+
+        sys->memp = (unsigned char*)bhCopyTexmem2MainmemSub(rom->mdl.texP, (char*)sys->memp); 
+
+        njReleaseTexture(rom->mdl.texP); 
+
+        bhGarbageTexture(tbuf, 256); 
+
+        ap->TexFlag = 1; 
+    }
+}
+
+MERGE_POOL(_AdvPushRoomTexture);
+
 INLINE_ASM(_AdvPopRoomTexture, 0x3a, "asm/nonmatching/./adv/_AdvPopRoomTexture.src");
 
-// MERGE_LIST([["h'0001B17C", '_lbl_8C123CA0'], ["h'01B000A6", 166], ["h'010001B0", 432], ['_AdvWork', '_lbl_8C123C94'], ['_bhCopyMainmem2Texmem', '_lbl_8C123CB4'], ['_rom', '_lbl_8C123C98'], ['_sys', '_lbl_8C123C9C']]);
-INLINE_ASM(_AdvPushPaletteData, 0x26, "asm/nonmatching/./adv/_AdvPushPaletteData.src");
+void AdvPushPaletteData() 
+{ 
+    ADV_WORK* temp; // not from the DWARF
 
-// MERGE_LIST([['_njMemCopy4', '_lbl_8C123CC0'], ['_njGetPaletteMode', '_lbl_8C123CC4'], ["h'00000400", 1024], ['_AdvWork', '_lbl_8C123C94'], ['_palbuf', '_lbl_8C123CB8'], ['_lbl_8C32F200', '_lbl_8C123CBC']]);
-INLINE_ASM(_AdvPopPaletteData, 0x9a, "asm/nonmatching/./adv/_AdvPopPaletteData.src");
+    temp = (ADV_WORK*)&AdvWork;
 
-INLINE_ASM(_RequestAdvInsideFileEx, 0x48, "asm/nonmatching/./adv/_RequestAdvInsideFileEx.src");
+    njMemCopy4(&palbuf[3072], palbuf, 1024); 
 
-// MERGE_LIST([['_GetInsideFileSize', '_lbl_8C123DD8'], ['_RequestReadInsideFile', '_lbl_8C123DE0'], ['_bhGetFreeMemory', '_lbl_8C123DDC'], ['_AdvWork', '_lbl_8C123DD4']]);
-INLINE_ASM(_RequestAdvInsideFile, 0x4, "asm/nonmatching/./adv/_RequestAdvInsideFile.src");
+    temp->PalMode = njGetPaletteMode(); 
+}
 
-INLINE_ASM(_FreeAdvMemoryEx, 0x36, "asm/nonmatching/./adv/_FreeAdvMemoryEx.src");
+MERGE_POOL(_AdvPushPaletteData);
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123DD4'], ['_bhReleaseFreeMemory', '_lbl_8C123DE4']]);
-INLINE_ASM(_AllFreeAdvMemory, 0x16, "asm/nonmatching/./adv/_AllFreeAdvMemory.src");
+void AdvPopPaletteData() 
+{ 
+    ADV_WORK* temp; // not from the DWARF
 
-INLINE_ASM(_CheckReadEndAdvInsideFile, 0x1c, "asm/nonmatching/./adv/_CheckReadEndAdvInsideFile.src");
+    temp = (ADV_WORK*)&AdvWork;
 
-// MERGE_LIST([['_GetReadFileStatus', '_lbl_8C123DE8']]);
-INLINE_ASM(_CheckReadEndAdvInsideFile2Ex, 0x46, "asm/nonmatching/./adv/_CheckReadEndAdvInsideFile2Ex.src");
+    njSetPaletteMode(temp->PalMode); 
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123DD4']]);
-INLINE_ASM(_CheckReadEndAdvInsideFile2, 0x1e, "asm/nonmatching/./adv/_CheckReadEndAdvInsideFile2.src");
+    njMemCopy4(palbuf, &palbuf[3072], 1024); 
 
-INLINE_ASM(_RequestAdvFade, 0x32, "asm/nonmatching/./adv/_RequestAdvFade.src");
+    sys->gm_flg |= 0x4; 
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123EEC'], ["h'00FF0097", 151]]);
-INLINE_ASM(_CheckAdvFade, 0x8, "asm/nonmatching/./adv/_CheckAdvFade.src");
+    if ((sys->st_flg & 0x2)) 
+    { 
+        njFogEnable(); 
+    } 
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C123EEC'], ["h'00FF0097", 151]]);
-INLINE_ASM(_AdvDrawFadePolygon, 0x94, "asm/nonmatching/./adv/_AdvDrawFadePolygon.src");
+    sys->gm_flg |= 0x8000; 
+}
 
-// MERGE_LIST([["h'C0000000", '_lbl_8C123F00'], ["h'43F10000", '_lbl_8C123F04'], ["h'000000FF", 255], ["h'44208000", '_lbl_8C123F08'], ['_njDrawPolygon', '_lbl_8C123F0C'], ['_lbl_8C13E998', '_lbl_8C123EF0'], ['__quick_evn_mvn', '_lbl_8C123EF4'], ["h'43800000", '_lbl_8C123EF8'], ["h'4F000000", '_lbl_8C123EFC']]);
-INLINE_ASM(_ExecuteAdvFadeEx, 0x82, "asm/nonmatching/./adv/_ExecuteAdvFadeEx.src");
+MERGE_POOL(_AdvPopPaletteData);
 
-// MERGE_LIST([["h'00980097", 151]]);
-INLINE_ASM(_ExecuteAdvFade, 0x4, "asm/nonmatching/./adv/_ExecuteAdvFade.src");
+void RequestAdvInsideFileEx(int InsideFileId, int MemoryBlockNo)
+{ 
+    ADV_WORK* ap; 
 
-INLINE_ASM(_StopAdvScreenSaver, 0x1e, "asm/nonmatching/./adv/_StopAdvScreenSaver.src");
+    ap = (ADV_WORK*)&AdvWork; 
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C124020'], ["h'460CA000", '_lbl_8C124024']]);
+    ap->ptr[MemoryBlockNo] = bhGetFreeMemory(GetInsideFileSize(ap->PatId, InsideFileId), 32); 
+
+    RequestReadInsideFile(ap->PatId, InsideFileId, ap->ptr[MemoryBlockNo]); 
+}
+
+MERGE_POOL(_RequestAdvInsideFileEx);
+
+void RequestAdvInsideFile(int InsideFileId) 
+{ 
+    RequestAdvInsideFileEx(InsideFileId, 0);
+}
+
+MERGE_POOL(_RequestAdvInsideFile);
+
+void FreeAdvMemoryEx(int MemoryBlockNo)
+{ 
+    ADV_WORK* temp; // not from the DWARF
+
+    temp = (ADV_WORK*)&AdvWork; 
+
+    if (temp->ptr[MemoryBlockNo] != NULL) 
+    { 
+        bhReleaseFreeMemory(temp->ptr[MemoryBlockNo]); 
+
+        temp->ptr[MemoryBlockNo] = NULL; 
+    } 
+}
+
+MERGE_POOL(_FreeAdvMemoryEx);
+
+void AllFreeAdvMemory()
+{ 
+    int i;
+
+    for (i = 7; i >= 0; i--) 
+    { 
+        FreeAdvMemoryEx(i); 
+    } 
+}
+
+MERGE_POOL(_AllFreeAdvMemory);
+
+int CheckReadEndAdvInsideFile()
+{ 
+    int ReturnCode;
+
+    ReturnCode = GetReadFileStatus(); 
+
+    if (ReturnCode == -1) 
+    { 
+        AllFreeAdvMemory(); 
+    }
+
+    return ReturnCode; 
+}
+
+MERGE_POOL(_CheckReadEndAdvInsideFile);
+
+void CheckReadEndAdvInsideFile2Ex(int NextMode, int Flag) 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    switch (CheckReadEndAdvInsideFile()) 
+    {               
+    case -1:
+        if (Flag == 0) 
+        { 
+            ap->Mode = -1;
+        }
+        else
+        { 
+            ap->Mode2 = -1;
+        }
+
+        break; 
+    case 0:
+        if (Flag == 0) 
+        { 
+            ap->Mode = NextMode;
+        } 
+        else
+        { 
+            ap->Mode2 = NextMode; 
+        }
+
+        break;
+    case 1:
+        break;
+    } 
+}
+
+MERGE_POOL(_CheckReadEndAdvInsideFile2Ex);
+
+void CheckReadEndAdvInsideFile2(int NextMode)
+{ 
+    CheckReadEndAdvInsideFile2Ex(NextMode, 0);
+}
+
+MERGE_POOL(_CheckReadEndAdvInsideFile2);
+
+void RequestAdvFade(int FadeType, float FadeSpeed) 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    ap->FadeType = FadeType; 
+
+    ap->FadeSpeed = FadeSpeed; 
+
+    switch (FadeType) 
+    {              
+    case 1:
+        ap->FadeType = 0; 
+        break; 
+    case 2:
+        ap->FadeRate = 1.0f;
+        break;
+    case 3:
+        ap->FadeRate = 0; 
+        break;
+    }
+}
+
+MERGE_POOL(_RequestAdvFade);
+
+int CheckAdvFade() 
+{ 
+    ADV_WORK* temp; // not from the DWARF
+
+    temp = (ADV_WORK*)&AdvWork; 
+
+    return temp->FadeType;
+}
+
+MERGE_POOL(_CheckAdvFade);
+
+INLINE_ASM(_AdvDrawFadePolygon, 0x94, "asm/nonmatching/./adv/_AdvDrawFadePolygon.src", void AdvDrawFadePolygon(int Type, float Rate, unsigned int BaseColor));
+
+void ExecuteAdvFadeEx(int Type)
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    switch (ap->FadeType) 
+    { 
+    case 2:
+        ap->FadeRate -= ap->FadeSpeed; 
+
+        if (ap->FadeRate <= 0) 
+        { 
+            ap->FadeRate = 0; 
+
+            ap->FadeType = 0; 
+        } 
+
+        AdvDrawFadePolygon(Type, ap->FadeRate, 0); 
+        break; 
+    case 3:
+        ap->FadeRate += ap->FadeSpeed; 
+
+        if (ap->FadeRate >= 1.0f)
+        { 
+            ap->FadeRate = 1.0f; 
+
+            ap->FadeType = 0; 
+        }
+
+        AdvDrawFadePolygon(Type, ap->FadeRate, 0); 
+        break;
+    }
+}
+
+MERGE_POOL(_ExecuteAdvFadeEx);
+
+void ExecuteAdvFade() 
+{
+    ExecuteAdvFadeEx(0);
+}
+
+MERGE_POOL(_ExecuteAdvFade);
+
+void StopAdvScreenSaver(int Flag)
+{
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    ap->SaverTimer = 9000.0f;
+
+    ap->SaverCommand = 0; 
+
+    if (Flag != 0) 
+    { 
+        ap->SaverRate = 0;
+    } 
+}
+
+MERGE_POOL(_StopAdvScreenSaver);
+
 INLINE_ASM(_ExecuteAdvScreenSaver, 0x74, "asm/nonmatching/./adv/_ExecuteAdvScreenSaver.src");
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C124020'], ["h'3C23D70A", '_lbl_8C124028'], ["h'3F000000", '_lbl_8C12402C'], ["h'3D4CCCCD", '_lbl_8C124030'], ["h'8B900098", 152]]);
-INLINE_ASM(_CheckAdvScreenSaverStopKey, 0x28, "asm/nonmatching/./adv/_CheckAdvScreenSaverStopKey.src");
+void CheckAdvScreenSaverStopKey(int PortId)
+{ 
+    if ((Pad[PortId].on != 0) || ((Pad[PortId].x1 != 0) || (Pad[PortId].y1 != 0))) 
+    { 
+        StopAdvScreenSaver(0); 
+    }
+}
 
-// MERGE_LIST([['_Pad', '_lbl_8C124034']]);
+MERGE_POOL(_CheckAdvScreenSaverStopKey);
+
 INLINE_ASM(_AdvGetOkButton, 0x4a, "asm/nonmatching/./adv/_AdvGetOkButton.src");
 
 INLINE_ASM(_AdvGetCancelButton, 0x22, "asm/nonmatching/./adv/_AdvGetCancelButton.src");
 
-// MERGE_LIST([['_lbl_8C13E9B4', '_lbl_8C124130'], ['_sys', '_lbl_8C124138'], ['__quick_odd_mvn', '_lbl_8C124134']]);
 INLINE_ASM(_SetPvrInfo, 0xa2, "asm/nonmatching/./adv/_SetPvrInfo.src");
 
-// MERGE_LIST([['_lbl_8C13E9C0', '_lbl_8C124140'], ['_strncmp', '_lbl_8C124144'], ['_njSetTextureInfo', '_lbl_8C124148'], ["h'06000500", 1280], ["h'07000600", 1536], ['_njSetTextureName', '_lbl_8C12414C'], ["h'08000700", 1792], ["h'E9B40800", 2048], ["h'0000FF00", '_lbl_8C124150'], ["h'03FFFFFF", '_lbl_8C124154'], ["h'40000000", '_lbl_8C12413C']]);
 INLINE_ASM(_TransPvpData, 0x9e, "asm/nonmatching/./adv/_TransPvpData.src");
 
-// MERGE_LIST([['_njSetPaletteData', '_lbl_8C1243B4'], ['_njSetPaletteMode', '_lbl_8C1243B0']]);
-INLINE_ASM(_AdvTransShadowPalette, 0x36, "asm/nonmatching/./adv/_AdvTransShadowPalette.src");
+void AdvTransShadowPalette() 
+{ 
+    unsigned int* lp;
+    unsigned int* p;
+    int i;
 
-// MERGE_LIST([["h'FF000000", '_lbl_8C1243C0'], ['_bhReleaseFreeMemory', '_lbl_8C1243C4'], ['_njSetPaletteData', '_lbl_8C1243B4'], ['_bhGetFreeMemory', '_lbl_8C1243B8'], ["h'00FFFFFF", '_lbl_8C1243BC']]);
+    lp = p = (unsigned int*)bhGetFreeMemory(64, 32);       
+
+    *lp++ = 0xFFFFFF; 
+
+    for (i = 0; i < 15; i++) 
+    { 
+        *lp++ = 0xFF000000; 
+    } 
+
+    njSetPaletteData(16, 16, p);
+
+    bhReleaseFreeMemory(p); 
+}
+
+MERGE_POOL(_AdvTransShadowPalette);
+
 INLINE_ASM(_AdvEasyDrawWindow, 0x12e, "asm/nonmatching/./adv/_AdvEasyDrawWindow.src");
 
-// MERGE_LIST([["h'40800000", '_lbl_8C1243C8'], ['_njDrawPolygon', '_lbl_8C1243CC'], ["h'C0800000", '_lbl_8C1243D0'], ["h'40400000", '_lbl_8C1243D4'], ["h'BA83126F", '_lbl_8C1243D8']]);
 INLINE_ASM(_AdvEasyDrawTexture, 0x30, "asm/nonmatching/./adv/_AdvEasyDrawTexture.src");
 
-// MERGE_LIST([['_njSetQuadTexture', '_lbl_8C1243E0'], ['_njQuadTextureEnd', '_lbl_8C1243E8'], ['_njQuadTextureStart', '_lbl_8C1243DC'], ['_njDrawQuadTexture', '_lbl_8C1243E4']]);
 INLINE_ASM(_AdvEasyDrawTextureS, 0xc2, "asm/nonmatching/./adv/_AdvEasyDrawTextureS.src");
 
 INLINE_ASM(_func_8C1243FC, 0x106, "asm/nonmatching/./adv/_func_8C1243FC.src");
 
-// MERGE_LIST([['_AdvTexList', '_lbl_8C1246E0'], ['_njSetTexture', '_lbl_8C1246E4'], ['_njSetTextureNum', '_lbl_8C1246E8'], ['_lbl_8C199168', '_lbl_8C1246EC'], ["h'80000020", '_lbl_8C1246D8'], ["h'80000060", '_lbl_8C1246DC']]);
-INLINE_ASM(_SetQuadPos, 0x1c, "asm/nonmatching/./adv/_SetQuadPos.src");
+void SetQuadPos(float StartX, float StartY, float SizeX, float SizeY, QUAD* qp)
+{ 
+    qp->x1 = StartX; 
+    qp->y1 = StartY; 
 
-INLINE_ASM(_SetQuadUv2Ex, 0x70, "asm/nonmatching/./adv/_SetQuadUv2Ex.src");
+    qp->x2 = StartX + (SizeX - 1.0f); 
+    qp->y2 = StartY + (SizeY - 1.0f);
+}
 
-// MERGE_LIST([['_AdvTexList', '_lbl_8C1246E0'], ["h'4F800000", '_lbl_8C1246F0']]);
-INLINE_ASM(_SetQuadUv2, 0x10, "asm/nonmatching/./adv/_SetQuadUv2.src");
+MERGE_POOL(_SetQuadPos);
+
+INLINE_ASM(_SetQuadUv2Ex, 0x70, "asm/nonmatching/./adv/_SetQuadUv2Ex.src", void SetQuadUv2Ex(float u, float v, float SizeX, float SizeY, unsigned int ListNo, unsigned int TexNo, QUAD* qp));
+
+void SetQuadUv2(float u, float v, float SizeX, float SizeY, unsigned int TexNo, QUAD* qp)
+{
+    SetQuadUv2Ex(u, v, SizeX, SizeY, 0, TexNo, qp);
+}
+
+MERGE_POOL(_SetQuadUv2);
 
 INLINE_ASM(_func_8C12459E, 0x7c, "asm/nonmatching/./adv/_func_8C12459E.src");
 
-// MERGE_LIST([['_AdvTexList', '_lbl_8C1246E0'], ["h'4F800000", '_lbl_8C1246F0'], ["h'43800000", '_lbl_8C1246F4']]);
-INLINE_ASM(_AdvDwawOnePictureEx, 0x5c, "asm/nonmatching/./adv/_AdvDwawOnePictureEx.src");
+INLINE_ASM(_AdvDwawOnePictureEx, 0x5c, "asm/nonmatching/./adv/_AdvDwawOnePictureEx.src", void AdvDwawOnePictureEx(int TexNo, unsigned int BaseColor));
 
-// MERGE_LIST([["h'44000000", '_lbl_8C124700'], ["h'44800000", '_lbl_8C124704'], ["h'3C23D70A", '_lbl_8C124708'], ['_Qtex', '_lbl_8C1246F8'], ['_njTextureFilterMode', '_lbl_8C1246FC']]);
-INLINE_ASM(_AdvDwawOnePicture, 0x4, "asm/nonmatching/./adv/_AdvDwawOnePicture.src");
+void AdvDwawOnePicture(int TexNo)
+{ 
+    AdvDwawOnePictureEx(TexNo, -1);
+}
+
+MERGE_POOL(_AdvDwawOnePicture);
 
 INLINE_ASM(_func_8C12467A, 0x9e, "asm/nonmatching/./adv/_func_8C12467A.src");
 
-INLINE_ASM(_AdvEasySetupTextureBasic, 0xa0, "asm/nonmatching/./adv/_AdvEasySetupTextureBasic.src");
+INLINE_ASM(_AdvEasySetupTextureBasic, 0xa0, "asm/nonmatching/./adv/_AdvEasySetupTextureBasic.src", void AdvEasySetupTextureBasic(unsigned char* xp, int ListNo, int TexNo));
 
-// MERGE_LIST([['_AdvTexPalBank', '_lbl_8C124860'], ['_AdvTexInfo', '_lbl_8C124864'], ['_AdvTexName', '_lbl_8C124868'], ["h'016000A3", 163], ["h'00990160", 352], ['_AdvWork', '_lbl_8C12485C']]);
-INLINE_ASM(_AdvEasySetupTextureEx, 0x34, "asm/nonmatching/./adv/_AdvEasySetupTextureEx.src");
+void AdvEasySetupTextureEx(int ListNo) 
+{ 
+    ADV_WORK* ap;
 
-// MERGE_LIST([["h'00B30099", 153], ['_AdvWork', '_lbl_8C12485C']]);
-INLINE_ASM(_AdvEasySetupTexture, 0x4, "asm/nonmatching/./adv/_AdvEasySetupTexture.src");
+    ap = (ADV_WORK*)&AdvWork;
 
-INLINE_ASM(_AdvEasySetTextureList, 0x1a, "asm/nonmatching/./adv/_AdvEasySetTextureList.src");
+    AdvEasySetupTextureBasic(ap->ptr[ap->Count], ListNo, ap->Count); 
 
-// MERGE_LIST([['_njSetTexture', '_lbl_8C124870'], ['_njSetTextureNum', '_lbl_8C124874'], ['_AdvTexList', '_lbl_8C12486C']]);
-INLINE_ASM(_AdvEasyTransTextureBasic, 0x72, "asm/nonmatching/./adv/_AdvEasyTransTextureBasic.src");
+    ap->Count++; 
+}
 
-INLINE_ASM(_AdvEasyTransTextureEx, 0x12, "asm/nonmatching/./adv/_AdvEasyTransTextureEx.src");
+MERGE_POOL(_AdvEasySetupTextureEx);
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C12496C'], ["h'00B30099", 153]]);
-INLINE_ASM(_AdvEasyTransTexture, 0x4, "asm/nonmatching/./adv/_AdvEasyTransTexture.src");
+void AdvEasySetupTexture()
+{ 
+    AdvEasySetupTextureEx(0);
+}
 
-INLINE_ASM(_AdvEasyReleaseTextureEx, 0x36, "asm/nonmatching/./adv/_AdvEasyReleaseTextureEx.src");
+MERGE_POOL(_AdvEasySetupTexture);
 
-// MERGE_LIST([["h'000000B3", 179], ['_njReleaseTexture', '_lbl_8C124974'], ['_AdvWork', '_lbl_8C12496C'], ['_AdvTexList', '_lbl_8C124970']]);
-INLINE_ASM(_AdvEasyReleaseTexture, 0x4, "asm/nonmatching/./adv/_AdvEasyReleaseTexture.src");
+void AdvEasySetTextureList(int ListNo)
+{ 
+    njSetTexture(&AdvTexList[ListNo]); 
 
-INLINE_ASM(_AdvEasyReleaseAllTexture, 0x30, "asm/nonmatching/./adv/_AdvEasyReleaseAllTexture.src");
+    njSetTextureNum(0); 
+}
 
-// MERGE_LIST([["h'000000B3", 179], ['_sys', '_lbl_8C12497C'], ['_AdvWork', '_lbl_8C12496C'], ['_njReleaseTextureAll', '_lbl_8C124978']]);
+MERGE_POOL(_AdvEasySetTextureList);
+
+void AdvEasyTransTextureBasic(int ListNo, int TexNum, int Flag) 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    AdvTexList[ListNo].nbTexture = TexNum; 
+
+    njLoadTexture(&AdvTexList[ListNo]); 
+
+    AdvEasySetTextureList(ListNo); 
+
+    if (Flag == 0) 
+    { 
+        AllFreeAdvMemory(); 
+    }
+
+    ap->Count = 0; 
+
+    ap->SetTexture[ListNo] = 1; 
+}
+
+MERGE_POOL(_AdvEasyTransTextureBasic);
+
+void AdvEasyTransTextureEx(int ListNo)
+{ 
+    ADV_WORK* temp; // not from the DWARF
+
+    temp = (ADV_WORK*)&AdvWork;
+
+    AdvEasyTransTextureBasic(ListNo, temp->Count, 0);
+}
+
+MERGE_POOL(_AdvEasyTransTextureEx);
+
+void AdvEasyTransTexture() 
+{ 
+    AdvEasyTransTextureEx(0);
+}
+
+MERGE_POOL(_AdvEasyTransTexture);
+
+INLINE_ASM(_AdvEasyReleaseTextureEx, 0x36, "asm/nonmatching/./adv/_AdvEasyReleaseTextureEx.src", void AdvEasyReleaseTextureEx(int ListNo));
+
+void AdvEasyReleaseTexture()
+{ 
+    AdvEasyReleaseTextureEx(0);
+}
+
+MERGE_POOL(_AdvEasyReleaseTexture);
+
+void AdvEasyReleaseAllTexture() 
+{ 
+    ADV_WORK* ap; 
+    int i;
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    for (i = 0; i < 2; i++) 
+    { 
+        ap->SetTexture[i] = 0; 
+    } 
+
+    njReleaseTextureAll(); 
+
+    sys->ss_flg &= ~0x40; 
+}
+
+MERGE_POOL(_AdvEasyReleaseAllTexture);
+
 INLINE_ASM(_func_8C1248FC, 0x64, "asm/nonmatching/./adv/_func_8C1248FC.src");
 
-// MERGE_LIST([['_lbl_8C19CA68', '_lbl_8C124980'], ['_syFree', '_lbl_8C124984'], ["h'4E4A544C", '_lbl_8C124988'], ["h'4E4A434D", '_lbl_8C12498C'], ["h'2A2A2A2A", '_lbl_8C124990']]);
-INLINE_ASM(_AdvGetCurrentPort, 0x38, "asm/nonmatching/./adv/_AdvGetCurrentPort.src");
+int AdvGetCurrentPort()
+{ 
+    return CurrentPortId;
+}
+
+MERGE_POOL(_AdvGetCurrentPort);
 
 INLINE_ASM(_func_8C124998, 0x54, "asm/nonmatching/./adv/_func_8C124998.src");
 
-// MERGE_LIST([["h'9214FF05", 65285], ['_buFindFirstFile', '_lbl_8C124A88'], ['_lbl_8C13E9D0', '_lbl_8C124A8C'], ['_buFindNextFile', '_lbl_8C124A90'], ['_strstr', '_lbl_8C124A94']]);
 INLINE_ASM(_CheckConnectVmDrive, 0x52, "asm/nonmatching/./adv/_CheckConnectVmDrive.src");
 
-// MERGE_LIST([['__divls', '_lbl_8C124A98'], ['_lbl_8C12F0A6', '_lbl_8C124AA4'], ['__modls', '_lbl_8C124A9C'], ['_lbl_8C1080FE', '_lbl_8C124AA0']]);
 INLINE_ASM(_FindFirstVmDrive, 0x6a, "asm/nonmatching/./adv/_FindFirstVmDrive.src");
 
 INLINE_ASM(_func_8C124AA8, 0x162, "asm/nonmatching/./adv/_func_8C124AA8.src");
 
-// MERGE_LIST([["h'040000AD", 173], ['_buGetDiskFree', '_lbl_8C124CA4'], ['_lbl_8C12F2B2', '_lbl_8C124CA8'], ["h'00AD00AE", 174]]);
 INLINE_ASM(_AdvEasyDispMessage, 0x14c, "asm/nonmatching/./adv/_AdvEasyDispMessage.src");
 
-// MERGE_LIST([['_lbl_8C13DE2C', '_lbl_8C124E04'], ["h'43A00000", '_lbl_8C124E08'], ["h'41F00000", '_lbl_8C124E18'], ['_sys', '_lbl_8C124E0C'], ["h'0001B3E4", '_lbl_8C124E10'], ['_bhDispMessage', '_lbl_8C124E14'], ['_syFree', '_lbl_8C124E1C']]);
 INLINE_ASM(_DispVmWarningMessage, 0x5c, "asm/nonmatching/./adv/_DispVmWarningMessage.src");
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C124E20'], ['_lbl_8C327A3C', '_lbl_8C124E28'], ['_lbl_8C16F894', '_lbl_8C124E24'], ["h'43C80000", '_lbl_8C124E2C']]);
 INLINE_ASM(_DefaultSetOption, 0x8a, "asm/nonmatching/./adv/_DefaultSetOption.src");
 
 INLINE_ASM(_Adv_FirstWarningMessage, 0x402, "asm/nonmatching/./adv/_Adv_FirstWarningMessage.src");
 
-// MERGE_LIST([["h'00000094", 148], ['_AllFreeAdvMemory', '_lbl_8C1252AC']]);
 INLINE_ASM(_Adv_CapcomLogo, 0x1c4, "asm/nonmatching/./adv/_Adv_CapcomLogo.src");
 
-// MERGE_LIST([["h'00800094", 148]]);
-INLINE_ASM(_ResetFlushPlate, 0xe, "asm/nonmatching/./adv/_ResetFlushPlate.src");
+INLINE_ASM(_ResetFlushPlate, 0xe, "asm/nonmatching/./adv/_ResetFlushPlate.src", void ResetFlushPlate());
 
-// MERGE_LIST([['_AdvWork', '_lbl_8C1254B8'], ["h'00FF0080", 128]]);
-INLINE_ASM(_FlushPlate, 0xb8, "asm/nonmatching/./adv/_FlushPlate.src");
+void FlushPlate() 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork;
+
+    ap->FlushCount2 += ap->FlushSpeed2; 
+
+    if (ap->FlushSpeed2 < 0) 
+    { 
+        if (ap->FlushCount2 <= -64.0f)
+        { 
+            ap->FlushCount2 = -64.0f; 
+            ap->FlushSpeed2 = 2.0f;
+        }
+    } 
+    else if (ap->FlushCount2 >= 0) 
+    { 
+        ap->FlushCount2 = 0;
+        ap->FlushSpeed2 = -2.0f; 
+    }
+
+    ap->FontBaseColor = (unsigned int)ap->FlushCount2 + 255; 
+
+    ap->FontBaseColor |= ((unsigned int)ap->FlushCount2 + 255) << 16;
+    ap->FontBaseColor |= ((unsigned int)ap->FlushCount2 + 255) << 8;
+}
+
+MERGE_POOL(_FlushPlate);
 
 INLINE_ASM(_DisplayTitleBg, 0x58, "asm/nonmatching/./adv/_DisplayTitleBg.src");
 
-// MERGE_LIST([["h'42600000", '_lbl_8C1255A0'], ["h'44000000", '_lbl_8C1255A4'], ['_AdvEasyDrawTextureS', '_lbl_8C1255B8'], ["h'43C40000", '_lbl_8C1255A8'], ["h'42800000", '_lbl_8C1255AC'], ["h'43E40000", '_lbl_8C1255B0'], ["h'3E19999A", '_lbl_8C1255B4'], ["h'000000C0", 192], ['_lbl_8C329018', '_lbl_8C12559C']]);
 INLINE_ASM(_DisplayPressStartPlate, 0xb8, "asm/nonmatching/./adv/_DisplayPressStartPlate.src");
 
 INLINE_ASM(_DisplayGameModePlate, 0x226, "asm/nonmatching/./adv/_DisplayGameModePlate.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C1259DC'], ["h'007F7F7F", '_lbl_8C1259E0'], ['_AdvEasyDrawTextureS', '_lbl_8C1259E4']]);
 INLINE_ASM(_DisplayNewGamePlate, 0x24a, "asm/nonmatching/./adv/_DisplayNewGamePlate.src");
 
 INLINE_ASM(_DisplayExtraGamePlate, 0x1ae, "asm/nonmatching/./adv/_DisplayExtraGamePlate.src");
 
-// MERGE_LIST([["h'42800000", '_lbl_8C125C80'], ['_SetQuadPos', '_lbl_8C125C84'], ['_SetQuadUv2', '_lbl_8C125C88'], ["h'43A00000", '_lbl_8C125C8C'], ["h'43C00000", '_lbl_8C125C90'], ["h'44000000", '_lbl_8C125C94'], ["h'43900000", '_lbl_8C125C98'], ["h'43200000", '_lbl_8C125C9C'], ["h'4F000000", '_lbl_8C125CA0'], ["h'FF000000", '_lbl_8C125CA4'], ["h'3F000000", '_lbl_8C125CA8'], ["h'CF800000", '_lbl_8C125CAC'], ["h'007F7F7F", '_lbl_8C125CB0'], ['_AdvEasyDrawTextureS', '_lbl_8C125CB4'], ['_lbl_8C329058', '_lbl_8C125CB8'], ["h'00FFFFFF", '_lbl_8C125CBC'], ['_AdvWork', '_lbl_8C125C64'], ['_lbl_8C13EA44', '_lbl_8C125C68'], ['__quick_evn_mvn', '_lbl_8C125C6C'], ['_lbl_8C329018', '_lbl_8C125C70'], ["h'43800000", '_lbl_8C125C74'], ["h'42040000", '_lbl_8C125C78'], ["h'43B00000", '_lbl_8C125C7C']]);
-INLINE_ASM(_FadeInPlate, 0x3c, "asm/nonmatching/./adv/_FadeInPlate.src");
+void FadeInPlate(int NextMode)
+{ 
+    ADV_WORK* ap; 
 
-// MERGE_LIST([["h'437F0000", '_lbl_8C125CC0'], ["h'42000000", '_lbl_8C125CC4'], ['_AdvWork', '_lbl_8C125C64']]);
-INLINE_ASM(_FadeOutPlate, 0x96, "asm/nonmatching/./adv/_FadeOutPlate.src");
+    ap = (ADV_WORK*)&AdvWork; 
 
-INLINE_ASM(_TitleCall, 0x70, "asm/nonmatching/./adv/_TitleCall.src");
+    ResetFlushPlate(); 
+
+    ap->FlushCount += ap->FlushSpeed; 
+
+    if (ap->FlushCount > 255.0f) 
+    { 
+        ap->FlushCount = 255.0f; 
+        ap->FlushSpeed = 32.0f; 
+
+        ap->Mode = NextMode; 
+    }
+}
+
+MERGE_POOL(_FadeInPlate);
+
+void FadeOutPlate()
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    ResetFlushPlate(); 
+
+    ap->FlushCount -= ap->FlushSpeed; 
+
+    if (ap->FlushCount < 0) 
+    { 
+        ap->FlushCount = 0; 
+        ap->FlushSpeed = 32.0f; 
+
+        ap->Mode = ap->NextMode; 
+    }
+}
+
+MERGE_POOL(_FadeOutPlate);
+
+void TitleCall(int PortId, int ReturnCode) 
+{ 
+    ADV_WORK* ap; 
+
+    ap = (ADV_WORK*)&AdvWork; 
+
+    StartVibrationEx(PortId, 16); 
+
+    SetVolumeAdx2(0, 0); 
+
+    PlayAdx(0, ap->PatId, 3); 
+
+    RequestAdvFade(3, GetSamurai(430)); 
+
+    ap->FlushCount = 180.0f; 
+
+    ap->NextReturnCode = ReturnCode; 
+
+    ap->Mode = 17; 
+
+    ap->GenFlag = 1; 
+}
+
+MERGE_POOL(_TitleCall);
 
 INLINE_ASM(_func_8C125D38, 0x348, "asm/nonmatching/./adv/_func_8C125D38.src");
 
-// MERGE_LIST([["h'00BC0095", 149], ["h'008C00BC", 188], ["h'009A008C", 140], ["h'0000009A", 154], ['_GetSamurai', '_lbl_8C1260BC'], ['_RequestAdvFade', '_lbl_8C1260C0'], ['_AdvGetCancelButton', '_lbl_8C1260C4']]);
 INLINE_ASM(_CheckStartButton, 0x58, "asm/nonmatching/./adv/_CheckStartButton.src");
 
 INLINE_ASM(_Adv_BioCvTitle, 0x640, "asm/nonmatching/./adv/_Adv_BioCvTitle.src");
 
 INLINE_ASM(_ResetOptionMenuParam, 0x18c, "asm/nonmatching/./adv/_ResetOptionMenuParam.src");
 
-// MERGE_LIST([['_SetUseVibrationUnit', '_lbl_8C126938'], ['_GetSoundMode', '_lbl_8C12693C']]);
 INLINE_ASM(_DisplayOptionScrollPlate, 0xc8, "asm/nonmatching/./adv/_DisplayOptionScrollPlate.src");
 
 INLINE_ASM(_DisplayOptionBg, 0x1f0, "asm/nonmatching/./adv/_DisplayOptionBg.src");
@@ -218,7 +789,6 @@ INLINE_ASM(_DisplayOptionPlateLevel0, 0x72c, "asm/nonmatching/./adv/_DisplayOpti
 
 INLINE_ASM(_DisplayOptionPlateLevel1, 0x734, "asm/nonmatching/./adv/_DisplayOptionPlateLevel1.src");
 
-// MERGE_LIST([["h'00B8008C", 140], ["h'016000B8", 184], ["h'06060160", 352], ['_SetQuadPos', '_lbl_8C127A1C'], ["h'C1300000", '_lbl_8C127A20'], ["h'C0C00000", '_lbl_8C127A24'], ['_SetQuadUv2', '_lbl_8C127A28'], ["h'3D3851EC", '_lbl_8C127A2C'], ['_AdvEasyDrawTexture', '_lbl_8C127A30'], ['_FlushPlate', '_lbl_8C127A34']]);
 INLINE_ASM(_DisplayOptionPlateLevel2, 0x704, "asm/nonmatching/./adv/_DisplayOptionPlateLevel2.src");
 
 INLINE_ASM(_DisplayOptionPlateLevel3, 0x360, "asm/nonmatching/./adv/_DisplayOptionPlateLevel3.src");
@@ -227,11 +797,13 @@ INLINE_ASM(_DisplayOptionPlate, 0x44, "asm/nonmatching/./adv/_DisplayOptionPlate
 
 INLINE_ASM(_Adv_GameOptionScreen, 0x51a, "asm/nonmatching/./adv/_Adv_GameOptionScreen.src");
 
-// MERGE_LIST([["h'00A50095", 149], ["h'009C00A5", 165], ['_AdvEasyReleaseAllTexture', '_lbl_8C128A1C'], ['_AdvEasyReleaseTexture', '_lbl_8C128A20'], ['_AllFreeAdvMemory', '_lbl_8C128A24'], ['_AdvSetSoundMode', '_lbl_8C128A28']]);
 INLINE_ASM(_func_8C12897E, 0xce, "asm/nonmatching/./adv/_func_8C12897E.src");
 
 INLINE_ASM(_Adv_ChangeDiscScreen, 0x2fa, "asm/nonmatching/./adv/_Adv_ChangeDiscScreen.src");
 
-// MERGE_LIST([["h'009E00A4", 164], ["h'0000009E", 158], ['_StopAdvScreenSaver', '_lbl_8C128D50'], ['_CheckAdvScreenSaverStopKey', '_lbl_8C128D54'], ['_AdvEasyReleaseTexture', '_lbl_8C128D58'], ['_AdvEasyReleaseAllTexture', '_lbl_8C128D5C'], ['_AllFreeAdvMemory', '_lbl_8C128D60'], ['_MountSoundAfs', '_lbl_8C128D64'], ["h'FFFDFFFF", '_lbl_8C128D68'], ["h'FFFEFFFF", '_lbl_8C128D6C']]);
-INLINE_ASM(_Adv_SoundMuseum, 0x2a, "asm/nonmatching/./adv/_Adv_SoundMuseum.src");
+int Adv_SoundMuseum()
+{ 
+    return 1;
+}
 
+MERGE_POOL(_Adv_SoundMuseum);

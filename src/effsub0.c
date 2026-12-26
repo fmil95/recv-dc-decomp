@@ -629,7 +629,7 @@ void bhEff161(O_WRK* op)
 
     effset(op, uvp, 0);
 
-    op->ct0 += 1;
+    op->ct0++;
 
     sys->ef_trs[sys->ef_trsn++] = op;
 }
@@ -767,7 +767,7 @@ void bhEff164(O_WRK* op)
     if (op->ct0 != 0)
     {
         setentry(0x9FU, 2U, op);
-        op->ct0 = op->ct0 - 1;
+        op->ct0 -= 1;
         if (op->ct0 == 0)
         {
             op->type = 0;
@@ -1173,10 +1173,10 @@ MERGE_POOL(_bhEff174);
 
 void bhEff175(O_WRK* op)
 {
-    op->flg = op->flg | (0x01000000);
+    op->flg |= 0x01000000;
     if (op->type == 0)
     {
-        if (op->mode1)
+        if (op->mode1 != 0)
         {
             op->type = op->mode1;
         }
@@ -1524,7 +1524,65 @@ INLINE_ASM(_bhEff185, 0x140, "asm/nonmatching/./effsub0/_bhEff185.src");
 
 INLINE_ASM(_bhEff186, 0xfc, "asm/nonmatching/./effsub0/_bhEff186.src");
 
-INLINE_ASM(_bhEff187, 0x140, "asm/nonmatching/./effsub0/_bhEff187.src");
+void bhEff187(O_WRK* op)
+{
+    unsigned char dt_interval0[10] = 
+    {
+        17, 22, 27, 32, 37, 42, 47, 52, 57, 62
+    };
+    unsigned char dt_interval1[10] = 
+    {
+        10, 15, 20, 25, 30, 35, 40, 45, 50, 55
+    }; 
+
+    op->flg |= 0x1000000;
+
+    if ((op->type == 0) && (op->mode1 != 0))
+    {
+        op->type = op->mode1;
+    }
+
+    if (op->type != 0) 
+    {
+        switch ((unsigned short)op->type)
+        {
+        case 2:
+            setentry(188, 1, op);
+
+            op->mode1 = 0;
+            op->type = 0;
+            break;
+        case 3:
+            if (op->ct1 <= 0) 
+            {
+                setentry(188, 0, op);
+
+                op->ct1 = dt_interval0[(unsigned char)(10.0f * (njRandom()))];
+            }
+
+            op->ct1--;
+            break;
+        case 4:
+            if (op->ct1 <= 0) 
+            {
+                setentry(188, 1, op);
+
+                op->ct1 = dt_interval1[(unsigned char)(10.0f * (njRandom()))];
+            }
+
+            op->ct1--;
+            break;
+        default:
+            setentry(188, 0, op);
+
+            op->mode1 = 0;
+            op->type = 0;
+            break;
+        }
+    }
+}
+
+MERGE_POOL(_bhEff187);
 
 void bhEff188(O_WRK* op)
 {

@@ -1214,71 +1214,70 @@ void bhEff218(O_WRK* op)
     if (op->type == 0)
     {
         op->flg |= 0x1000000;
+        return;
+    }
+
+    op->flg &= ~0x1000000;
+
+    lType = (op->type - 1) % 17;
+
+    switch (op->mode0)
+    {
+    case 0:
+        op->flg |= 0x4180000;
+
+        op->bl_src = 8;
+        op->bl_dst = 3;
+
+        op->tv[0].x = op->tv[2].x = -1.0f;
+        op->tv[1].x = op->tv[3].x = 1.0f;
+
+        op->tv[0].y = op->tv[1].y = -2.0f;
+        op->tv[2].y = op->tv[3].y = 0;
+
+        op->tv[0].z = op->tv[1].z = op->tv[2].z = op->tv[3].z = 0;
+
+        op->tv[0].col = op->tv[1].col = op->tv[2].col = op->tv[3].col = -1;
+
+        op->ct0 = (njRandom()) * Eff218[lType].lTblMax;
+
+        op->mode0 = 1;
+        break;
+    case 1:
+        op->ct0++;
+
+        if (Eff218[lType].lTblMax <= op->ct0)
+        {
+            op->ct0 = 0;
+        }
+
+        break;
+    }
+
+    op->tex_id = Eff218[lType].lTexID;
+    op->ani_ct = Eff218[lType].lAniCt;
+
+    pInfo = &Eff218[lType].pTblTop[op->ct0];
+
+    op->tv[0].u = op->tv[2].u = pInfo->u / 256.0f;
+    op->tv[1].u = op->tv[3].u = ((pInfo->u + Eff218[lType].w) - 1) / 256.0f;
+
+    if (pInfo->v)
+    {
+        op->tv[0].v = op->tv[1].v = (pInfo->v + 1) / 256.0f;
     }
     else
     {
-        op->flg &= ~0x1000000;
+        op->tv[0].v = op->tv[1].v = pInfo->v / 256.0f;
+    }
 
-        lType = (op->type - 1) % 17;
+    op->tv[2].v = op->tv[3].v = (pInfo->v + Eff218[lType].h) / 256.0f;
 
-        switch (op->mode0)
-        {
-        case 0:
-            op->flg |= 0x4180000;
+    if (sys->ef_trsn < 512)
+    {
+        sys->ef_trs[sys->ef_trsn] = op;
 
-            op->bl_src = 8;
-            op->bl_dst = 3;
-
-            op->tv[0].x = op->tv[2].x = -1.0f;
-            op->tv[1].x = op->tv[3].x = 1.0f;
-
-            op->tv[0].y = op->tv[1].y = -2.0f;
-            op->tv[2].y = op->tv[3].y = 0;
-
-            op->tv[0].z = op->tv[1].z = op->tv[2].z = op->tv[3].z = 0;
-
-            op->tv[0].col = op->tv[1].col = op->tv[2].col = op->tv[3].col = -1;
-
-            op->ct0 = (njRandom()) * Eff218[lType].lTblMax;
-
-            op->mode0 = 1;
-            break;
-        case 1:
-            op->ct0++;
-
-            if (Eff218[lType].lTblMax <= op->ct0)
-            {
-                op->ct0 = 0;
-            }
-
-            break;
-        }
-
-        op->tex_id = Eff218[lType].lTexID;
-        op->ani_ct = Eff218[lType].lAniCt;
-
-        pInfo = &Eff218[lType].pTblTop[op->ct0];
-
-        op->tv[0].u = op->tv[2].u = pInfo->u / 256.0f;
-        op->tv[1].u = op->tv[3].u = ((pInfo->u + Eff218[lType].w) - 1) / 256.0f;
-
-        if (pInfo->v)
-        {
-            op->tv[0].v = op->tv[1].v = (pInfo->v + 1) / 256.0f;
-        }
-        else
-        {
-            op->tv[0].v = op->tv[1].v = pInfo->v / 256.0f;
-        }
-
-        op->tv[2].v = op->tv[3].v = (pInfo->v + Eff218[lType].h) / 256.0f;
-
-        if (sys->ef_trsn < 512)
-        {
-            sys->ef_trs[sys->ef_trsn] = op;
-
-            sys->ef_trsn++;
-        }
+        sys->ef_trsn++;
     }
 }
 
@@ -1288,97 +1287,91 @@ INLINE_ASM(_bhEff219, 0x27c, "asm/nonmatching/./effsub5/_bhEff219.src");
 
 void bhEff220(O_WRK* op)
 {
-    int i, j;
     NJS_VECTOR vc0, vc1;
-    float r;
+    int i, j;
     int ct;
-    float xn, yn;
+    float r;
     float spd;
-    float spq;
+    float xn, yn;
     int lNumber;
+    float spq;
 
-    if ((!op->type) )
+    if ((op->type == 0) && (op->mode1 != 0))
     {
-        if ( (op->mode1))
-        {
-            op->type = op->mode1;
-        }
+        op->type = op->mode1;
     }
 
-    if (!op->type)
+    if (op->type == 0)
     {
         op->flg |= 0x1000000;
+        return;
+    }
+
+    op->flg &= ~0x1000000;
+
+    ct = op->lkono;
+
+    r = op->sy;
+    spd = op->sz;
+
+    sys->ef.sx = sys->ef.sy = sys->ef.sz = op->sx;
+
+    vc0.x = vc0.y = 0;
+    vc0.z = -1.0f;
+
+    sys->ef.id = 221;
+
+    sys->ef.flg = 1;
+
+    sys->ef.type = op->type;
+
+    if (((op->type - 1) % 2) != 0)
+    {
+        sys->ef.flr_no = 0;
     }
     else
     {
-        op->flg &= ~0x1000000;
-
-        ct = op->lkono;
-
-        r = op->sy;
-        spd = op->sz;
-
-        sys->ef.sx = sys->ef.sy = sys->ef.sz = op->sx;
-
-        vc0.x = vc0.y = 0;
-        vc0.z = -1.0f;
-
-        sys->ef.id = 221;
-
-        sys->ef.flg = 1;
-
-        sys->ef.type = op->type;
-
-        if (!(!(((op->type - 1) % 2) != 0)))
-        {
-            sys->ef.flr_no = 0;
-        }
-        else
-        {
-            sys->ef.flr_no = 7;
-        }
-
-        spq = fabsf(njSqrt(ct));
-
-        xn = 120.0f / spq;
-        yn = 140.0f / spq;
-
-        j = spq;
-
-        {
-            i = 0;
-            while (i < ct)
-            {
-                sys->ef.ax = op->ax + (NJM_DEG_ANG(((xn * ((i + 1) / j)) - 60.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
-                sys->ef.ay = op->ay + (NJM_DEG_ANG(((yn * ((i + 1) % j)) - 70.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
-
-                sys->ef.mdlver = (unsigned char)((i * 4) % 55);
-
-                njUnitMatrix(NULL);
-
-                njRotateXYZ(NULL, sys->ef.ax, sys->ef.ay, 0);
-                njCalcVector(NULL, &vc0, &vc1);
-
-                sys->ef.px = op->px + (vc1.x * r);
-                sys->ef.py = op->py + (vc1.y * r);
-                sys->ef.pz = op->pz + (vc1.z * r);
-
-                vc1.x *= spd;
-                vc1.y *= spd;
-                vc1.z *= spd;
-
-                lNumber = bhSetEffectTb(&sys->ef, &vc1, NULL, 0);
-
-                if (lNumber != -1)
-                {
-                    eff[lNumber].tex_id = 417;
-                }
-                i++;
-            }
-        }
-
-        op->type = op->mode1 = 0;
+        sys->ef.flr_no = 7;
     }
+
+    spq = fabsf(njSqrt(ct));
+
+    xn = 120.0f / spq;
+    yn = 140.0f / spq;
+
+    j = spq;
+
+    i = 0;
+    while (i < ct)
+    {
+        sys->ef.ax = op->ax + (NJM_DEG_ANG(((xn * ((i + 1) / j)) - 60.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
+        sys->ef.ay = op->ay + (NJM_DEG_ANG(((yn * ((i + 1) % j)) - 70.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
+
+        sys->ef.mdlver = (unsigned char)((i * 4) % 55);
+
+        njUnitMatrix(NULL);
+
+        njRotateXYZ(NULL, sys->ef.ax, sys->ef.ay, 0);
+        njCalcVector(NULL, &vc0, &vc1);
+
+        sys->ef.px = op->px + (vc1.x * r);
+        sys->ef.py = op->py + (vc1.y * r);
+        sys->ef.pz = op->pz + (vc1.z * r);
+
+        vc1.x *= spd;
+        vc1.y *= spd;
+        vc1.z *= spd;
+
+        lNumber = bhSetEffectTb(&sys->ef, &vc1, NULL, 0);
+
+        if (lNumber != -1)
+        {
+            eff[lNumber].tex_id = 417;
+        }
+        i++;
+    }
+
+    op->type = op->mode1 = 0;
 }
 
 MERGE_POOL(_bhEff220);
@@ -1859,51 +1852,50 @@ void bhEff231(O_WRK* op)
     if (op->type == 0)
     {
         op->flg |= 0x1000000;
+        return;
+    }
+
+    op->flg &= ~0x1000000;
+
+    pEffect = &sys->ef;
+
+    pEffect->flg = 1;
+
+    pEffect->id = 232;
+
+    pEffect->type = (op->type - 1) % 4;
+
+    pEffect->flr_no = 0;
+
+    pEffect->mdlver = 0;
+
+    pEffect->px = op->px;
+    pEffect->py = op->py;
+    pEffect->pz = op->pz;
+
+    pEffect->sx = op->sx;
+    pEffect->sy = op->sy;
+    pEffect->sz = 1.0f;
+
+    pEffect->ay = op->ay;
+    pEffect->ax = op->ax;
+
+    if (!op->sz)
+    {
+        bhSetEffectTb(pEffect, NULL, NULL, 0);
+
+        op->mode1 = op->type = 0;
     }
     else
     {
-        op->flg &= ~0x1000000;
-
-        pEffect = &sys->ef;
-
-        pEffect->flg = 1;
-
-        pEffect->id = 232;
-
-        pEffect->type = (op->type - 1) % 4;
-
-        pEffect->flr_no = 0;
-
-        pEffect->mdlver = 0;
-
-        pEffect->px = op->px;
-        pEffect->py = op->py;
-        pEffect->pz = op->pz;
-
-        pEffect->sx = op->sx;
-        pEffect->sy = op->sy;
-        pEffect->sz = 1.0f;
-
-        pEffect->ay = op->ay;
-        pEffect->ax = op->ax;
-
-        if (!op->sz)
+        if (op->ct1 <= 0)
         {
             bhSetEffectTb(pEffect, NULL, NULL, 0);
 
-            op->mode1 = op->type = 0;
+            op->ct1 = op->sz;
         }
-        else
-        {
-            if (op->ct1 <= 0)
-            {
-                bhSetEffectTb(pEffect, NULL, NULL, 0);
 
-                op->ct1 = op->sz;
-            }
-
-            op->ct1--;
-        }
+        op->ct1--;
     }
 }
 
@@ -2331,97 +2323,91 @@ INLINE_ASM(_bhEff239, 0x20c, "asm/nonmatching/./effsub5/_bhEff239.src");
 
 void bhEff240(O_WRK* op)
 {
-    int i, j;
     NJS_VECTOR vc0, vc1;
-    float r;
+    int i, j;
     int ct;
-    float xn, yn;
+    float r;
     float spd;
-    float spq;
+    float xn, yn;
     int lNumber;
+    float spq;
 
-    if ((!op->type) )
+    if ((op->type == 0) && (op->mode1 != 0))
     {
-        if ( (op->mode1))
-        {
-            op->type = op->mode1;
-        }
+        op->type = op->mode1;
     }
 
-    if (!op->type)
+    if (op->type == 0)
     {
         op->flg |= 0x1000000;
+        return;
+    }
+
+    op->flg &= ~0x1000000;
+
+    ct = op->lkono;
+
+    r = op->sy;
+    spd = op->sz;
+
+    sys->ef.sx = sys->ef.sy = sys->ef.sz = op->sx;
+
+    vc0.x = vc0.y = 0;
+    vc0.z = -1.0f;
+
+    sys->ef.id = 221;
+
+    sys->ef.flg = 1;
+
+    sys->ef.type = op->type;
+
+    if (((op->type - 1) % 2) != 0)
+    {
+        sys->ef.flr_no = 0;
     }
     else
     {
-        op->flg &= ~0x1000000;
-
-        ct = op->lkono;
-
-        r = op->sy;
-        spd = op->sz;
-
-        sys->ef.sx = sys->ef.sy = sys->ef.sz = op->sx;
-
-        vc0.x = vc0.y = 0;
-        vc0.z = -1.0f;
-
-        sys->ef.id = 221;
-
-        sys->ef.flg = 1;
-
-        sys->ef.type = op->type;
-
-        if (!(!(((op->type - 1) % 2) != 0)))
-        {
-            sys->ef.flr_no = 0;
-        }
-        else
-        {
-            sys->ef.flr_no = 2;
-        }
-
-        spq = fabsf(njSqrt(ct));
-
-        xn = 120.0f / spq;
-        yn = 140.0f / spq;
-
-        j = spq;
-
-        {
-            i = 0;
-            while (i < ct)
-            {
-                sys->ef.ax = op->ax + (NJM_DEG_ANG(((xn * ((i + 1) / j)) - 60.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
-                sys->ef.ay = op->ay + (NJM_DEG_ANG(((yn * ((i + 1) % j)) - 70.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
-
-                sys->ef.mdlver = (unsigned char)((i * 4) % 55);
-
-                njUnitMatrix(NULL);
-
-                njRotateXYZ(NULL, sys->ef.ax, sys->ef.ay, 0);
-                njCalcVector(NULL, &vc0, &vc1);
-
-                sys->ef.px = op->px + (vc1.x * r);
-                sys->ef.py = op->py + (vc1.y * r);
-                sys->ef.pz = op->pz + (vc1.z * r);
-
-                vc1.x *= spd;
-                vc1.y *= spd;
-                vc1.z *= spd;
-
-                lNumber = bhSetEffectTb(&sys->ef, &vc1, NULL, 0);
-
-                if (lNumber != -1)
-                {
-                    eff[lNumber].tex_id = 421;
-                }
-                i++;
-            }
-        }
-
-        op->type = op->mode1 = 0;
+        sys->ef.flr_no = 2;
     }
+
+    spq = fabsf(njSqrt(ct));
+
+    xn = 120.0f / spq;
+    yn = 140.0f / spq;
+
+    j = spq;
+
+    i = 0;
+    while (i < ct)
+    {
+        sys->ef.ax = op->ax + (NJM_DEG_ANG(((xn * ((i + 1) / j)) - 60.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
+        sys->ef.ay = op->ay + (NJM_DEG_ANG(((yn * ((i + 1) % j)) - 70.0f) + ((30.0f * (njRandom())) - 15.0f)) & 0xFFFF);
+
+        sys->ef.mdlver = (unsigned char)((i * 4) % 55);
+
+        njUnitMatrix(NULL);
+
+        njRotateXYZ(NULL, sys->ef.ax, sys->ef.ay, 0);
+        njCalcVector(NULL, &vc0, &vc1);
+
+        sys->ef.px = op->px + (vc1.x * r);
+        sys->ef.py = op->py + (vc1.y * r);
+        sys->ef.pz = op->pz + (vc1.z * r);
+
+        vc1.x *= spd;
+        vc1.y *= spd;
+        vc1.z *= spd;
+
+        lNumber = bhSetEffectTb(&sys->ef, &vc1, NULL, 0);
+
+        if (lNumber != -1)
+        {
+            eff[lNumber].tex_id = 421;
+        }
+        i++;
+    }
+
+    op->type = op->mode1 = 0;
 }
 
 MERGE_POOL(_bhEff240);

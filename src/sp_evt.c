@@ -1,43 +1,242 @@
-INLINE_ASM(_bhControlSpEvtComputer, 0x14, "asm/nonmatching/./sp_evt/_bhControlSpEvtComputer.src");
+#include "main.h"
+#include "flag.h"
+#include "message.h"
+#include "njplus.h"
+#include "player.h"
+#include "pwksub.h"
+#include "screen.h"
+#include "sdfunc.h"
+#include "sp_evt.h"
 
-// MERGE_LIST([["h'0002A6CC", '_lbl_8C120E98'], ['_bhCtrSpEvtCom_mode0', '_lbl_8C120E9C'], ['_sys', '_lbl_8C120E94']]);
-INLINE_ASM(_bhKeepSpEvtComputer, 0x48, "asm/nonmatching/./sp_evt/_bhKeepSpEvtComputer.src");
+typedef void (*bhCtrSpEvtCom_mode0_proc)();
+
+extern bhCtrSpEvtCom_mode0_proc bhCtrSpEvtCom_mode0[3];
+
+void bhControlSpEvtComputer()
+{
+    bhCtrSpEvtCom_mode0[sys->com_md0]();
+}
+
+MERGE_POOL(_bhControlSpEvtComputer);
+
+void bhKeepSpEvtComputer()
+{
+    if (!(sys->com_flg & 0x1))
+    {
+        sys->com_flg |= 0x1;
+
+        sys->com_exp = bhGetFreeMemory(sizeof(COM_EVT_WORK), 32);
+    }
+}
+
+MERGE_POOL(_bhKeepSpEvtComputer);
 
 INLINE_ASM(_bhInitSpEvtComputer, 0x1ac, "asm/nonmatching/./sp_evt/_bhInitSpEvtComputer.src");
 
 INLINE_ASM(_bhMainSpEvtComputer, 0x626, "asm/nonmatching/./sp_evt/_bhMainSpEvtComputer.src");
 
-// MERGE_LIST([["h'0002A6C8", '_lbl_8C12174C'], ['_bhCalcSpEvtComFade', '_lbl_8C121750'], ['_bhDrawSpEvtComFade', '_lbl_8C121754'], ['_bhDrawSpEvtBoxLine', '_lbl_8C121758']]);
 INLINE_ASM(_bhExitSpEvtComputer, 0x12e, "asm/nonmatching/./sp_evt/_bhExitSpEvtComputer.src");
 
 INLINE_ASM(_bhEntrySpEvtComputer, 0x8c4, "asm/nonmatching/./sp_evt/_bhEntrySpEvtComputer.src");
 
 INLINE_ASM(_bhDrawSpEvtComputer, 0x3ec, "asm/nonmatching/./sp_evt/_bhDrawSpEvtComputer.src");
 
-// MERGE_LIST([["h'5D505D4C", 23884], ["h'01B25D50", 23888], ["h'010001B2", 434], ['_sys', '_lbl_8C12248C'], ["h'0002A6C8", '_lbl_8C122490'], ["h'BF666666", '_lbl_8C122494'], ["h'42880000", '_lbl_8C122498'], ['_bhDispMessage', '_lbl_8C12249C']]);
 INLINE_ASM(_func_8C12245C, 0xee, "asm/nonmatching/./sp_evt/_func_8C12245C.src");
 
-// MERGE_LIST([["h'43980000", '_lbl_8C122580'], ["h'43E40000", '_lbl_8C1225A0'], ['__divls', '_lbl_8C122584'], ["h'43D80000", '_lbl_8C122598'], ["h'43BE0000", '_lbl_8C122588'], ['__modls', '_lbl_8C12258C'], ["h'43C80000", '_lbl_8C122590'], ["h'43D00000", '_lbl_8C122594'], ['_lbl_8C1780EA', '_lbl_8C122578'], ["h'43DC0000", '_lbl_8C12259C'], ["h'43B60000", '_lbl_8C12257C']]);
-INLINE_ASM(_bhDrawSpEvtComVal, 0x10e, "asm/nonmatching/./sp_evt/_bhDrawSpEvtComVal.src");
+void bhDrawSpEvtComVal(int val, float px, float py)
+{
+    QUAD qt; 
 
-INLINE_ASM(_bhDrawSpEvtComBar, 0x184, "asm/nonmatching/./sp_evt/_bhDrawSpEvtComBar.src");
+    qt.x1 = px;
+    qt.y1 = py;
+
+    qt.x2 = 16.0f + px;
+    qt.y2 = 20.0f + py;
+
+    qt.u1 = (((val % 8) * 16) + 204) / 512.0f;
+    qt.v1 = (((val / 8) * 24) + 208) / 512.0f;
+
+    qt.u2 = 0.03125f  + qt.u1;
+    qt.v2 = 0.046875f + qt.v1;
+
+    njQuadTextureStart(1);
+
+    njSetQuadTexture(2, 0xFFC0C0C0);
+
+    njDrawQuadTexture(&qt, 0.15f);
+
+    njQuadTextureEnd();
+}
+
+MERGE_POOL(_bhDrawSpEvtComVal);
+
+void bhDrawSpEvtComBar(int barno, int col0, int col1)
+{
+    QUAD qt;         
+    COM_EVT_WORK* ce;
+
+    ce = sys->com_exp;
+
+    njQuadTextureStart(1);
+
+    qt.x1 = 364.0f;
+    qt.y1 = (barno * 20) + 344;
+
+    qt.x2 = qt.x1 + ce->bar[barno][2];
+    qt.y2 = 12.0f + qt.y1;
+
+    qt.u1 = 0.40039063f;
+    qt.v1 = ((col1 * 12) + 156) / 512.0f;
+
+    qt.u2 = 0.6796875f;
+    qt.v2 = ((col1 * 12) + 168) / 512.0f;
+
+    njSetQuadTexture(2, 0xFFC0C0C0);
+
+    njDrawQuadTexture(&qt, 0.15f);
+
+    qt.x1 = 364.0f;
+    qt.y1 = (barno * 20) + 344;
+
+    qt.x2 = qt.x1 + ce->bar[barno][0];
+    qt.y2 = 12.0f + qt.y1;
+
+    qt.u1 = 0.40039063f;
+    qt.v1 = ((col0 * 12) + 156) / 512.0f;
+
+    qt.u2 = 0.6796875f;
+    qt.v2 = ((col0 * 12) + 168) / 512.0f;
+
+    njSetQuadTexture(2, 0xFFC0C0C0);
+
+    njDrawQuadTexture(&qt, 0.151f);
+
+    njQuadTextureEnd();
+}
+
+MERGE_POOL(_bhDrawSpEvtComBar);
 
 INLINE_ASM(_func_8C1227DC, 0x25e, "asm/nonmatching/./sp_evt/_func_8C1227DC.src");
 
-// MERGE_LIST([["h'43700000", '_lbl_8C122AF8'], ['_njSetScreen', '_lbl_8C122AFC'], ["h'576C02D8", 728], ["h'5774576C", 22380], ["h'57765774", 22388], ["h'02DC5776", 22390], ["h'009802DC", 732], ["h'00FF0098", 152], ['_njSetTexture', '_lbl_8C122AE0'], ['_njCnkEasyDrawObject', '_lbl_8C122AE4'], ['_npSkinConvert', '_lbl_8C122AE8'], ["h'44200000", '_lbl_8C122AEC'], ["h'43F00000", '_lbl_8C122AF0'], ["h'43A00000", '_lbl_8C122AF4']]);
-INLINE_ASM(_bhSetSpEvtComFade, 0x2a, "asm/nonmatching/./sp_evt/_bhSetSpEvtComFade.src");
+void bhSetSpEvtComFade(float fdst, float fcnt)
+{
+    COM_EVT_WORK* ce;
 
-// MERGE_LIST([['_sys', '_lbl_8C122B00'], ["h'0002A6C8", '_lbl_8C122B08'], ["h'0002A6D4", '_lbl_8C122B04']]);
-INLINE_ASM(_bhCalcSpEvtComFade, 0xb0, "asm/nonmatching/./sp_evt/_bhCalcSpEvtComFade.src");
+    ce = sys->com_exp;
 
-INLINE_ASM(_bhDrawSpEvtComFade, 0x80, "asm/nonmatching/./sp_evt/_bhDrawSpEvtComFade.src");
+    ce->fdst = fdst;
 
-// MERGE_LIST([["h'43F00000", '_lbl_8C122C40'], ["h'BF4CCCCD", '_lbl_8C122C44'], ['_lbl_8C199168', '_lbl_8C122C48'], ['_sys', '_lbl_8C122C34'], ["h'0002A6D4", '_lbl_8C122C38'], ["h'44200000", '_lbl_8C122C3C']]);
-INLINE_ASM(_bhEntrySpEvtBoxLine, 0xb8, "asm/nonmatching/./sp_evt/_bhEntrySpEvtBoxLine.src");
+    ce->fcal = (fdst - ce->fsrc) / fcnt;
+
+    ce->fcnt = fcnt;
+
+    sys->com_flg |= 0x2;
+}
+
+MERGE_POOL(_bhSetSpEvtComFade);
+
+void bhCalcSpEvtComFade() 
+{
+    COM_EVT_WORK* ce;
+    int nn;
+
+    ce = sys->com_exp;
+
+    ce->fsrc += ce->fcal;
+
+    ce->fcnt -= 1.0f;
+
+    if (ce->fcnt <= 0)
+    {
+        sys->com_flg &= ~0x2;
+
+        ce->fsrc = ce->fdst;
+    }
+
+    nn = (unsigned int)(ce->fsrc * 255.0f);
+
+    if (nn < 0)
+    {
+        nn = 0;
+    } 
+
+    if (nn > 255)
+    {
+        nn = 255;
+    }
+
+    ce->fcol = nn << 24;
+}
+
+MERGE_POOL(_bhCalcSpEvtComFade);
+
+void bhDrawSpEvtComFade()
+{
+    COM_EVT_WORK* ce; 
+    NJS_POINT2COL p2c; 
+    NJS_POINT2 p[4];   
+    NJS_COLOR col[4];  
+
+    ce = sys->com_exp;
+
+    p2c.p   = p;
+    p2c.col = col;
+    p2c.tex = NULL;
+    p2c.num = 1;
+
+    p2c.col[0].color = ce->fcol;
+    p2c.col[1].color = ce->fcol;
+    p2c.col[2].color = ce->fcol;
+    p2c.col[3].color = ce->fcol;
+
+    p[0].x = 0;
+    p[0].y = 0;
+
+    p[1].x = 640.0f; 
+    p[1].y = 0;
+
+    p[2].x = 640.0f;
+    p[2].y = 480.0f;
+
+    p[3].x = 0;
+    p[3].y = 480.0f;
+
+    njDrawPolygon2D(&p2c, 4, -0.8f, 0x60);
+}
+
+MERGE_POOL(_bhDrawSpEvtComFade);
+
+void bhEntrySpEvtBoxLine(NJS_LINE* line)
+{
+    COM_EVT_WORK* ce; 
+    int i;           
+
+    ce = sys->com_exp;
+
+    for (i = 0; i < 128; i++) 
+    {
+        if (!(ce->lnfg[i] & 0x1))
+        {
+            ce->lnfg[i] = 1;
+
+            ce->line[i].px = line->px;
+            ce->line[i].py = line->py;
+            ce->line[i].pz = line->pz;
+
+            ce->line[i].vx = line->vx;
+            ce->line[i].vy = line->vy;
+            ce->line[i].vz = line->vz;
+
+            ce->lnct[i] = 240;
+            break;
+        }
+    }
+}
+
+MERGE_POOL(_bhEntrySpEvtBoxLine);
 
 INLINE_ASM(_bhDrawSpEvtBoxLine, 0x16c, "asm/nonmatching/./sp_evt/_bhDrawSpEvtBoxLine.src");
 
-// MERGE_LIST([['_sys', '_lbl_8C122DE0'], ["h'0002A6D4", '_lbl_8C122DE4'], ["h'BF59999A", '_lbl_8C122DE8'], ['_lbl_8C199168', '_lbl_8C122DEC'], ["h'56544854", 18516], ["h'4A545654", 22100], ["h'00804A54", 19028], ["h'013F0080", 128]]);
 INLINE_ASM(_bhClearComEvtText, 0x3c, "asm/nonmatching/./sp_evt/_bhClearComEvtText.src");
 
 INLINE_ASM(_bhInitComEvtScript, 0xdc, "asm/nonmatching/./sp_evt/_bhInitComEvtScript.src");
@@ -45,4 +244,3 @@ INLINE_ASM(_bhInitComEvtScript, 0xdc, "asm/nonmatching/./sp_evt/_bhInitComEvtScr
 INLINE_ASM(_bhControlComEvtScript, 0x602, "asm/nonmatching/./sp_evt/_bhControlComEvtScript.src");
 
 INLINE_ASM(_bhControlComEvtKeyboard, 0x47a, "asm/nonmatching/./sp_evt/_bhControlComEvtKeyboard.src");
-

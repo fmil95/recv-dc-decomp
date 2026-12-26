@@ -212,10 +212,10 @@ INLINE_ASM(_RequestObjectSeEx, 0x8c, "asm/nonmatching/./sdfunc/_RequestObjectSeE
 INLINE_ASM(_func_8C106374, 0x18, "asm/nonmatching/./sdfunc/_func_8C106374.src");
 
 // MERGE_LIST([["h'FFFF00FF", '_lbl_8C106480'], ["h'00FF0200", 512]]);
-INLINE_ASM(_func_8C10638C, 0x64, "asm/nonmatching/./sdfunc/_func_8C10638C.src");
+INLINE_ASM(_RegistObjectSe, 0x64, "asm/nonmatching/./sdfunc/_RegistObjectSe.src");
 
 // MERGE_LIST([["h'FFFF00FF", '_lbl_8C106480'], ['_ObjectInfo', '_lbl_8C106484'], ['_lbl_8C32796C', '_lbl_8C106488'], ['_lbl_8C327980', '_lbl_8C10648C'], ["h'00FF0200", 512]]);
-INLINE_ASM(_func_8C1063F0, 0xa8, "asm/nonmatching/./sdfunc/_func_8C1063F0.src");
+INLINE_ASM(_FreeObjectSe, 0xa8, "asm/nonmatching/./sdfunc/_FreeObjectSe.src");
 
 INLINE_ASM(_PlayBgmEx2, 0x78, "asm/nonmatching/./sdfunc/_PlayBgmEx2.src");
 
@@ -223,7 +223,7 @@ INLINE_ASM(_PlayBgmEx2, 0x78, "asm/nonmatching/./sdfunc/_PlayBgmEx2.src");
 INLINE_ASM(_PlayBgmEx, 0x16, "asm/nonmatching/./sdfunc/_PlayBgmEx.src");
 
 // MERGE_LIST([['_PatId', '_lbl_8C10671C']]);
-INLINE_ASM(_func_8C106526, 0x4, "asm/nonmatching/./sdfunc/_func_8C106526.src");
+INLINE_ASM(_PlayBgm, 0x4, "asm/nonmatching/./sdfunc/_PlayBgm.src");
 
 INLINE_ASM(_PlayBgm2, 0x24, "asm/nonmatching/./sdfunc/_PlayBgm2.src");
 
@@ -240,7 +240,7 @@ INLINE_ASM(_PlayVoiceEx2, 0xe0, "asm/nonmatching/./sdfunc/_PlayVoiceEx2.src");
 INLINE_ASM(_PlayVoiceEx, 0x28, "asm/nonmatching/./sdfunc/_PlayVoiceEx.src");
 
 // MERGE_LIST([['_lbl_8C1683D8', '_lbl_8C106740']]);
-INLINE_ASM(_func_8C1066AC, 0x10, "asm/nonmatching/./sdfunc/_func_8C1066AC.src");
+INLINE_ASM(_PlayVoice, 0x10, "asm/nonmatching/./sdfunc/_PlayVoice.src");
 
 INLINE_ASM(_ContinuePlayVoice, 0x6, "asm/nonmatching/./sdfunc/_ContinuePlayVoice.src");
 

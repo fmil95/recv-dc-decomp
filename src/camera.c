@@ -1,9 +1,78 @@
+#include "main.h"
+#include "camera.h"
+#include "njplus.h"
+
 INLINE_ASM(_bhInitCamera, 0x74, "asm/nonmatching/./camera/_bhInitCamera.src");
 
-INLINE_ASM(_bhControlCamera, 0x17c, "asm/nonmatching/./camera/_bhControlCamera.src");
+void bhControlCamera() {
+    NJS_VECTOR pos = {0.0, 0.0, -1.0f};
+    NJS_VECTOR ps;
 
-INLINE_ASM(_bhMakeCameraVector, 0x5a, "asm/nonmatching/./camera/_bhMakeCameraVector.src");
+    njSetPerspective(cam.pers);
+    njSetMatrix(0,  cmat);
+    njTranslate(0, 0, 0, -cam.ln);
 
-// MERGE_LIST([['_lbl_8C13A510', '_lbl_8C0F3C80'], ['__quick_odd_mvn', '_lbl_8C0F3C84'], ['_njUnitMatrix', '_lbl_8C0F3C88'], ['_cam', '_lbl_8C0F3C8C'], ['_njRotateY', '_lbl_8C0F3C90'], ['_njRotateX', '_lbl_8C0F3C94'], ['_njRotateZ', '_lbl_8C0F3C98'], ['_njCalcVector', '_lbl_8C0F3C9C']]);
-INLINE_ASM(_bhGetCameraPosition, 0x9e, "asm/nonmatching/./camera/_bhGetCameraPosition.src");
+    njRotateZ(0, cam.az);
+    njRotateX(0, cam.ax);
+    njRotateY(0, cam.ay);
 
+    njTranslate(0, -(cam.px + cam.ofx),-(cam.py + cam.ofy), -(cam.pz + cam.ofz));
+    njGetMatrix(cam.mtx);
+    njUnitMatrix(0);
+
+    njRotateY(0, cam.ay);
+    njRotateX(0, cam.ax);
+    njRotateZ(0, cam.az);
+
+    njCalcVector(0, &pos, (NJS_VECTOR*)&cam.vx);
+    cam.vx = -cam.vx;
+    cam.vy = -cam.vy;
+
+    njUnitMatrix(0);
+    njTranslate(0, (cam.px + cam.ofx), (cam.py + cam.ofy), (cam.pz + cam.ofz));
+
+    njRotateY(0, cam.ay);
+    njRotateX(0, cam.ax);
+    njRotateZ(0, cam.az);
+
+    ps.y = 0;
+    ps.x = 0;
+    ps.z = -cam.ln;
+    njCalcPoint(0, &ps, (NJS_VECTOR*)&cam.wpx);
+}
+
+MERGE_POOL(_bhControlCamera);
+
+void bhMakeCameraVector() {
+    NJS_VECTOR pos = {0, 0, -1.0f};
+
+    njUnitMatrix(0);
+    njRotateY(0, cam.ay);
+    njRotateX(0, cam.ax);
+    njRotateZ(0, cam.az);
+    njCalcVector(0, &pos, (NJS_VECTOR*)(&cam.vx));
+    cam.vx = -cam.vx;
+    cam.vy = -cam.vy;
+}
+
+MERGE_POOL(_bhMakeCameraVector);
+
+void bhGetCameraPosition()
+{
+    NJS_POINT3 ps;
+
+    njUnitMatrix(NULL);
+
+    njTranslate(NULL, cam.px + cam.ofx, cam.py + cam.ofy, cam.pz + cam.ofz);
+
+    njRotateY(NULL, cam.ay);
+    njRotateX(NULL, cam.ax);
+    njRotateZ(NULL, cam.az);
+
+    ps.x = ps.y = 0;
+    ps.z = -cam.ln;
+
+    njCalcPoint(NULL, &ps, (NJS_POINT3*)&cam.wpx);
+}
+
+MERGE_POOL(_bhGetCameraPosition);

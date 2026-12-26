@@ -1,54 +1,193 @@
+#include "main.h"
+#include "MdlPut.h"
+#include "Motion.h"
+#include "effect.h"
+#include "en21.h"
+#include "eneset.h"
+#include "hitchk.h"
+#include "pwksub.h"
+#include "rutchk.h"
+#include "sdfunc.h"
+#include "subpl.h"
+#include "zonzon1.h"
+
+extern EN21UV uvinfo0_bhEff_E21_Mark[12];
+extern void (*bhEne21_NageMode2[1])(BH_PWORK*);
+extern void (*bhEne21_DieMode2[1])(BH_PWORK*);
+
 INLINE_ASM(_bhEne21, 0x172, "asm/nonmatching/./en21/_bhEne21.src");
 
-// MERGE_LIST([["h'FE8702E8", 744]]);
 INLINE_ASM(_bhEne21_Init, 0x26a, "asm/nonmatching/./en21/_bhEne21_Init.src");
 
 INLINE_ASM(_bhEne21_SearchPlayer, 0xba, "asm/nonmatching/./en21/_bhEne21_SearchPlayer.src");
 
-// MERGE_LIST([['_abs', '_lbl_8C09F9A0'], ["h'471C02E8", 744], ["h'0088471C", 18204], ['_plp', '_lbl_8C09F98C'], ['_njSqrt', '_lbl_8C09F990'], ['_atan2f', '_lbl_8C09F994'], ["h'47800000", '_lbl_8C09F998'], ["h'40C90FD8", '_lbl_8C09F99C']]);
 INLINE_ASM(_bhEne21_BR00, 0xca, "asm/nonmatching/./en21/_bhEne21_BR00.src");
 
-// MERGE_LIST([['_bhEne21_NageMode2', '_lbl_8C0A0368'], ["h'000002E8", 744]]);
 INLINE_ASM(_bhEne21_Move, 0x44, "asm/nonmatching/./en21/_bhEne21_Move.src");
 
-// MERGE_LIST([['_bhEne21_MoveMode2', '_lbl_8C09FA38']]);
 INLINE_ASM(_bhEne21_MV00, 0xc0, "asm/nonmatching/./en21/_bhEne21_MV00.src");
 
-// MERGE_LIST([['_bhAddSpeed', '_lbl_8C09FB20'], ['_bhEne21_SetSparkEff', '_lbl_8C09FB24'], ["h'036C0368", 872], ["h'0378036C", 876], ["h'00012301", '_lbl_8C09FB28'], ["h'03D40378", 888], ["h'000003D4", 980], ['_bhEne_CallSE', '_lbl_8C09FB2C'], ['_rand', '_lbl_8C09FB10'], ['__modls', '_lbl_8C09FB14'], ["h'00008000", '_lbl_8C09FB18'], ["h'3D4CCCCD", '_lbl_8C09FB1C']]);
 INLINE_ASM(_bhEne21_MV01, 0x222, "asm/nonmatching/./en21/_bhEne21_MV01.src");
 
-// MERGE_LIST([["h'2B0C03D4", 980], ['__modls', '_lbl_8C09FD20']]);
 INLINE_ASM(_bhEne21_MV02, 0xee, "asm/nonmatching/./en21/_bhEne21_MV02.src");
 
-// MERGE_LIST([['_lbl_8C158250', '_lbl_8C09FE20'], ['_bhAddSpeed', '_lbl_8C09FE24'], ["h'00012300", '_lbl_8C09FE28'], ["h'036C0368", 872], ['_bhEne_CallSE', '_lbl_8C09FE2C'], ["h'0378036C", 876], ['_bhEne21_SetMarkEff', '_lbl_8C09FE30'], ["h'03D40378", 888], ["h'02D803D4", 980], ["h'000002D8", 728], ['__modls', '_lbl_8C09FE18'], ["h'00008000", '_lbl_8C09FE1C']]);
 INLINE_ASM(_bhEne21_MV03, 0x110, "asm/nonmatching/./en21/_bhEne21_MV03.src");
 
-// MERGE_LIST([["h'00008000", '_lbl_8C09FF20'], ['_lbl_8C158250', '_lbl_8C09FF24'], ['_bhAddSpeed', '_lbl_8C09FF28'], ["h'00012300", '_lbl_8C09FF2C'], ['_bhEne_CallSE', '_lbl_8C09FF30'], ["h'02D803D4", 980], ["h'036C0368", 872], ["h'0378036C", 876], ['_bhEne21_SetMarkEff', '_lbl_8C09FF34'], ["h'03D40378", 888], ["h'2B0C02D8", 728], ['__modls', '_lbl_8C09FF1C']]);
-INLINE_ASM(_bhEne21_MV04, 0xd0, "asm/nonmatching/./en21/_bhEne21_MV04.src");
+void bhEne21_MV04(BH_PWORK* epw)
+{
+    switch (epw->mode3)
+    {
+    case 0:
+        if (epw->mtn_no != 7)
+        {
+            epw->mtn_no = 7;
+            epw->frm_no = rand() % 19;
+            epw->hokan_count = 3;
+            epw->hokan_rate = 32768;
+        }
+        epw->ct0 = rand() % 10 + 10;
+        epw->spd = 0.05f;
+        epw->mode3++;
 
-// MERGE_LIST([["h'00012300", '_lbl_8C0A0000'], ["h'036C0368", 872], ['_bhEne_CallSE', '_lbl_8C0A0004'], ["h'0378036C", 876], ["h'03D40378", 888], ["h'04FA03D4", 980], ["h'30F004FA", 1274], ['_rand', '_lbl_8C09FFEC'], ['__modls', '_lbl_8C09FFF0'], ["h'00008000", '_lbl_8C09FFF4'], ["h'3D4CCCCD", '_lbl_8C09FFF8'], ['_bhAddSpeed', '_lbl_8C09FFFC']]);
-INLINE_ASM(_bhEne21_MV05, 0xd0, "asm/nonmatching/./en21/_bhEne21_MV05.src");
+    case 1:
+        epw->ay -= NJM_DEG_ANG(7.0f);
+        bhAddSpeed(epw, 0);
 
-// MERGE_LIST([["h'3D4CCCCD", '_lbl_8C0A0120'], ['_bhAddSpeed', '_lbl_8C0A0124'], ["h'00012300", '_lbl_8C0A0128'], ["h'036C0368", 872], ['_bhEne_CallSE', '_lbl_8C0A012C'], ["h'0378036C", 876], ["h'03D40378", 888], ["h'04FA03D4", 980], ["h'30F004FA", 1274], ['_rand', '_lbl_8C0A0114'], ['__modls', '_lbl_8C0A0118'], ["h'00008000", '_lbl_8C0A011C']]);
+        if (epw->ct0 == 17)
+        {
+            bhEne_CallSE(epw, (NJS_POINT3*)&epw->px, 0x12300);
+        }
+
+        if (epw->ct0-- == 0)
+        {
+            epw->mode0 = 1;
+            epw->mode1 = 1;
+            epw->mode2 = 1;
+            epw->mode3 = 0;
+        }
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne21_MV04);
+
+void bhEne21_MV05(BH_PWORK* epw)
+{
+    switch (epw->mode3)
+    {
+    case 0:
+        if (epw->mtn_no != 7)
+        {
+            epw->mtn_no = 7;
+            epw->frm_no = rand() % 19;
+            epw->hokan_count = 3;
+            epw->hokan_rate = 32768;
+        }
+        epw->ct0 = rand() % 10 + 10;
+        epw->spd = 0.05f;
+        epw->mode3++;
+
+    case 1:
+        epw->ay += NJM_DEG_ANG(7.0f);
+        bhAddSpeed(epw, 0);
+
+        if (epw->ct0 == 17)
+        {
+            bhEne_CallSE(epw, (NJS_POINT3*)&epw->px, 0x12300);
+        }
+
+        if (epw->ct0-- == 0)
+        {
+            epw->mode0 = 1;
+            epw->mode1 = 1;
+            epw->mode2 = 1;
+            epw->mode3 = 0;
+        }
+        break;
+    }
+}
+
+MERGE_POOL(_bhEne21_MV05);
+
 INLINE_ASM(_bhEne21_MV06, 0x202, "asm/nonmatching/./en21/_bhEne21_MV06.src");
 
-// MERGE_LIST([["h'00012300", '_lbl_8C0A0360'], ['_bhEne_CallSE', '_lbl_8C0A0364'], ['__divlu', '_lbl_8C0A035C'], ["h'035C0368", 872], ["h'03D4035C", 860], ["h'02E803D4", 980]]);
-INLINE_ASM(_bhEne21_MV07, 0x4, "asm/nonmatching/./en21/_bhEne21_MV07.src");
+void bhEne21_MV07(BH_PWORK* epw)
+{
+    return;
+}
 
-INLINE_ASM(_bhEne21_MV08, 0xe, "asm/nonmatching/./en21/_bhEne21_MV08.src");
+MERGE_POOL(_bhEne21_MV07);
 
-INLINE_ASM(_bhEne21_Nage, 0x12, "asm/nonmatching/./en21/_bhEne21_Nage.src");
+void bhEne21_MV08(BH_PWORK* epw)
+{
+    epw->mode0 = 1;
+    epw->mode1 = 1;
+    epw->mode2 = 1;
+    epw->mode3 = 0;
+}
 
-// MERGE_LIST([['_bhEne21_NageMode2', '_lbl_8C0A0368']]);
+MERGE_POOL(_bhEne21_MV08);
+
+void bhEne21_Nage(BH_PWORK* epw)
+{
+    bhEne21_NageMode2[epw->mode2](epw);
+}
+
+MERGE_POOL(_bhEne21_Nage);
+
 INLINE_ASM(_bhEne21_NG00, 0x274, "asm/nonmatching/./en21/_bhEne21_NG00.src");
 
-// MERGE_LIST([["h'057802E8", 744], ["h'03D40578", 1400], ["h'042003D4", 980], ["h'0001B130", '_lbl_8C0A05F4']]);
-INLINE_ASM(_bhEne21_Damage, 0x98, "asm/nonmatching/./en21/_bhEne21_Damage.src");
+void bhEne21_Damage(BH_PWORK* epw)
+{
+    unsigned int i;
+    unsigned int dam;
+    NJS_POINT3 pos;
 
-// MERGE_LIST([['_bhEne_CallSE', '_lbl_8C0A0600'], ["h'3F333333", '_lbl_8C0A0604'], ["h'035C0420", 1056], ["h'2302035C", 860], ["h'041C2302", 8962], ["h'0000041C", 1052], ["h'3ECCCCCD", '_lbl_8C0A05F8'], ['_bhEne_SetBloodEffect2', '_lbl_8C0A05FC']]);
-INLINE_ASM(_func_8C0A05CE, 0x4, "asm/nonmatching/./en21/_func_8C0A05CE.src");
+    for (i = 0, dam = 0; i < epw->mnwP->obj_num; i++)
+    {
+        if (epw->dam[i] != 0)
+        {
+            dam += epw->dam[i];
+            epw->dam[i] = 0;
+        }
+    }
 
-INLINE_ASM(_bhEne21_Die, 0x3a, "asm/nonmatching/./en21/_bhEne21_Die.src");
+    if (dam != 0)
+    {
+        pos.x = 0.0f;
+        pos.y = 0.4f;
+        pos.z = 0.0f;
+        bhEne_SetBloodEffect2(epw, 0, 4, &pos);
+        bhEne_CallSE(epw, (NJS_POINT3*)&epw->px, 0x2302);
+    }
+
+    if (epw->hp < dam)
+    {
+        epw->mode0 = 4;
+        epw->mode1 = 0;
+        epw->mode2 = 0;
+        epw->mode3 = 0;
+    }
+    else
+    {
+        epw->hp -= dam;
+        epw->spd = 0.7f;
+    }
+}
+
+MERGE_POOL(_bhEne21_Damage);
+
+void func_8C0A05CE()
+{
+
+}
+
+void bhEne21_Die(BH_PWORK* epw)
+{
+    bhEne21_DieMode2[epw->mode2](epw);
+}
+
+MERGE_POOL(_bhEne21_Die);
 
 INLINE_ASM(_bhEne21_DD00, 0x120, "asm/nonmatching/./en21/_bhEne21_DD00.src");
 
@@ -56,14 +195,67 @@ INLINE_ASM(_bhEne21_PlayerControl, 0x238, "asm/nonmatching/./en21/_bhEne21_Playe
 
 INLINE_ASM(_bhEne21_AllWayWallCheck, 0x1a2, "asm/nonmatching/./en21/_bhEne21_AllWayWallCheck.src");
 
-// MERGE_LIST([["h'00008000", '_lbl_8C0A0BA0']]);
 INLINE_ASM(_bhEne21_SetSparkEff, 0x3c2, "asm/nonmatching/./en21/_bhEne21_SetSparkEff.src");
 
-// MERGE_LIST([["h'800002D8", 728], ["h'04DC8000", 32768], ["h'008804DC", 1244], ["h'01180088", 136], ["h'04B00118", 280], ["h'04A404B0", 1200], ["h'0001ED20", '_lbl_8C0A0F68'], ["h'0001ED28", '_lbl_8C0A0F6C'], ["h'0001ED24", '_lbl_8C0A0F70'], ["h'0001ED14", '_lbl_8C0A0F74'], ['_bhSetEffectTb', '_lbl_8C0A0F78'], ['_eff', '_lbl_8C0A0F7C']]);
 INLINE_ASM(_bhEff_E21_Spark, 0x288, "asm/nonmatching/./en21/_bhEff_E21_Spark.src");
 
 INLINE_ASM(_bhEne21_SetMarkEff, 0xc2, "asm/nonmatching/./en21/_bhEne21_SetMarkEff.src");
 
-// MERGE_LIST([["h'0001ED24", '_lbl_8C0A12A0'], ["h'3DCCCCCD", '_lbl_8C0A129C'], ["h'008804DC", 1244], ["h'01180088", 136], ["h'0001ED28", '_lbl_8C0A12A4'], ["h'04B00118", 280], ["h'04A404B0", 1200], ["h'0001ED14", '_lbl_8C0A12A8'], ['_bhSetEffectTb', '_lbl_8C0A12AC'], ['_sys', '_lbl_8C0A1290'], ['_eff', '_lbl_8C0A12B0'], ["h'0001ED18", '_lbl_8C0A1294'], ["h'0001ED20", '_lbl_8C0A1298'], ["h'02D8018C", 396], ["h'400002D8", 728], ["h'04DC4000", 16384]]);
-INLINE_ASM(_bhEff_E21_Mark, 0x1c6, "asm/nonmatching/./en21/_bhEff_E21_Mark.src");
+void bhEff_E21_Mark(O_WRK* op)
+{
+    EN21UV* uvp;
 
+    switch (op->mode0)
+    {
+    case 0:
+        op->bl_src = 11;
+        op->bl_dst = 3;
+        op->ct0 = 0;
+        op->ct1 = 33;
+        op->ct2 = 0;
+        op->flg |= 0x80000;
+        op->stflg |= 0x20;
+        op->sxb = op->sx;
+        op->syb = op->sy;
+        op->mode0 = 1;
+
+    case 1:
+        op->ct1--;
+        if (op->ct1 < 0)
+        {
+            op->flg = 0;
+            return;
+        }
+
+        if ((op->ct1 % 3) == 0)
+        {
+            op->ct2++;
+        }
+
+        uvp = &uvinfo0_bhEff_E21_Mark[op->ct2];
+
+        op->tv[0].col = 0x40808080;
+        op->tv[1].col = 0x40808080;
+        op->tv[2].col = 0x40808080;
+        op->tv[3].col = 0x40808080;
+        op->tv[0].u = uvp->u / 256.0f;
+        op->tv[0].v = uvp->v / 256.0f;
+        op->tv[1].u = (uvp->u + uvp->sx - 1) / 256.0f;
+        op->tv[1].v = op->tv[0].v;
+        op->tv[2].u = op->tv[0].u;
+        op->tv[2].v = (uvp->v + uvp->sy - 1) / 256.0f;
+        op->tv[3].u = op->tv[1].u;
+        op->tv[3].v = op->tv[2].v;
+        op->sx = (op->sxb * uvp->sx) / 32.0f;
+        op->sy = (op->syb * uvp->sy) / 32.0f;
+
+        if (sys->ef_trsn < 512)
+        {
+            sys->ef_trs[sys->ef_trsn] = op;
+            sys->ef_trsn++;
+        }
+        break;
+    }
+}
+
+MERGE_POOL(_bhEff_E21_Mark);

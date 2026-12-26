@@ -1,3 +1,23 @@
+#include "main.h"
+#include "event.h"
+#include "fileview.h"
+#include "item.h"
+#include "message.h"
+#include "padman.h"
+#include "pwksub.h"
+#include "screen.h"
+#include "sdfunc.h"
+#include "sub1.h"
+
+extern S_WORK swork;
+extern FADE fade;
+extern PULSE_WORK pulsework;
+extern PARTS parts_06b[24];
+extern PARTS parts_07b[8];
+extern PARTS parts_10b[24];
+extern float cen_pos99[12][6];
+extern float cen_pos[12][6];
+
 INLINE_ASM(_StatusInit, 0x43c, "asm/nonmatching/./sub1/_StatusInit.src");
 
 INLINE_ASM(_ItemBoxInit, 0x254, "asm/nonmatching/./sub1/_ItemBoxInit.src");
@@ -10,53 +30,119 @@ INLINE_ASM(_SpriteSet2D, 0x110, "asm/nonmatching/./sub1/_SpriteSet2D.src");
 
 INLINE_ASM(_func_8C10AFB4, 0x1a4, "asm/nonmatching/./sub1/_func_8C10AFB4.src");
 
-// MERGE_LIST([["h'00000080", 128], ['_sakai', '_lbl_8C10B18C']]);
 INLINE_ASM(_ItemSet, 0x328, "asm/nonmatching/./sub1/_ItemSet.src");
 
 INLINE_ASM(_KazuSet, 0x164, "asm/nonmatching/./sub1/_KazuSet.src");
 
-// MERGE_LIST([["h'38000084", 132], ["h'04003800", 14336], ['_itemdata', '_lbl_8C10B670'], ['_BulletSet', '_lbl_8C10B674']]);
 INLINE_ASM(_ItemUse, 0x14a, "asm/nonmatching/./sub1/_ItemUse.src");
 
-// MERGE_LIST([['_lbl_8C13C03C', '_lbl_8C10B780'], ["h'0002A668", '_lbl_8C10B784'], ['_Use_05', '_lbl_8C10B77C'], ["h'20000080", 128], ['_lbl_8C10FFF6', '_lbl_8C10B774'], ['_lbl_8C110022', '_lbl_8C10B778']]);
 INLINE_ASM(_SpriteH, 0x21a, "asm/nonmatching/./sub1/_SpriteH.src");
 
 INLINE_ASM(_SpriteUV, 0x2aa, "asm/nonmatching/./sub1/_SpriteUV.src");
 
-// MERGE_LIST([["h'43A60000", '_lbl_8C10BC64'], ["h'40800000", '_lbl_8C10BC68'], ["h'EFFFFFFF", '_lbl_8C10BC6C'], ["h'00030000", '_lbl_8C10BC70'], ['_lbl_8C3281DC', '_lbl_8C10BC74']]);
-INLINE_ASM(_BGFadeIn, 0x38, "asm/nonmatching/./sub1/_BGFadeIn.src");
+void BGFadeIn()
+{
+    unsigned short i;
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C10BC78'], ["h'3D6A0EA1", '_lbl_8C10BC7C'], ['_parts_07b', '_lbl_8C10BC80']]);
-INLINE_ASM(_BGFadeOut, 0x5a, "asm/nonmatching/./sub1/_BGFadeOut.src");
+    if ((swork.statusflg & 0x1)) 
+    {
+        for (i = 0; i < 6; i++) 
+        {
+            parts_07b[i].col.r += 0.057142857f;
+            parts_07b[i].col.g += 0.057142857f;
+            parts_07b[i].col.b += 0.057142857f;
+        } 
+    }
+}
+
+MERGE_POOL(_BGFadeIn);
+
+void BGFadeOut()
+{
+    unsigned short i;
+
+    if ((swork.statusflg & 0x2)) 
+    {
+        for (i = 0; i < 6; i++) 
+        {
+            parts_07b[i].col.r -= 0.057142857f;
+            parts_07b[i].col.g -= 0.057142857f;
+            parts_07b[i].col.b -= 0.057142857f;
+        } 
+    }
+}
+
+MERGE_POOL(_BGFadeOut);
 
 INLINE_ASM(_ItemTaskCheck, 0x4e0, "asm/nonmatching/./sub1/_ItemTaskCheck.src");
 
 INLINE_ASM(_StatusMain, 0x8d2, "asm/nonmatching/./sub1/_StatusMain.src");
 
-// MERGE_LIST([["h'01000090", 144], ['_njSetTexture', '_lbl_8C10CAA8'], ['_SpriteSet2D', '_lbl_8C10CAAC']]);
 INLINE_ASM(_GetItem, 0x90e, "asm/nonmatching/./sub1/_GetItem.src");
 
-// MERGE_LIST([["h'01000800", 2048], ["h'008C0100", 256], ["h'0088008C", 140], ["h'03E40088", 136], ["h'008003E4", 996], ["h'F7FF0080", 128], ['_lbl_8C327C88', '_lbl_8C10D39C'], ["h'01000000", '_lbl_8C10D3A0'], ["h'0002A668", '_lbl_8C10D3A4'], ['_plp', '_lbl_8C10D3A8'], ["h'0001B0F4", '_lbl_8C10D3AC'], ["h'FEFFFFFF", '_lbl_8C10D3B0']]);
 INLINE_ASM(_func_8C10D344, 0x21e, "asm/nonmatching/./sub1/_func_8C10D344.src");
 
-// MERGE_LIST([['_lbl_8C327D00', '_lbl_8C10D5A0'], ["h'0084008C", 140], ["h'00C00084", 132]]);
 INLINE_ASM(_func_8C10D562, 0x78, "asm/nonmatching/./sub1/_func_8C10D562.src");
 
-// MERGE_LIST([["h'00C02000", 8192], ["h'009100C0", 192]]);
 INLINE_ASM(_MainCommand, 0x4b2, "asm/nonmatching/./sub1/_MainCommand.src");
 
 INLINE_ASM(_StatusCancel, 0x128, "asm/nonmatching/./sub1/_StatusCancel.src");
 
 INLINE_ASM(_WeaponSet, 0x1ec, "asm/nonmatching/./sub1/_WeaponSet.src");
 
-// MERGE_LIST([["h'008003E4", 996], ["h'02700080", 128], ["h'EFFFFFFF", '_lbl_8C10DE3C'], ['_lbl_8C327C88', '_lbl_8C10DE40'], ["h'04000000", '_lbl_8C10DE44'], ["h'0001B0F4", '_lbl_8C10DE48']]);
 INLINE_ASM(_ItemCommand, 0x560, "asm/nonmatching/./sub1/_ItemCommand.src");
 
-// MERGE_LIST([["h'1000033F", 831], ["h'02001000", 4096], ["h'00F70200", 512], ["h'7DB400F7", 247], ['_bhStFlg', '_lbl_8C10E348'], ['_lbl_8C327C88', '_lbl_8C10E34C'], ["h'00800000", '_lbl_8C10E350'], ['_CallSystemSe', '_lbl_8C10E354'], ["h'3E000000", '_lbl_8C10E358'], ["h'3F000000", '_lbl_8C10E35C']]);
 INLINE_ASM(_ArmsSet, 0x23c, "asm/nonmatching/./sub1/_ArmsSet.src");
 
-// MERGE_LIST([['_lbl_8C13C03C', '_lbl_8C10E5E0'], ['_BulletSet', '_lbl_8C10E5E4'], ["h'00D23800", 14336]]);
-INLINE_ASM(_WindowJyoutai, 0xb8, "asm/nonmatching/./sub1/_WindowJyoutai.src");
+void WindowJyoutai(S_WORK* st)
+{
+    unsigned short anim[3][5] =
+    {
+        {
+            5, 6, 7, 8, 9
+        }
+        ,
+        {
+            14, 13, 12, 11, 10
+        }
+        ,
+        {
+            19, 18, 17, 16, 15
+        }
+    }
+    ;
+
+    if ((st->wn_num) && (st->dnum))
+    {
+        st->wn_num--;
+
+        if (st->wn_num == 0)
+        {
+            st->dflg += st->dnum;
+
+            if (st->dflg > 4)
+            {
+                st->dflg = 4;
+                st->dnum = 255;
+
+                st->sprflg = st->wn;
+            }
+
+            parts_10b[15].anim = anim[st->sprflg][st->dflg];
+
+            parts_10b[15].atr |= 0x20;
+
+            st->wn_num = 1;
+
+            if (!st->dflg)
+            {
+                st->dnum = 0;
+            }
+        }
+    }
+}
+
+MERGE_POOL(_WindowJyoutai);
 
 INLINE_ASM(_ItemCommandErase, 0x160, "asm/nonmatching/./sub1/_ItemCommandErase.src");
 
@@ -64,115 +150,614 @@ INLINE_ASM(_ItemCombination, 0xfe4, "asm/nonmatching/./sub1/_ItemCombination.src
 
 INLINE_ASM(_func_8C10F738, 0x54, "asm/nonmatching/./sub1/_func_8C10F738.src");
 
-// MERGE_LIST([['_parts_04b', '_lbl_8C10F860'], ["h'435C0000", '_lbl_8C10F880'], ['_sys', '_lbl_8C10F864'], ["h'08000000", '_lbl_8C10F868'], ["h'01200270", 624], ["h'01840120", 288], ["h'43500000", '_lbl_8C10F86C'], ["h'01B40184", 388], ["h'009001B4", 436], ["h'43780000", '_lbl_8C10F870'], ["h'43860000", '_lbl_8C10F874'], ["h'43200000", '_lbl_8C10F878'], ["h'43480000", '_lbl_8C10F87C']]);
-INLINE_ASM(_TrigerSet, 0x162, "asm/nonmatching/./sub1/_TrigerSet.src");
+void TrigerSet(S_WORK* st)
+{
+    if ((itemdata[st->itemid].type & 0x1))
+    {
+        if (st->itemid == 10) 
+        {
+            parts_06b[2].pos[1] = 148.0f;
+            parts_06b[3].pos[1] = 148.0f;
+            parts_06b[5].pos[1] = 184.0f;
+            parts_06b[7].pos[1] = 180.0f;
 
-// MERGE_LIST([["h'00DF021E", 542], ["h'080000DF", 223], ["h'42A80000", '_lbl_8C10F9E0'], ["h'42F00000", '_lbl_8C10F9E4']]);
+            parts_06b[8].setnum = 3;
+            parts_06b[9].setnum = 4;
+            parts_06b[10].setnum = 4;
+
+            if (bhCkFlg(sys->ev_flg, 74) != 0) 
+            {
+                parts_06b[17].anim = 12;
+            }
+            else
+            {
+                parts_06b[17].anim = 11;
+            }
+        }
+        else 
+        {
+            parts_06b[2].pos[1] = 116.0f;
+            parts_06b[3].pos[1] = 116.0f;
+            parts_06b[5].pos[1] = 152.0f;
+            parts_06b[7].pos[1] = 148.0f;
+
+            parts_06b[8].setnum = 2;
+            parts_06b[9].setnum = 3;
+            parts_06b[10].setnum = 3;
+
+            parts_06b[11].atr &= ~0x20;
+            parts_06b[12].atr &= ~0x20;
+        }
+    }
+    else 
+    {
+        parts_06b[2].pos[1] = 84.0f;
+        parts_06b[3].pos[1] = 84.0f;
+        parts_06b[5].pos[1] = 120.0f;
+        parts_06b[7].pos[1] = 116.0f;
+
+        parts_06b[8].setnum = 1;
+        parts_06b[9].setnum = 2;
+        parts_06b[10].setnum = 2;
+
+        parts_06b[11].atr &= ~0x20;
+        parts_06b[12].atr &= ~0x20;
+    }
+}
+
+MERGE_POOL(_TrigerSet);
+
 INLINE_ASM(_BulletSet, 0x35e, "asm/nonmatching/./sub1/_BulletSet.src");
 
 INLINE_ASM(_Use_00, 0x290, "asm/nonmatching/./sub1/_Use_00.src");
 
 INLINE_ASM(_func_8C10FEDC, 0x11a, "asm/nonmatching/./sub1/_func_8C10FEDC.src");
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C1100E4'], ["h'FFEFFFFF", '_lbl_8C1100E8'], ["h'020000A0", 160]]);
 INLINE_ASM(_func_8C10FFF6, 0x28, "asm/nonmatching/./sub1/_func_8C10FFF6.src");
 
-// MERGE_LIST([['_lbl_8C327C88', '_lbl_8C1100E4'], ["h'FFEFFFFF", '_lbl_8C1100E8'], ['_sys', '_lbl_8C1100EC'], ['_bhSetMessage', '_lbl_8C1100F0'], ["h'00A10200", 512], ["h'00C000A1", 161]]);
 INLINE_ASM(_func_8C11001E, 0x4, "asm/nonmatching/./sub1/_func_8C11001E.src");
 
 INLINE_ASM(_func_8C110022, 0x4, "asm/nonmatching/./sub1/_func_8C110022.src");
 
-INLINE_ASM(_Use_05, 0x17a, "asm/nonmatching/./sub1/_Use_05.src");
+unsigned char Use_05(S_WORK* st)
+{
+    ATR_WORK* evit; 
 
-// MERGE_LIST([["h'00C005F0", 1520], ["h'00AF00C0", 192], ["h'00B000AF", 175], ["h'00AE00B0", 176], ["h'00A100AE", 174], ["h'A66800A1", 161], ["h'0002A668", '_lbl_8C1101B4'], ['_StatusCancel', '_lbl_8C1101B8'], ['_lbl_8C327C88', '_lbl_8C1101BC'], ["h'FFEFFFFF", '_lbl_8C1101C0']]);
+    if ((sys->cb_flg & 0x200))
+    {
+        evit = &rom->flrp[sys->flr_idx];
+
+        if ((evit->prm0 == sys->sb_id) || (evit->prm1 == sys->sb_id) || (evit->prm2 == sys->sb_id) || (evit->prm3 == sys->sb_id)) 
+        {
+            if (sys->sb_id == 82)
+            {
+                if ((unsigned char)st->pip[st->listcsr_0] != 0) 
+                {
+                    StatusCancel(st);
+
+                    st->flgchk &= ~0x2;
+
+                    st->testmode = 4;
+
+                    return 1;
+                }
+
+                if ((sys->stg_no == 9) && (sys->rom_no == 8)) 
+                {
+                    bhSetMessage(1, 195);
+                } 
+                else 
+                {               
+                    StatusCancel(st);
+
+                    st->flgchk &= ~0x2;
+
+                    st->testmode = 4;
+                }
+            } 
+            else if (sys->sb_id == 4) 
+            {   
+                sys->itm[224] = (unsigned char)st->pip[st->listcsr_0];
+
+                StatusCancel(st);
+
+                st->flgchk &= ~0x2;
+
+                st->testmode = 4;
+            } 
+            else
+            {
+                StatusCancel(st);
+
+                st->flgchk &= ~0x2;
+
+                st->testmode = 4;
+            }
+        }
+        else if (!(sys->st_flg & 0x200)) 
+        {
+            if (evit->prm0 == 59)
+            {
+                if (sys->sb_id == 85) 
+                {
+                    bhSetMessage(1, 175);
+                }
+                else 
+                {
+                    bhSetMessage(1, 174);
+                }
+            } 
+            else if (evit->prm0 == 85)
+            {
+                if (sys->sb_id == 59) 
+                {
+                    bhSetMessage(1, 176);
+                } 
+                else 
+                {
+                    bhSetMessage(1, 174);
+                }
+            } 
+            else
+            {
+                bhSetMessage(1, 161);
+            }
+
+            swork.statusflg &= ~0x100000;
+        }
+    } 
+    else if (!(sys->st_flg & 0x200))
+    {
+        bhSetMessage(1, 161);
+
+        swork.statusflg &= ~0x100000;
+    }
+
+    return 0;
+}
+
+MERGE_POOL(_Use_05);
+
 INLINE_ASM(_func_8C1101A0, 0x4, "asm/nonmatching/./sub1/_func_8C1101A0.src");
 
 INLINE_ASM(_func_8C1101A4, 0x20, "asm/nonmatching/./sub1/_func_8C1101A4.src");
 
 INLINE_ASM(_func_8C1101C4, 0x1c8, "asm/nonmatching/./sub1/_func_8C1101C4.src");
 
-// MERGE_LIST([["h'012C0081", 129], ["h'08000088", 136], ["h'00810800", 2048]]);
 INLINE_ASM(_Combi_01, 0x148, "asm/nonmatching/./sub1/_Combi_01.src");
 
 INLINE_ASM(_Combi_02, 0x1d4, "asm/nonmatching/./sub1/_Combi_02.src");
 
 INLINE_ASM(_Combi_03, 0x3c, "asm/nonmatching/./sub1/_Combi_03.src");
 
-// MERGE_LIST([['_getbulletmax', '_lbl_8C1107C0'], ["h'0080008C", 140], ['_swork', '_lbl_8C1107B4'], ['_combidata', '_lbl_8C1107B8'], ['_sys', '_lbl_8C1107BC']]);
 INLINE_ASM(_Combi_04, 0x7e, "asm/nonmatching/./sub1/_Combi_04.src");
 
-// MERGE_LIST([['_combidata', '_lbl_8C1107B8'], ["h'00000080", 128]]);
 INLINE_ASM(_Combi_05, 0xba, "asm/nonmatching/./sub1/_Combi_05.src");
 
-// MERGE_LIST([["h'0800008C", 140], ['_sys', '_lbl_8C110910'], ['_getbulletmax', '_lbl_8C110914']]);
 INLINE_ASM(_Combi_99, 0x104, "asm/nonmatching/./sub1/_Combi_99.src");
 
 INLINE_ASM(_ItemBox, 0x8c6, "asm/nonmatching/./sub1/_ItemBox.src");
 
-// MERGE_LIST([["h'01000092", 146]]);
 INLINE_ASM(_ItemBoxChange, 0x6e4, "asm/nonmatching/./sub1/_ItemBoxChange.src");
 
-// MERGE_LIST([["h'00840080", 128], ["h'02000084", 132], ["h'009F0200", 512], ["h'FF4C009F", 159], ['_combidata', '_lbl_8C111934'], ['_Combi_01', '_lbl_8C111938'], ['_sys', '_lbl_8C11193C'], ['_bhSetMessage', '_lbl_8C111940'], ['_lbl_8C327C88', '_lbl_8C111944'], ["h'FFEFFFFF", '_lbl_8C111948']]);
 INLINE_ASM(_BorderLineSet, 0x390, "asm/nonmatching/./sub1/_BorderLineSet.src");
 
-// MERGE_LIST([["h'008B00B4", 180], ["h'C1A73333", '_lbl_8C111D1C'], ['_njDrawLine2D', '_lbl_8C111D20']]);
 INLINE_ASM(_SpriteOnOff, 0x41c, "asm/nonmatching/./sub1/_SpriteOnOff.src");
 
-// MERGE_LIST([["h'00800095", 149], ["h'40000080", 128], ["h'10004000", 16384], ["h'08001000", 4096], ["h'FDFF0800", 2048], ["h'0096FDFF", 65023], ["h'00100000", '_lbl_8C112094'], ['_bhDispItemName', '_lbl_8C112098'], ["h'0001B0B8", '_lbl_8C11209C'], ["h'00008000", '_lbl_8C1120A0']]);
-INLINE_ASM(_NameChangeSet, 0x2e, "asm/nonmatching/./sub1/_NameChangeSet.src");
+void NameChangeSet(S_WORK* st)
+{
+    st->dnum = 1;
+    st->wn_num = 2;
+}
+
+MERGE_POOL(_NameChangeSet);
 
 INLINE_ASM(_AllItemInit, 0x1fc, "asm/nonmatching/./sub1/_AllItemInit.src");
 
-// MERGE_LIST([["h'008C0270", 624], ["h'0080008C", 140], ["h'086C0080", 128], ["h'0200086C", 2156], ["h'FEC00200", 512], ["h'00370001", '_lbl_8C1122DC'], ["h'081F0001", '_lbl_8C1122E0'], ["h'00080001", '_lbl_8C1122E4'], ["h'00050012", '_lbl_8C1122E8'], ["h'000C001E", '_lbl_8C1122EC'], ["h'00140001", '_lbl_8C1122F0'], ["h'008A0001", '_lbl_8C1122F4'], ["h'00220190", '_lbl_8C1122F8']]);
 INLINE_ASM(_ExtraGameItemInit, 0x108, "asm/nonmatching/./sub1/_ExtraGameItemInit.src");
 
-// MERGE_LIST([["h'0001B064", '_lbl_8C112420'], ["h'80000000", '_lbl_8C112424'], ["h'080B0001", '_lbl_8C112428'], ['_getbulletmax', '_lbl_8C11242C'], ["h'00800270", 624], ["h'008C0080", 128], ["h'0140008C", 140], ["h'01000140", 320]]);
 INLINE_ASM(_ItemBoxIconSet, 0x470, "asm/nonmatching/./sub1/_ItemBoxIconSet.src");
 
-// MERGE_LIST([["h'05400514", 1300], ["h'01900540", 1344], ["h'05100190", 400], ["h'01100510", 1296], ["h'01A40110", 272], ["h'000001A4", 420], ["h'3FCC0000", '_lbl_8C112848'], ['_parts_09', '_lbl_8C11284C'], ["h'437C0000", '_lbl_8C112850'], ['__quick_evn_mvn', '_lbl_8C112854'], ["h'C37C0000", '_lbl_8C112858'], ["h'00180000", '_lbl_8C11285C']]);
 INLINE_ASM(_bhSearchBullet, 0x158, "asm/nonmatching/./sub1/_bhSearchBullet.src");
 
-INLINE_ASM(_CenterPositionInit, 0x60, "asm/nonmatching/./sub1/_CenterPositionInit.src");
+void CenterPositionInit() 
+{
+    unsigned int count00, count01; 
 
-// MERGE_LIST([['_lbl_8C16E82C', '_lbl_8C112AA8'], ['_cen_pos', '_lbl_8C112AA4']]);
-INLINE_ASM(_BgColorInit, 0x22, "asm/nonmatching/./sub1/_BgColorInit.src");
+    for (count00 = 0; count00 < 12; count00++) 
+    {
+        cen_pos99[count00][4] = cen_pos99[count00][2] - cen_pos99[count00][0];
+        cen_pos99[count00][5] = cen_pos99[count00][3] - cen_pos99[count00][1];
 
-// MERGE_LIST([['_parts_07b', '_lbl_8C112AAC']]);
-INLINE_ASM(_func_8C1129F2, 0x4, "asm/nonmatching/./sub1/_func_8C1129F2.src");
+        for (count01 = 0; count01 < 6; count01++) 
+        {
+            cen_pos[count00][count01] = cen_pos99[count00][count01];
+        }
+    }
+}
+
+MERGE_POOL(_CenterPositionInit);
+
+void BgColorInit()
+{
+    unsigned short i;
+
+    for (i = 0; i < 6; i++) 
+    {
+        parts_07b[i].col.r = 0;
+        parts_07b[i].col.g = 0;
+        parts_07b[i].col.b = 0;
+    }
+}
+
+MERGE_POOL(_BgColorInit);
+
+void func_8C1129F2()
+{
+
+}
 
 INLINE_ASM(_CursorInit, 0x7c, "asm/nonmatching/./sub1/_CursorInit.src");
 
-// MERGE_LIST([["h'00900100", 256], ["h'E94C0090", 144], ['_lbl_8C13C03C', '_lbl_8C112AB0'], ["h'41A00000", '_lbl_8C112AB4'], ["h'40800000", '_lbl_8C112AB8'], ["h'3F19999A", '_lbl_8C112ABC'], ["h'01000080", 128]]);
 INLINE_ASM(_func_8C112A72, 0x52, "asm/nonmatching/./sub1/_func_8C112A72.src");
 
 INLINE_ASM(_func_8C112AC4, 0x26, "asm/nonmatching/./sub1/_func_8C112AC4.src");
 
-// MERGE_LIST([['_swork', '_lbl_8C112B70'], ['_lbl_8C10AFB4', '_lbl_8C112B74'], ["h'04000080", 128]]);
 INLINE_ASM(_func_8C112AEA, 0x2e, "asm/nonmatching/./sub1/_func_8C112AEA.src");
 
-// MERGE_LIST([['_fvwork', '_lbl_8C112B78'], ['_lbl_8C13BC94', '_lbl_8C112B7C'], ['_DeletePartition', '_lbl_8C112B84'], ['_lbl_8C1038F2', '_lbl_8C112B80']]);
-INLINE_ASM(_PushPalletBuffer, 0x16, "asm/nonmatching/./sub1/_PushPalletBuffer.src");
+void PushPalletBuffer()
+{
+    njMemCopy4(&palbuf[3072], palbuf, 1024); 
 
-// MERGE_LIST([['_palbuf', '_lbl_8C112B88'], ['_lbl_8C32F200', '_lbl_8C112B8C'], ["h'7C400400", 1024], ['_njMemCopy4', '_lbl_8C112B90'], ['_njSetPaletteMode', '_lbl_8C112B94']]);
-INLINE_ASM(_PopPalletBuffer, 0x14, "asm/nonmatching/./sub1/_PopPalletBuffer.src");
+    njSetPaletteMode(6); 
+}
 
-// MERGE_LIST([['_palbuf', '_lbl_8C112B88'], ['_lbl_8C32F200', '_lbl_8C112B8C'], ["h'7C400400", 1024], ['_njMemCopy4', '_lbl_8C112B90'], ['_njSetPaletteMode', '_lbl_8C112B94']]);
+MERGE_POOL(_PushPalletBuffer);
+
+void PopPalletBuffer()
+{ 
+    njSetPaletteMode(2); 
+
+    njMemCopy4(palbuf, &palbuf[3072], 1024); 
+}
+
+MERGE_POOL(_PopPalletBuffer);
+
 INLINE_ASM(_SbsTextureInit, 0x62, "asm/nonmatching/./sub1/_SbsTextureInit.src");
 
-INLINE_ASM(_PulseInit, 0x276, "asm/nonmatching/./sub1/_PulseInit.src");
+INLINE_ASM(_PulseInit, 0x276, "asm/nonmatching/./sub1/_PulseInit.src", void PulseInit());
 
 INLINE_ASM(_PulseMain, 0x1ba, "asm/nonmatching/./sub1/_PulseMain.src");
 
-// MERGE_LIST([["h'00000114", 276], ["h'434E0000", '_lbl_8C11303C'], ['_lbl_8C327C88', '_lbl_8C113040'], ['_lbl_8C16E97C', '_lbl_8C113044'], ["h'43280000", '_lbl_8C113048'], ["h'43040000", '_lbl_8C11304C'], ["h'42980000", '_lbl_8C113050'], ["h'43680000", '_lbl_8C113054'], ["h'FF000000", '_lbl_8C113058'], ["h'C1B80000", '_lbl_8C11305C']]);
-INLINE_ASM(_PulseAnim, 0x300, "asm/nonmatching/./sub1/_PulseAnim.src");
+void PulseAnim() 
+{
+    PULSE_WORK* pw;
 
-INLINE_ASM(_func_8C1132D4, 0x356, "asm/nonmatching/./sub1/_func_8C1132D4.src");
+    pw = &pulsework;
 
-// MERGE_LIST([["h'00EC00D8", 216], ["h'FF0000EC", 236], ["h'0114FF00", 65280], ["h'FFFF00FF", '_lbl_8C113698']]);
-INLINE_ASM(_PulseHealAnim, 0x166, "asm/nonmatching/./sub1/_PulseHealAnim.src");
+    if ((pw->pulseflg & 0x1)) 
+    {
+        if (pw->pos_01[0].x < pw->pos_02[0].x) 
+        {
+            pw->pos_01[0].x += 4.0f;
+            pw->uv_01[0].tex.u += 4;
 
-// MERGE_LIST([["h'42900000", '_lbl_8C113800'], ["h'FF00FF00", '_lbl_8C113804'], ['_lbl_8C327C88', '_lbl_8C1137F8'], ["h'3F580000", '_lbl_8C113808'], ["h'3F500000", '_lbl_8C11380C'], ['_njDrawTextureH', '_lbl_8C11381C'], ["h'3F508000", '_lbl_8C113810'], ["h'00840114", 276], ["h'3F588000", '_lbl_8C113814'], ["h'00030D44", '_lbl_8C113818'], ["h'3E4CCCCD", '_lbl_8C1137FC']]);
-INLINE_ASM(_PulsePoisonHealAnim, 0x1b8, "asm/nonmatching/./sub1/_PulsePoisonHealAnim.src");
+            if (pw->pos_01[0].x > (pw->pos_02[0].x - 1.0f))
+            {
+                pw->pos_01[0].x = pw->pos_02[0].x;
+                pw->uv_01[0].tex.u = pw->pos_02[0].x;
+
+                pw->pos_00[1].x = pw->pos_01[1].x = pw->pos_01[0].x;
+                pw->uv_00[1].tex.u = pw->uv_01[1].tex.u = pw->uv_01[0].tex.u;
+
+                pw->pulseflg |= 0x2;
+                pw->pulseflg &= ~0x1;
+
+                pw->fadeflg |= 0x2; 
+            }
+        } 
+        else if (pw->pos_01[0].x > (pw->pos_02[0].x - 1.0f)) 
+        {
+            pw->pos_01[0].x = pw->pos_02[0].x;
+            pw->uv_01[0].tex.u = pw->pos_02[0].x;
+
+            pw->pos_00[1].x = pw->pos_01[1].x = pw->pos_01[0].x;
+            pw->uv_00[1].tex.u = pw->uv_01[1].tex.u = pw->uv_01[0].tex.u;
+
+            pw->pulseflg |= 0x2;
+            pw->pulseflg &= ~0x1;
+
+            pw->fadeflg |= 0x2;
+        }
+    }
+
+    if ((pw->pulseflg & 0x2)) 
+    {
+        if (pw->pos_01[1].x < pw->pos_02[1].x) 
+        {
+            pw->pos_01[1].x += 4.0f;
+            pw->uv_01[1].tex.u += 4;
+
+            if (pw->pos_01[1].x > (pw->pos_02[1].x - 1.0f)) 
+            {
+                pw->pos_01[1].x = pw->pos_02[1].x;
+                pw->uv_01[1].tex.u = pw->pos_02[1].x;
+
+                pw->pos_00[2].x = pw->pos_01[2].x = pw->pos_01[1].x;
+                pw->uv_00[2].tex.u = pw->uv_01[2].tex.u = pw->uv_01[1].tex.u;
+
+                pw->pulseflg |= 0x4;
+                pw->pulseflg &= ~0x2;
+
+                pw->fadeflg |= 0x4;
+            }
+        } 
+        else if (pw->pos_01[1].x > (pw->pos_02[1].x - 1.0f))
+        {
+            pw->pos_01[1].x = pw->pos_02[1].x;
+            pw->uv_01[1].tex.u = pw->pos_02[1].x;
+
+            pw->pos_00[2].x = pw->pos_01[2].x = pw->pos_01[1].x;
+            pw->uv_00[2].tex.u = pw->uv_01[2].tex.u = pw->uv_01[1].tex.u;
+
+            pw->pulseflg |= 0x4;
+            pw->pulseflg &= ~0x2;
+
+            pw->fadeflg |= 0x4;
+        }
+    }
+
+    if ((pw->pulseflg & 0x4)) 
+    {
+        if (pw->pos_01[2].x < pw->pos_02[2].x) 
+        {
+            pw->pos_01[2].x += 4.0f;
+            pw->uv_01[2].tex.u += 4;
+
+            if (pw->pos_01[2].x > (pw->pos_02[2].x - 1.0f)) 
+            {
+                pw->pos_01[2].x = pw->pos_02[2].x;
+                pw->uv_01[2].tex.u = pw->pos_02[2].x;
+
+                pw->pos_00[3].x = pw->pos_01[3].x = pw->pos_01[2].x;
+                pw->uv_00[3].tex.u = pw->uv_01[3].tex.u = pw->uv_01[2].tex.u;
+
+                pw->pulseflg |= 0x8;
+                pw->pulseflg &= ~0x4;
+
+                pw->fadeflg |= 0x8;
+            }
+        } 
+        else if (pw->pos_01[2].x > (pw->pos_02[2].x - 1.0f)) 
+        {
+            pw->pos_01[2].x = pw->pos_02[2].x;
+            pw->uv_01[2].tex.u = pw->pos_02[2].x;
+
+            pw->pos_00[3].x = pw->pos_01[3].x = pw->pos_01[2].x;
+            pw->uv_00[3].tex.u = pw->uv_01[3].tex.u = pw->uv_01[2].tex.u;
+
+            pw->pulseflg |= 0x8;
+            pw->pulseflg &= ~0x4;
+
+            pw->fadeflg |= 0x8;
+        }
+    }
+
+    if ((pw->pulseflg & 0x8)) 
+    {
+        if (pw->pos_01[3].x < pw->pos_02[3].x)
+        {
+            pw->pos_01[3].x += 4.0f;
+            pw->uv_01[3].tex.u += 4;
+
+            if (pw->pos_01[3].x > (pw->pos_02[3].x - 1.0f)) 
+            {
+                pw->pos_01[3].x = pw->pos_02[3].x;
+                pw->uv_01[3].tex.u = pw->pos_02[3].x;
+
+                pw->pos_00[4].x = pw->pos_01[4].x = pw->pos_01[3].x;
+                pw->uv_00[4].tex.u = pw->uv_01[4].tex.u = pw->uv_01[3].tex.u;
+
+                pw->pulseflg |= 0x10;
+                pw->pulseflg &= ~0x8;
+
+                pw->fadeflg |= 0x10;
+            }
+        } 
+        else if (pw->pos_01[3].x > (pw->pos_02[3].x - 1.0f)) 
+        {
+            pw->pos_01[3].x = pw->pos_02[3].x;
+            pw->uv_01[3].tex.u = pw->pos_02[3].x;
+
+            pw->pos_00[4].x = pw->pos_01[4].x = pw->pos_01[3].x;
+            pw->uv_00[4].tex.u = pw->uv_01[4].tex.u = pw->uv_01[3].tex.u;
+
+            pw->pulseflg |= 0x10;
+            pw->pulseflg &= ~0x8;
+
+            pw->fadeflg |= 0x10;
+        }
+    }
+
+    PulseFadeAnim();
+
+    if ((pw->pulseflg & 0x20)) 
+    {
+        PulseInit();
+    }
+}
+
+MERGE_POOL(_PulseAnim);
+
+INLINE_ASM(_PulseFadeAnim, 0x356, "asm/nonmatching/./sub1/_PulseFadeAnim.src", void PulseFadeAnim());
+
+void PulseHealAnim(NJS_POINT2* pos, NJS_COLOR* texuv) // second parameter not present on DWARF 
+{
+    PULSE_WORK* pw;
+    NJS_TEXTUREH_VTX poly[4];
+
+    pw = &pulsework;
+
+    if ((pw->pulseflg & 0x1)) 
+    {
+        if (pw->heal_pos01.x < 216.0f) 
+        {
+            pw->heal_pos01.x += 16.0f;
+
+            if (pw->heal_pos01.x > 54.0f) 
+            {
+                pw->pulseflg |= 0x2;
+            }
+        } 
+        else 
+        {
+            pw->pulseflg &= ~0x1;
+        }
+    }
+
+    if ((pw->pulseflg & 0x2)) 
+    {
+        if (pw->heal_pos00.x < 216.0f) 
+        {
+            pw->heal_pos00.x += 16.0f;
+        } 
+        else 
+        {
+            swork.statusflg &= ~0x20;
+
+            pw->pulseflg &= ~0x40;
+            pw->pulseflg &= ~0x2;
+        }
+    }
+
+    poly[0].x = pos->x + pw->heal_pos00.x;
+    poly[0].y = pos->y;
+    poly[0].z = 0.2f; 
+
+    poly[1].x = pos->x + pw->heal_pos00.x;
+    poly[1].y = 72.0f + pos->y;
+    poly[1].z = 0.2f;
+
+    poly[2].x = pos->x + pw->heal_pos01.x;
+    poly[2].y = pos->y;
+    poly[2].z = 0.2f;
+
+    poly[3].x = pos->x + pw->heal_pos01.x;
+    poly[3].y = 72.0f + pos->y;
+    poly[3].z = 0.2f;
+
+    poly[0].bcol = 0;
+    poly[0].ocol = 0;
+
+    poly[1].bcol = 0;
+    poly[1].ocol = 0;
+
+    poly[2].bcol = 0xFF00FF00;
+    poly[2].ocol = 0xFF00FF00;
+
+    poly[3].bcol = 0xFF00FF00;
+    poly[3].ocol = 0xFF00FF00;
+
+    poly[0].u = 0.84375f;
+    poly[0].v = 0.8125f;
+
+    poly[1].u = 0.84375f;
+    poly[1].v = 0.8144531f;
+
+    poly[2].u = 0.8457031f;
+    poly[2].v = 0.8125f;
+
+    poly[3].u = 0.8457031f;
+    poly[3].v = 0.8144531f;
+
+    njDrawTextureH(poly, 4, 200004, 1);
+}
+
+MERGE_POOL(_PulseHealAnim);
+
+void PulsePoisonHealAnim(NJS_POINT2* pos, NJS_COLOR* texuv) // second parameter not present on DWARF
+{
+    PULSE_WORK* pw;
+    NJS_TEXTUREH_VTX poly[4];
+
+    pw = &pulsework;
+
+    if ((pw->pulseflg & 0x1))
+    {
+        if (pw->heal_pos01.y < 72.0f)
+        {
+            pw->heal_pos01.y += 16.0f;
+
+            if (pw->heal_pos01.y > 32.0f) 
+            {
+                pw->pulseflg |= 0x2;
+            }
+        } 
+        else 
+        {
+            pw->pulseflg &= ~0x1;
+        }
+    }
+
+    if ((pw->pulseflg & 0x2))
+    {
+        if (pw->heal_pos00.y < 72.0f)
+        {
+            pw->heal_pos00.y += 16.0f;
+        } 
+        else 
+        {
+            swork.statusflg &= ~0x20;
+
+            pw->pulseflg &= ~0x80;
+            pw->pulseflg &= ~0x2;
+        }
+    }
+
+    poly[0].x = pos->x;
+    poly[0].y = pos->y - pw->heal_pos01.y;
+    poly[0].z = 0.2f; 
+
+    poly[1].x = pos->x;
+    poly[1].y = pos->y - pw->heal_pos00.y;
+    poly[1].z = 0.2f;
+
+    poly[2].x = 216.0f + pos->x;
+    poly[2].y = pos->y - pw->heal_pos01.y;
+    poly[2].z = 0.2f;
+
+    poly[3].x = 216.0f + pos->x;
+    poly[3].y = pos->y - pw->heal_pos00.y;
+    poly[3].z = 0.2f;
+
+    poly[0].bcol = 0xFF0000FF;
+    poly[0].ocol = 0xFF;
+
+    poly[1].bcol = 0x800000FF;
+    poly[1].ocol = 0;
+
+    poly[2].bcol = 0xFF0000FF;
+    poly[2].ocol = 0xFF;
+
+    poly[3].bcol = 0x800000FF;
+    poly[3].ocol = 0;
+
+    poly[0].u = 0.5644531f;
+    poly[0].v = 0.3125f;
+
+    poly[1].u = 0.5644531f;
+    poly[1].v = 0.31640625f;
+
+    poly[2].u = 0.57421875f;
+    poly[2].v = 0.3125f;
+
+    poly[3].u = 0.57421875f;
+    poly[3].v = 0.31640625f;
+
+    njDrawTextureH(poly, 4, 200004, 1);
+}
+
+MERGE_POOL(_PulsePoisonHealAnim);
 
 INLINE_ASM(_func_8C113948, 0x1f6, "asm/nonmatching/./sub1/_func_8C113948.src");
 
@@ -180,20 +765,41 @@ INLINE_ASM(_MultiWindowBack, 0xb6, "asm/nonmatching/./sub1/_MultiWindowBack.src"
 
 INLINE_ASM(_func_8C113BF4, 0x1be, "asm/nonmatching/./sub1/_func_8C113BF4.src");
 
-// MERGE_LIST([["h'00C800FF", 255]]);
 INLINE_ASM(_KazariAnim, 0x1c8, "asm/nonmatching/./sub1/_KazariAnim.src");
 
-// MERGE_LIST([["h'40800000", '_lbl_8C1140C0'], ['_lbl_8C16EB80', '_lbl_8C1140C4'], ['_lbl_8C16EB82', '_lbl_8C1140C8'], ["h'42800000", '_lbl_8C1140BC'], ['_lbl_8C16EB8A', '_lbl_8C1140B4'], ["h'C1A80000", '_lbl_8C1140B8']]);
 INLINE_ASM(_func_8C113F7A, 0xc0, "asm/nonmatching/./sub1/_func_8C113F7A.src");
 
-// MERGE_LIST([['_swork', '_lbl_8C1140CC'], ['_njSetTexture', '_lbl_8C1140D0'], ['_njSetTextureNum', '_lbl_8C1140D4'], ["h'80000000", '_lbl_8C1140D8'], ['_lbl_8C199168', '_lbl_8C1140DC']]);
-INLINE_ASM(_func_8C11403A, 0x4, "asm/nonmatching/./sub1/_func_8C11403A.src");
+void func_8C11403A()
+{
 
-INLINE_ASM(_DispFadeInit, 0x1e, "asm/nonmatching/./sub1/_DispFadeInit.src");
+}
 
-// MERGE_LIST([['_fade', '_lbl_8C1140E0']]);
+void DispFadeInit()
+{
+    fade.flg = 0;
+
+    fade.alpha = 0;
+    fade.alphaset = 0;
+
+    fade.cnt00 = 0;
+    fade.cnt01 = 0;
+    fade.cnt02 = 0;
+}
+
+MERGE_POOL(_DispFadeInit);
+
 INLINE_ASM(_FadePolyDisp, 0x16a, "asm/nonmatching/./sub1/_FadePolyDisp.src");
 
-// MERGE_LIST([["h'437F0000", '_lbl_8C1141E0'], ["h'43F00000", '_lbl_8C1141E4'], ["h'44200000", '_lbl_8C1141E8'], ["h'4F000000", '_lbl_8C1141EC'], ["h'BFC00000", '_lbl_8C1141F0'], ['_lbl_8C199168', '_lbl_8C1141F4']]);
-INLINE_ASM(_StatusMapFlagInit, 0x3e, "asm/nonmatching/./sub1/_StatusMapFlagInit.src");
+void StatusMapFlagInit()
+{
+    S_WORK* st;
 
+    st = &swork;
+
+    if (SoftResetFlag == 1) 
+    {
+        st->subscreenmode &= ~0x40;
+    }
+}
+
+MERGE_POOL(_StatusMapFlagInit);

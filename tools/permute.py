@@ -54,6 +54,39 @@ def reciprocal(m):
     inverse = 1 / value
     return f"{'/' if m[1] == '*' else '*'} {inverse:.8g}".rstrip() + ("" if "." in f"{inverse:.8g}" or "e" in f"{inverse:.8g}" else ".0") + "f"
 
+CALL = re.compile(r"(?<![\w!])(\w+\()")
+
+def compare_call(text, rng):
+    """if (f(x) != 0) <-> if (f(x)). the first one isn't always TST in loops"""
+    found = []
+    for m in CALL.finditer(text):
+        if m[1][:-1] in ("if", "for", "while", "switch", "return", "sizeof"):
+            continue
+        try:
+            end = closing(text, m.end() - 1)
+        except ValueError:
+            continue
+        after = re.match(r"\s*(==|!=)\s*(0|NULL)\b(?!\.)", text[end:])
+        before = text[:m.start()].rstrip()
+        if after:
+            found.append((m.start(), end + after.end(), ("!" if after[1] == "==" else "") + text[m.start():end]))
+        elif re.match(r"\s*(\)|&&|\|\|)", text[end:]) and before.endswith(("(", "&&", "||")) and re.search(r"(if|while)\s*\([^;{}]*$", before):
+            found.append((m.start(), end, text[m.start():end] + " != 0"))
+        elif re.match(r"\s*(\)|&&|\|\|)", text[end:]) and before.endswith("!"):
+            found.append((len(before) - 1, end, text[m.start():end] + " == 0"))
+    if not found:
+        return None
+    if rng.random() < 0.5:
+        shorter = [f for f in found if not re.search(r"[!=]= 0$", f[2])]
+        # nested calls would overlap
+        shorter = [f for f in shorter if not any(g[0] < f[0] and f[1] <= g[1] for g in shorter)]
+        chosen = shorter or [rng.choice(found)]
+    else:
+        chosen = [rng.choice(found)]
+    for start, end, new in sorted(chosen, reverse=True):
+        text = text[:start] + new + text[end:]
+    return text
+
 def swap_statements(text, rng):
     found = list(SIMPLE.finditer(text))
     if not found:
@@ -328,6 +361,7 @@ RULES = [
     (1, regex_rule(r"= 0;", "= 0.0f;")), (1, regex_rule(r"= 0(?:\.0)?f;", "= 0;")),
     (1, regex_rule(r"\((?:unsigned |signed )?(?:int|short|char|float)\)(?=[\w(*&])", "")),
     (1, regex_rule(r"(?<=[=(,] )(" + ATOM + r")(?=[;,)])", r"(int)\1", r"(short)\1", r"(unsigned short)\1", r"(unsigned char)\1", r"(unsigned int)\1")),
+    (5, compare_call),
     (6, swap_operands), (1, swap_distributed), (3, chain_zeros), (2, add_continue), (3, return_else), (4, swap_statements), (4, else_return), (3, break_return), (4, nested_if), (4, loops), (2, split_chain), (1, join_chain),
     (2, local_types), (2, remove_temp), (2, swap_cases),
 ]
@@ -376,6 +410,8 @@ class Function:
     def costs(self, variants):
         text = self.context + "\n"
         for i, v in enumerate(variants):
+            # static functions that nothing calls are removed by the compiler
+            v = re.sub(r"^\s*static\s+", "", v)
             text += re.sub(r"\b" + self.name + r"\b", f"{self.name}__{i}", v, count=1) + "\n"
         code, _, _ = match.compile_unit(self.work, text, True)
         return [cost(code[f"{self.name}__{i}"], self.orig) if f"{self.name}__{i}" in code else None
@@ -387,8 +423,38 @@ class Function:
             if os.path.exists(path):
                 os.remove(path)
 
+def minimize(f, original, body):
+    """undoes the changes that a match doesn't need"""
+    def merge(a, blocks):
+        lines, pos = [], 0
+        for i0, i1, new in blocks:
+            lines += a[pos:i0] + new
+            pos = i1
+        return "\n".join(lines + a[pos:])
+
+    a = [l.rstrip() for l in original.split("\n")]
+    b = [l.rstrip() for l in body.split("\n")]
+    key = lambda lines: [re.sub(r"\s+", "", l) for l in lines]
+    blocks = [(i0, i1, b[j0:j1]) for tag, i0, i1, j0, j1 in
+              difflib.SequenceMatcher(None, key(a), key(b), False).get_opcodes() if tag != "equal"]
+    if len(blocks) > 60 or f.costs([merge(a, blocks)])[0] != 0:
+        return body
+    while blocks:
+        # a bracket can be in another block, so try two at once too
+        tries = [[x for k, x in enumerate(blocks) if k != i] for i in range(len(blocks))]
+        tries += [[x for k, x in enumerate(blocks) if k not in (i, i + d)] for d in (1, 2, 3) for i in range(len(blocks) - d)]
+        good = []
+        for i in range(0, len(tries), 24):
+            good += [t for t, c in zip(tries[i:i + 24], f.costs([merge(a, t) for t in tries[i:i + 24]])) if c == 0]
+        if not good:
+            break
+        blocks = min(good, key=len)
+    return merge(a, blocks)
+
 def search(job):
-    unit, text, name, orig, seconds, seed = job
+    unit, text, name, orig, seconds, seed, *original = job
+    # the body before --start
+    original = clean(original[0]) if original else None
     rng = random.Random(seed)
     f = Function(unit, text, name, orig)
     try:
@@ -419,7 +485,10 @@ def search(job):
             pool += [(c, v) for c, v in zip(f.costs(batch), batch) if c is not None]
             pool.sort(key=lambda x: (x[0], len(x[1])))
             del pool[16:]
-        return name, start, pool[0][0], pool[0][1]
+        best = pool[0][1]
+        if not pool[0][0]:
+            best = minimize(f, original or f.body, best)
+        return name, start, pool[0][0], best
     finally:
         f.clean_up()
 
@@ -441,6 +510,7 @@ def main():
         text = match.prepare_ps2(text)
     else:
         text = match.strip_asm(text)
+    originals = {name: text[head:end] for name, _, end, head in match.split_functions(text)}
     for start in args.start:
         better = open(start).read()
         better = {name: better[head:end] for name, _, end, head in match.split_functions(better)}
@@ -452,7 +522,7 @@ def main():
     jobs = []
     for name, _, _, _ in match.split_functions(text):
         if name in targets and (not args.functions or name in args.functions):
-            jobs.append((unit, text, name, match.parse_target(targets[name][1]), args.seconds, args.seed))
+            jobs.append((unit, text, name, match.parse_target(targets[name][1]), args.seconds, args.seed, originals[name]))
     # leave some of the machine to the user
     with multiprocessing.Pool(max(1, min(len(jobs), (os.cpu_count() or 2) - 2))) as pool:
         for name, before, after, body in pool.imap(search, jobs):

@@ -1,101 +1,245 @@
-INLINE_ASM(_bhEne17_DmmyBrain, 0x4, "asm/nonmatching/./en17/_bhEne17_DmmyBrain.src");
+#include "main.h"
+#include "effect.h"
+#include "en17.h"
+#include "en17sub.h"
+#include "eneset.h"
+#include "hitchk.h"
+#include "subpl.h"
+#include "zonzon.h"
+#include "zonzon1.h"
 
-INLINE_ASM(_func_8C096008, 0x4, "asm/nonmatching/./en17/_func_8C096008.src");
+extern void (*bhEne17_Mode0[6])(BH_PWORK*);
+extern void (*bhEne17_MoveType[1])(BH_PWORK*);
+extern void (*bhEne17_MoveMode2[7])(BH_PWORK*);
+extern void (*bhEne17_DamageType[1])(BH_PWORK*);
+extern void (*bhEne17_DamageMode2[1])(BH_PWORK*);
 
-INLINE_ASM(_func_8C09600C, 0x4, "asm/nonmatching/./en17/_func_8C09600C.src");
+void bhEne17_DmmyBrain()
+{
+}
 
-INLINE_ASM(_func_8C096010, 0x4, "asm/nonmatching/./en17/_func_8C096010.src");
+void func_8C096008()
+{
 
-INLINE_ASM(_func_8C096014, 0x4, "asm/nonmatching/./en17/_func_8C096014.src");
+}
+
+void func_8C09600C()
+{
+
+}
+
+void func_8C096010()
+{
+
+}
+
+void func_8C096014()
+{
+
+}
 
 INLINE_ASM(_bhEne17, 0x12c, "asm/nonmatching/./en17/_bhEne17.src");
 
-// MERGE_LIST([["h'C18B3333", '_lbl_8C0961A0'], ['_njCalcPoint', '_lbl_8C0961A4'], ['_bhEne17_CameraControl', '_lbl_8C096198'], ['_lbl_8C0D97D4', '_lbl_8C0961A8'], ["h'04200100", 256], ["h'DFFFFFFF", '_lbl_8C0961AC'], ["h'02F002E8", 744], ["h'02E80420", 1056], ["h'02D802F0", 752], ['_bhEne17_SetLight', '_lbl_8C0961B0'], ['_bhEne17_PlyDG01', '_lbl_8C096194'], ["h'01002309", '_lbl_8C0961B4'], ['_bhEne17_SePlay', '_lbl_8C0961B8'], ["h'20000000", '_lbl_8C09619C']]);
 INLINE_ASM(_bhEne17_EneToPlyDist, 0x80, "asm/nonmatching/./en17/_bhEne17_EneToPlyDist.src");
 
-INLINE_ASM(_bhEne17_MainLoop, 0x1e, "asm/nonmatching/./en17/_bhEne17_MainLoop.src");
+void bhEne17_MainLoop(BH_PWORK* epw) 
+{
+    bhEne17_DmgChk(epw);
+    bhEne17_Mode0[epw->mode0](epw);
+    bhEne17_SetMtn(epw);
+}
 
-INLINE_ASM(_func_8C0961E2, 0x11c, "asm/nonmatching/./en17/_func_8C0961E2.src");
+MERGE_POOL(_bhEne17_MainLoop);
 
-// MERGE_LIST([["h'056403E4", 996], ["h'00800564", 1380], ["h'041C0080", 128], ['_lbl_8C155B44', '_lbl_8C096374']]);
+INLINE_ASM(_bhEne17_DmgChk, 0x11c, "asm/nonmatching/./en17/_bhEne17_DmgChk.src", int bhEne17_DmgChk(BH_PWORK* epw));
+
 INLINE_ASM(_bhEne17_DamageAdd, 0x118, "asm/nonmatching/./en17/_bhEne17_DamageAdd.src");
 
-// MERGE_LIST([["h'02E802D8", 728], ["h'052002E8", 744], ["h'00000520", 1312], ['_bhEne_SetDFireEffect', '_lbl_8C096450'], ['_lbl_8C0B5B84', '_lbl_8C096454']]);
-INLINE_ASM(_func_8C096416, 0x372, "asm/nonmatching/./en17/_func_8C096416.src");
+INLINE_ASM(_bhEne17_SetMtn, 0x372, "asm/nonmatching/./en17/_bhEne17_SetMtn.src", int bhEne17_SetMtn(BH_PWORK* epw));
 
 INLINE_ASM(_func_8C096788, 0x1b8, "asm/nonmatching/./en17/_func_8C096788.src");
 
-// MERGE_LIST([["h'02E80368", 872], ['_bhEne17_SePlay', '_lbl_8C096974']]);
 INLINE_ASM(_func_8C096940, 0x88, "asm/nonmatching/./en17/_func_8C096940.src");
 
-// MERGE_LIST([['_bhCheckWall', '_lbl_8C096A9C'], ['_bhCheckWallType', '_lbl_8C096A94'], ['_bhCheckDansa', '_lbl_8C096A98'], ["h'016802E8", 744]]);
-INLINE_ASM(_bhEne17_CalcEnemy, 0xe4, "asm/nonmatching/./en17/_bhEne17_CalcEnemy.src");
+void bhEne17_CalcEnemy(BH_PWORK* epw) 
+{
+    O_WORK* owk;
+
+    bhCalcModel(epw);
+    owk = &epw->mlwP->owP[5];
+    epw->cah = epw->ah = owk->mtx[13] - epw->py;
+    owk = &epw->mlwP->owP[5];
+
+    epw->watr.c1.x = owk->mtx[12];
+    epw->watr.c1.y = owk->mtx[13] - 5.0f;
+    epw->watr.c1.z = owk->mtx[14];
+
+    owk = &epw->mlwP->owP[16];
+    epw->watr.c2.x = owk->mtx[12];
+    epw->watr.c2.y = owk->mtx[13];
+    epw->watr.c2.z = owk->mtx[14];
+
+    owk = &epw->mlwP->owP[21];
+    epw->watr.c2.x = (epw->watr.c2.x + owk->mtx[12]) / 2.0f;
+    epw->watr.c2.y = (epw->watr.c2.y + owk->mtx[13]) / 2.0f;
+    epw->watr.c2.z = (epw->watr.c2.z + owk->mtx[14]) / 2.0f;
+    epw->watr.r = 4.0f;
+}
+
+MERGE_POOL(_bhEne17_CalcEnemy);
 
 INLINE_ASM(_bhEne17_Init, 0x1d2, "asm/nonmatching/./en17/_bhEne17_Init.src");
 
-// MERGE_LIST([["h'080002E8", 744], ["h'03500800", 2048], ["h'03580350", 848], ["h'00D80358", 856], ["h'034400D8", 216], ["h'00DC0344", 836], ["h'034800DC", 220], ["h'040C0348", 840], ["h'0388040C", 1036], ["h'00880388", 904], ["h'40A00000", '_lbl_8C096D2C'], ['_lbl_8C155B3C', '_lbl_8C096D30'], ['_bhSetShadow', '_lbl_8C096D34'], ['_lbl_8C155FB4', '_lbl_8C096D38'], ['_bhEne17_InitType', '_lbl_8C096D3C'], ['_bhSetMotion', '_lbl_8C096D40']]);
-INLINE_ASM(_bhEne17_InitType00, 0x4, "asm/nonmatching/./en17/_bhEne17_InitType00.src");
+void bhEne17_InitType00()
+{
+}
 
-INLINE_ASM(_bhEne17_SetLinkWork, 0x80, "asm/nonmatching/./en17/_bhEne17_SetLinkWork.src");
+MERGE_POOL(_bhEne17_InitType00);
 
-// MERGE_LIST([["h'02E002E4", 740], ["h'015802E0", 736], ['_npSetMemoryL', '_lbl_8C096D44'], ["h'02D80158", 344], ["h'035C02D8", 728], ["h'000080A1", '_lbl_8C096D48'], ["h'0000035C", 860], ['_rom', '_lbl_8C096D4C'], ['_bhSetEnemy', '_lbl_8C096D50'], ['__quick_evn_mvn', '_lbl_8C096D54'], ["h'02E40088", 136]]);
-INLINE_ASM(_bhEne17_Move, 0x5a, "asm/nonmatching/./en17/_bhEne17_Move.src");
+BH_PWORK* bhEne17_SetLinkWork(BH_PWORK* epw, int lnk_obj, int mdl_no, int id) 
+{
+    BH_PWORK* epp;
+    ETTY_WORK  lnk_tbl;
 
-INLINE_ASM(_bhEne17_Damage, 0x8, "asm/nonmatching/./en17/_bhEne17_Damage.src");
+    npSetMemoryL((unsigned int*)&lnk_tbl, 9, 0);
+    lnk_tbl.flg = 0x80A1;
+    lnk_tbl.id  = (unsigned short)id;
 
-// MERGE_LIST([['_bhEne17_DamageType', '_lbl_8C096E88']]);
-INLINE_ASM(_bhEne17_Nage, 0x4, "asm/nonmatching/./en17/_bhEne17_Nage.src");
+    epp = bhSetEnemy(&lnk_tbl, rom->ene_n);
 
-INLINE_ASM(_bhEne17_Die, 0x4, "asm/nonmatching/./en17/_bhEne17_Die.src");
+    epp->lkwkp = (unsigned char*)epw;
+    epp->lkono = lnk_obj;
+    epp->lox = 0.0f;
+    epp->loy = 0.0f;
+    epp->loz = 0.0f;
 
-INLINE_ASM(_bhEne17_Brain, 0x80, "asm/nonmatching/./en17/_bhEne17_Brain.src");
+    epp->mdl[0] = epw->mdl[mdl_no];
+    epp->mlwP   = &epp->mdl[0];
 
-// MERGE_LIST([["h'040000FF", 255], ['_plp', '_lbl_8C096E8C'], ['_bhCheckRoute', '_lbl_8C096E90'], ['_bhEne17_BrainMode2', '_lbl_8C096E94'], ["h'00FF02E8", 744]]);
+    epp->mnwP = epw->mnwP;
+
+    return epp;
+}
+
+MERGE_POOL(_bhEne17_SetLinkWork);
+
+void bhEne17_Move(BH_PWORK* epw) 
+{
+    bhEne17_MoveType[0](epw);
+}
+
+MERGE_POOL(_bhEne17_Move);
+
+void bhEne17_Damage(BH_PWORK* epw) 
+{
+    bhEne17_DamageType[0](epw);
+}
+
+MERGE_POOL(_bhEne17_Damage);
+
+void bhEne17_Nage()
+{
+}
+
+MERGE_POOL(_bhEne17_Nage);
+
+void bhEne17_Die()
+{
+}
+
+MERGE_POOL(_bhEne17_Die);
+
+INLINE_ASM(_bhEne17_Brain, 0x80, "asm/nonmatching/./en17/_bhEne17_Brain.src", void bhEne17_Brain(BH_PWORK* epw));
+
 INLINE_ASM(_bhEne17_Brain00, 0xb8, "asm/nonmatching/./en17/_bhEne17_Brain00.src");
 
-INLINE_ASM(_bhEne17_MVType00, 0x24, "asm/nonmatching/./en17/_bhEne17_MVType00.src");
+void bhEne17_MVType00(BH_PWORK* epw) 
+{
+    if (epw->mode1 == 1) {
+        bhEne17_Brain(epw);
+    }
+    bhEne17_MoveMode2[epw->mode2](epw);
+}
 
-// MERGE_LIST([['_bhEne17_MoveMode2', '_lbl_8C096FC0']]);
+MERGE_POOL(_bhEne17_MVType00);
+
 INLINE_ASM(_bhEne17_MV00, 0x10c, "asm/nonmatching/./en17/_bhEne17_MV00.src");
 
 INLINE_ASM(_bhEne17_MV01, 0x8e, "asm/nonmatching/./en17/_bhEne17_MV01.src");
 
-// MERGE_LIST([["h'020003D4", 980], ['_ikou3', '_lbl_8C0970A0'], ["h'02E80200", 512], ["h'200002E8", 744], ["h'00002000", 8192], ["h'001E0000", '_lbl_8C097088'], ['_bhEne_ChgMtn', '_lbl_8C09708C'], ["h'00040000", '_lbl_8C097090'], ['_ikou', '_lbl_8C097094'], ['_plp', '_lbl_8C097098'], ["h'41B00000", '_lbl_8C09709C']]);
 INLINE_ASM(_bhEne17_MV02, 0xca, "asm/nonmatching/./en17/_bhEne17_MV02.src");
 
-// MERGE_LIST([["h'036C02D8", 728], ["h'00B0036C", 876], ["h'008800B0", 176], ["h'00000088", 136], ["h'00BC0000", '_lbl_8C097168'], ['_bhEne_ChgMtn', '_lbl_8C09716C'], ["h'00040000", '_lbl_8C097170'], ['_plp', '_lbl_8C097174'], ["h'02000000", '_lbl_8C09717C'], ['_ikou', '_lbl_8C097178'], ["h'02E80380", 896], ["h'03D402E8", 744], ["h'02D803D4", 980]]);
 INLINE_ASM(_bhEne17_MV03, 0x240, "asm/nonmatching/./en17/_bhEne17_MV03.src");
 
-// MERGE_LIST([["h'00A80090", 144], ["h'02E800A8", 168], ["h'041C02E8", 744], ["h'0094041C", 1052], ["h'00DC0094", 148], ["h'036C00DC", 220], ["h'0138036C", 876], ["h'00800138", 312], ["h'00000080", 128], ["h'42200000", '_lbl_8C097398'], ["h'C1A00000", '_lbl_8C09739C'], ['_plp', '_lbl_8C0973A0'], ["h'41C00000", '_lbl_8C0973A4']]);
 INLINE_ASM(_bhEne17_MV04, 0xd0, "asm/nonmatching/./en17/_bhEne17_MV04.src");
 
-// MERGE_LIST([["h'02E80080", 128], ["h'036C02E8", 744], ["h'5EDE036C", 876], ['_bhEne_ChgMtn', '_lbl_8C09746C'], ["h'00040000", '_lbl_8C097470'], ['_plp', '_lbl_8C097474']]);
 INLINE_ASM(_bhEne17_MV05, 0x1b8, "asm/nonmatching/./en17/_bhEne17_MV05.src");
 
 INLINE_ASM(_bhEne17_MV06, 0xce, "asm/nonmatching/./en17/_bhEne17_MV06.src");
 
-// MERGE_LIST([["h'02E80400", 1024], ["h'03D402E8", 744], ["h'FBFF03D4", 980], ["h'0088FBFF", 64511], ["h'03D80088", 136], ["h'5EDE03D8", 984], ['_bhEne_ChgMtn', '_lbl_8C09770C'], ["h'BFFFFFFF", '_lbl_8C097710'], ["h'41C00000", '_lbl_8C097714'], ['_plp', '_lbl_8C097718']]);
-INLINE_ASM(_bhEne17_DGType00, 0x12, "asm/nonmatching/./en17/_bhEne17_DGType00.src");
+void bhEne17_DGType00(BH_PWORK* epw)
+{
+    bhEne17_DamageMode2[epw->mode2](epw);
+}
 
-// MERGE_LIST([['_bhEne17_DamageMode2', '_lbl_8C09771C']]);
+MERGE_POOL(_bhEne17_DGType00);
+
 INLINE_ASM(_bhEne17_DG00, 0x22a, "asm/nonmatching/./en17/_bhEne17_DG00.src");
 
-// MERGE_LIST([["h'02E803E4", 996], ["h'036C02E8", 744]]);
 INLINE_ASM(_bhEne17_PlyDG00, 0x24e, "asm/nonmatching/./en17/_bhEne17_PlyDG00.src");
 
 INLINE_ASM(_bhEne17_PlyDG01, 0x2e2, "asm/nonmatching/./en17/_bhEne17_PlyDG01.src");
 
-// MERGE_LIST([['_sys', '_lbl_8C097E80'], ["h'0001B0B0", '_lbl_8C097E84'], ["h'FFFEFFFF", '_lbl_8C097E88'], ['_plp', '_lbl_8C097E8C'], ['_njUnitMatrix', '_lbl_8C097E90'], ['_njTranslate', '_lbl_8C097E94'], ['_njRotateXYZ', '_lbl_8C097E98'], ['_njCalcPoint', '_lbl_8C097E9C'], ["h'00000368", 872], ["h'FFDFFFFF", '_lbl_8C097E7C'], ["h'02D8036C", 876], ["h'008802D8", 728], ["h'03EC0088", 136], ["h'036003EC", 1004], ["h'03680360", 864]]);
 INLINE_ASM(_bhEne17_PlayerDGCheck, 0x2be, "asm/nonmatching/./en17/_bhEne17_PlayerDGCheck.src");
 
 INLINE_ASM(_func_8C0980EC, 0x1f2, "asm/nonmatching/./en17/_func_8C0980EC.src");
 
-// MERGE_LIST([["h'02D80088", 136], ["h'011802D8", 728], ["h'04B00118", 280], ["h'03C804B0", 1200], ["h'03CC03C8", 968], ["h'03D003CC", 972], ["h'03D403D0", 976], ["h'000003D4", 980], ["h'0001ED14", '_lbl_8C098318'], ['_bhSetEffectTb', '_lbl_8C09831C']]);
-INLINE_ASM(_bhEne17_SePlay, 0x52, "asm/nonmatching/./en17/_bhEne17_SePlay.src");
+void bhEne17_SePlay(BH_PWORK* epw, int no) 
+{
+    if (!(epw->flg & 0x10000)) {
+        RequestEnemySe(sys->enow, (NJS_POINT3*)&epw->px, no);
+    }
+}
+
+MERGE_POOL(_bhEne17_SePlay);
 
 INLINE_ASM(_bhEne17_CameraControl, 0xa4, "asm/nonmatching/./en17/_bhEne17_CameraControl.src");
 
-INLINE_ASM(_bhEne17_AfterimageAxEffect, 0x14c, "asm/nonmatching/./en17/_bhEne17_AfterimageAxEffect.src");
+void bhEne17_AfterimageAxEffect(BH_PWORK* epw, NJS_MATRIX* mtx, NJS_POINT3* ofs, unsigned int argb) 
+{
+    int eno;
+
+    njCalcPoint(mtx, ofs, (NJS_VECTOR*) &sys->ef.px);
+    sys->ef.id = 364;
+    sys->ef.type = 0;
+    sys->ef.flg = 1;
+    sys->ef.sx = 1.0f;
+    sys->ef.sy = 1.0f;
+    sys->ef.sz = 1.0f;
+    sys->ef.ax = 0;
+    sys->ef.ay = 0;
+    sys->ef.mdlver = 1;
+
+    eno = bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+
+    if (eno == -1) {
+        if (eno >= 512) {
+            return;
+        }
+    }
+
+    eff[eno].stflg |= 0x20;
+    eff[eno].tex_id = 0;
+    eff[eno].mlwP = &epw->mdl[5];
+    eff[eno].txp[0] = eff[eno].mlwP->texP;
+    eff[eno].ax = NJM_RAD_ANG(atan2f(mtx[0][6], mtx[0][10]));
+    eff[eno].ay = NJM_RAD_ANG(asinf(-mtx[0][2]));
+    eff[eno].az = NJM_RAD_ANG(atan2f(mtx[0][1], mtx[0][0]));
+    eff[eno].flr_no = 1;
+    eff[eno].tv[0].col = argb;
+}
+
+MERGE_POOL(_bhEne17_AfterimageAxEffect);
 
 INLINE_ASM(_bhEne17_SetSmokeEffect, 0x1e0, "asm/nonmatching/./en17/_bhEne17_SetSmokeEffect.src");
 
@@ -104,4 +248,3 @@ INLINE_ASM(_bhEne17_SetSmokeEffect2, 0x184, "asm/nonmatching/./en17/_bhEne17_Set
 INLINE_ASM(_bhEne17_SetSmokeEffect3, 0x174, "asm/nonmatching/./en17/_bhEne17_SetSmokeEffect3.src");
 
 INLINE_ASM(_bhEne17_SetLight, 0x7c, "asm/nonmatching/./en17/_bhEne17_SetLight.src");
-

@@ -1,12 +1,60 @@
+#include "main.h"
+#include "MdlPut.h"
+#include "effect.h"
+#include "effsub3.h"
+#include "hitchk.h"
+#include "njplus.h"
+#include "player.h"
+#include "pwksub.h"
+#include "sdfunc.h"
+#include "sub1.h"
+#include "weapon.h"
+
+extern const int WpnAngTab[21][3];
+
 INLINE_ASM(_bhSetWeapon, 0x170, "asm/nonmatching/./weapon/_bhSetWeapon.src");
 
-INLINE_ASM(_bhObjWpn, 0x5e, "asm/nonmatching/./weapon/_bhObjWpn.src");
+void bhObjWpn(BH_PWORK* op) // should be O_WRK?
+{
+    if (op->lkono == 9) 
+    {
+        if ((plp->mode1 == 0) || (plp->mode0 == 7)) 
+        {
+            op->ax = WpnAngTab[op->type][0];
+            op->ay = WpnAngTab[op->type][1];
+            op->az = WpnAngTab[op->type][2];
+        }
+        else
+        {
+            op->ax = 0;
+            op->ay = 0;
+            op->az = 0;
+        }
+    }
+}
 
-// MERGE_LIST([['_plp', '_lbl_8C0FEEB8'], ["h'02D802E0", 736], ['_lbl_8C13B524', '_lbl_8C0FEEBC']]);
+MERGE_POOL(_bhObjWpn);
+
 INLINE_ASM(_bhActionWeapon, 0x304, "asm/nonmatching/./weapon/_bhActionWeapon.src");
 
-// MERGE_LIST([["h'40000AAA", 2730], ["h'02D84000", 16384], ["h'009002D8", 728], ["h'11C70090", 144], ["h'080011C7", 4551], ['_njSin', '_lbl_8C0FF15C'], ['_bhCalcModel', '_lbl_8C0FF160'], ["h'0001ED20", '_lbl_8C0FF164'], ['_njCalcPoint', '_lbl_8C0FF168'], ["h'0001ED18", '_lbl_8C0FF16C'], ["h'04100001", '_lbl_8C0FF170'], ["h'0001ED14", '_lbl_8C0FF174'], ['_bhSetEffectTb', '_lbl_8C0FF178'], ["h'FF7FFFFF", '_lbl_8C0FF17C']]);
-INLINE_ASM(_bhCheckBullet, 0x6a, "asm/nonmatching/./weapon/_bhCheckBullet.src");
+short bhCheckBullet() 
+{
+    short iw; 
+    short bn;
+
+    iw = swork.pip[0];
+
+    bn = swork.pip[iw];
+
+    if ((((swork.pip[iw] >> 16) & 0x800)) || ((plp->at_flg & 0x40000000))) 
+    {
+        bn = -1;
+    }
+
+    return bn;
+}
+
+MERGE_POOL(_bhCheckBullet);
 
 INLINE_ASM(_bhCountBullet, 0x90, "asm/nonmatching/./weapon/_bhCountBullet.src");
 
@@ -14,22 +62,91 @@ INLINE_ASM(_bhCheckGunAtari, 0xf62, "asm/nonmatching/./weapon/_bhCheckGunAtari.s
 
 INLINE_ASM(_bhCheckKnifeAtari, 0x460, "asm/nonmatching/./weapon/_bhCheckKnifeAtari.src");
 
-// MERGE_LIST([["h'052002D8", 728], ["h'04200520", 1312], ["h'05640420", 1056], ["h'05780564", 1380], ["h'00000578", 1400], ['_njScalor', '_lbl_8C100640'], ['_EneDamNear', '_lbl_8C100644'], ["h'0001B130", '_lbl_8C100648']]);
 INLINE_ASM(_bhCheckFlyAtari, 0x32c, "asm/nonmatching/./weapon/_bhCheckFlyAtari.src");
 
-// MERGE_LIST([["h'05640420", 1056], ["h'05780564", 1380], ["h'00880578", 1400], ['_EneDamMid', '_lbl_8C100A18'], ['_sys', '_lbl_8C100A1C'], ["h'0001B130", '_lbl_8C100A20']]);
 INLINE_ASM(_bhSetBowDamage, 0x20a, "asm/nonmatching/./weapon/_bhSetBowDamage.src");
 
 INLINE_ASM(_bhCheckBombAtari, 0x578, "asm/nonmatching/./weapon/_bhCheckBombAtari.src");
 
 INLINE_ASM(_bhCheckCapCol2Capsule, 0x288, "asm/nonmatching/./weapon/_bhCheckCapCol2Capsule.src");
 
-INLINE_ASM(_bhSetGunSplash, 0x27c, "asm/nonmatching/./weapon/_bhSetGunSplash.src");
+void bhSetGunSplash(GA_WORK* gap, NJS_POINT3* pos, int wattr)
+{
+    NJS_VECTOR vec; 
+
+    vec.x = -gap->vx;
+    vec.y = -gap->vy;
+    vec.z = -gap->vz;
+
+    njUnitVector(&vec);
+
+    sys->ef.id  = 11;
+    sys->ef.flg = 1;
+
+    sys->ef.mdlver = 1;
+
+    sys->ef.type = wattr;
+
+    sys->ef.px = pos->x;
+    sys->ef.py = pos->y;
+    sys->ef.pz = pos->z;
+
+    sys->ef.ax = 0;
+
+    switch (wattr)
+    {
+    case 0:
+    case 3:
+        sys->ef.type = 5;
+
+        sys->ef.flr_no = 0;
+
+        sys->ef.sx = 0.75f * WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sy = 0.75f * WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sz = 0.75f * WpnTab[gap->wpn_no].ef_scale;
+
+        sys->ef.ay = gap->ay + 32768;
+        bhSetEffectTb(&sys->ef, &vec, NULL, 0);
+        break;
+    case 1:
+    case 2:
+        sys->ef.flr_no = 1;
+
+        sys->ef.sx = WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sy = WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sz = WpnTab[gap->wpn_no].ef_scale;
+
+        sys->ef.ay = gap->ay + 16384;
+        bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+
+        sys->ef.ay = gap->ay - 16384;
+        bhSetEffectTb(&sys->ef, &vec, NULL, 1);
+        break;
+    case 4:
+    case 5:
+        sys->ef.id = 10;
+
+        sys->ef.flg  = 0x100001;
+        sys->ef.type = 1;
+
+        sys->ef.px += 2.0f * vec.x;
+        sys->ef.py -= 2.0f;
+        sys->ef.pz += 2.0f * vec.z;
+
+        sys->ef.sx = WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sy = WpnTab[gap->wpn_no].ef_scale;
+        sys->ef.sz = WpnTab[gap->wpn_no].ef_scale;
+
+        sys->ef.ay = 0;
+        bhSetEffectTb(&sys->ef, NULL, NULL, 0);
+        break;
+    }
+}
+
+MERGE_POOL(_bhSetGunSplash);
 
 INLINE_ASM(_bhSetExplosion, 0x2cc, "asm/nonmatching/./weapon/_bhSetExplosion.src");
 
-// MERGE_LIST([["h'C0000000", '_lbl_8C101A14'], ["h'0001ED18", '_lbl_8C101A18'], ["h'0001ED2C", '_lbl_8C101A1C'], ["h'0001ED38", '_lbl_8C101A20'], ["h'4BB40000", '_lbl_8C101A24'], ["h'0001ED3A", '_lbl_8C101A28'], ["h'4AA00000", '_lbl_8C101A2C'], ['_njUnitMatrix', '_lbl_8C101A30'], ['_njRotateXYZ', '_lbl_8C101A34'], ['_njCalcVector', '_lbl_8C101A38'], ["h'0001ED14", '_lbl_8C101A3C'], ['_bhSetEffectTb', '_lbl_8C101A40']]);
 INLINE_ASM(_bhSetExplosionEffect, 0x214, "asm/nonmatching/./weapon/_bhSetExplosionEffect.src");
 
 INLINE_ASM(_bhSetExplosionEffectEx, 0xbc, "asm/nonmatching/./weapon/_bhSetExplosionEffectEx.src");
-

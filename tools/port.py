@@ -37,8 +37,18 @@ def build_error():
     m = re.search(r"(build[\\/]src[\\/]\w+\.src)\((\d+)\) : \d+ \(E\) (.*)", output)
     if m:
         lines = open(os.path.join(ROOT, m[1].replace("\\", "/")), errors="replace").read().split("\n")
-        return f"{m[3].strip().lower()}: {lines[int(m[2]) - 1].strip()}"
-    m = re.search(r"build/src/.*doesn't match the original, (.*)", output) or re.search(r".*\([EF]\).*", output)
+        label = next((l.split(":")[0] for l in reversed(lines[:int(m[2])]) if re.match(r"_(?!lbl_)\w+:", l)), "")
+        return f"{m[3].strip().lower()}: {lines[int(m[2]) - 1].strip()} (in {label[1:]})"
+    m = re.search(r"build[\\/]src[\\/](\w+\.c)\((\d+)\) : \d+ \([EF]\) (.*)", output)
+    if m:
+        text = open(os.path.join(ROOT, "build/src", m[1]), errors="replace").read()
+        start = sum(len(l) for l in text.splitlines(True)[:int(m[2])])
+        name = next((n for n, _, e, h in match.split_functions(text) if h <= start <= e + 1), "")
+        return f"{m[3].strip()} (in {name})"
+    m = re.search(r"build/src/.*: (_\w+) doesn't match the original, (.*)", output)
+    if m:
+        return f"{m[2].strip()} (in {m[1][1:]})"
+    m = re.search(r".*\([EF]\).*", output)
     if m:
         return m[m.lastindex or 0].strip()
     try:
@@ -48,7 +58,13 @@ def build_error():
     different = [i for i, (x, y) in enumerate(zip(built, match.rom)) if x != y]
     if not different and len(built) == len(match.rom):
         return output[-300:]
-    return f"{len(different)} bytes are different, the first at 0x{(different or [0])[0] + KEY:08X}"
+    first = (different or [0])[0] + KEY
+    text = f"{len(different)} bytes are different, the first at 0x{first:08X}"
+    if len(built) == len(match.rom):
+        # nothing moved, so this is the function
+        addresses = sorted(match.names)
+        text += f" (in {match.names[addresses[bisect.bisect_right(addresses, first) - 1]]})"
+    return text
 
 # ---------------------------------------------------------------- C code
 
@@ -69,8 +85,19 @@ def end_of_statement(text, i):
 
 TABLE = re.compile(r"(?m)^([ \t]*)(static\s+)?((?:const |unsigned |signed |struct )*\w+[\s\*]+)(\w+)((?:\s*\[[^\]]*\])*)\s*=(?!=)")
 
+VARIABLE = re.compile(r"(?m)^([ \t]*)(static\s+)?((?:const |unsigned |signed |volatile )*\w+[ \t\*]+)(\w+)((?:[ \t]*\[[^\]]*\])*)[ \t]*;")
+
+# tables of functions: int (*name[4])() = {
+JUMPS = re.compile(r"(?m)^(?:static\s+)?([\w \t\*]+\(\s*\*\s*(\w+)\s*\[[^\]]*\]\s*\)\s*\([^)]*\))\s*(?:=(?!=)|;)")
+
 def externs(text, functions, known):
     """tables with values become externs. returns the text without them and the declarations"""
+    jumps = []
+    for m in reversed(list(JUMPS.finditer(text))):
+        end = m.end() if m[0].endswith(";") else end_of_statement(text, m.end())
+        text = text[:m.start()] + text[end:]
+        jumps.append((m[2], "extern " + re.sub(r"\s+", " ", m[1]).strip() + ";"))
+    functions = match.split_functions(text)
     spans = [(h, e, name) for name, _, e, h in functions]
     tables = []
     for m in TABLE.finditer(text):
@@ -80,6 +107,18 @@ def externs(text, functions, known):
         if m[3].split()[0] in ("return", "else", "case", "goto", "typedef"):
             continue
         tables.append((m, owner, end_of_statement(text, m.end())))
+    # variables without values. not the ones in comments and structs
+    hidden = [(m.start(), m.end()) for m in re.finditer(r"/\*.*?\*/", text, re.S)]
+    for m in re.finditer(r"(?m)^\s*(?:typedef|struct|union|enum)\b[^;{]*\{", text):
+        hidden.append((m.start(), end_of_statement(text, m.start())))
+    for m in VARIABLE.finditer(text):
+        owner = next((name for h, e, name in spans if h <= m.start() < e), None)
+        if owner and not m[2] or any(a <= m.start(4) < b for a, b in hidden):
+            continue
+        if m[3].split()[0] in ("return", "else", "case", "goto", "typedef", "extern", "break", "continue", "struct"):
+            continue
+        tables.append((m, owner, m.end()))
+    tables.sort(key=lambda t: t[0].start())
     count = collections.Counter(m[4] for m, _, _ in tables)
     declarations = []
     for m, owner, end in reversed(tables):
@@ -92,7 +131,7 @@ def externs(text, functions, known):
             after = re.sub(r"\b" + name + r"\b", new, after[:stop]) + after[stop:]
         text = text[:m.start()] + after
         declarations.append((new, f"extern {re.sub(chr(92) + 's+', ' ', m[3]).strip()} {new}{size};"))
-    return text, declarations[::-1]
+    return text, declarations[::-1] + jumps[::-1]
 
 def tidy(body):
     body = re.sub(r"(?m)^[ \t]+$", "", body.replace("\r", ""))
@@ -167,8 +206,9 @@ class Layout:
         for m in re.finditer(r'(?m)^INLINE_ASM\((\w+), (0x\w+), "(.*?)"', text):
             self.functions.append((m[1], match.label_address(m[1])))
         for name, _, _, _ in match.split_functions(re.sub(r"(?m)^\s*(INLINE_ASM|MERGE_).*$", "", text)):
-            if name in match.symbols:
-                self.functions.append(("_" + name, match.symbols[name]))
+            address = match.symbols.get(name) or (int(name[5:], 16) if re.match(r"func_[0-9A-F]{8}$", name) else None)
+            if address:
+                self.functions.append(("_" + name, address))
         self.functions.sort(key=lambda f: f[1])
         self.starts = [a for _, a in self.functions]
         self.asm = {m[1]: m[0] for m in re.finditer(r"(?m)^INLINE_ASM\((\w+),.*$", text)}
@@ -196,7 +236,7 @@ class Layout:
     def owner(self, address):
         return bisect.bisect_right(self.starts, address) - 1
 
-def choose(layout, wanted):
+def choose(layout, wanted, constants=()):
     """which functions need a MERGE_POOL. when everything that shares literals is C the compiler does it right"""
     groups = []
     users = collections.defaultdict(set)  # function that has the literals -> functions that use them
@@ -207,14 +247,15 @@ def choose(layout, wanted):
         groups.append(set(range(min(using), owner + 1)))
     # without the MERGE_POOL the compiler can put the literals behind the asm functions that follow
     last = len(layout.functions) - 1
-    marked = {i for i in wanted if layout.outside_labels[i] or i < last and i + 1 not in wanted and layout.pools[i]}
+    marked = {i for i in wanted if layout.outside_labels[i] or i in constants or i < last and i + 1 not in wanted and layout.pools[i]}
     while True:
         new = {i for g in groups if not g <= wanted or g & marked for i in g & wanted} - marked
         # a file can't have both, the compiler collects the literals of several functions
         if marked:
             new |= {i for i in wanted if layout.pools[i]} - marked
         if not new:
-            return {i: i in marked for i in wanted}
+            # empty functions don't have a label in the asm
+            return {i: i in marked and layout.functions[i][0] + ":" in layout.code[i] for i in wanted}
         marked |= new
 
 # ---------------------------------------------------------------- main
@@ -250,7 +291,7 @@ class Unit:
         self.head, self.rest = self.text[:first], self.text[first:]
         self.full = self.head + "\n" + declarations + "\n" + self.rest
         self.code, self.failed, _ = match.compile_unit("port_" + unit, self.full, True)
-        self.matching, self.learned = {}, {}
+        self.matching, self.learned, self.constants = {}, {}, set()
         self.bodies = {n: self.full[h:e] for n, s, e, h in match.split_functions(self.full)}
         self.declarations = {n: tidy(re.sub(r"\s+", " ", re.sub(r"//.*", "", self.full[h:s])))
                              for n, s, e, h in match.split_functions(self.full)}
@@ -266,12 +307,18 @@ class Unit:
                 continue
             target = match.parse_target(f"asm/nonmatching/{unit}/{label}.src")
             score, learned = match.compare(self.code[name], target)
-            if score == 1.0 and '"' not in re.sub(r"//.*", "", self.bodies[name]):
+            # strings and arrays come from the original too, they aren't split yet
+            if any(ins.ref and ins.ref[0] == "const" for ins in self.code[name]):
+                self.constants.add(i)
+            if score != 1.0 and match.same_but_scratch(self.code[name], target):
+                learned = match.same_but_scratch(self.code[name], target)[1]
+                score = 1.0  # maybe, the build has to tell
+            if score == 1.0:
                 self.matching[i] = learned
 
     def write(self, wanted, names):
         """names: {name: address} for what isn't in the symbols"""
-        chosen = choose(self.layout, set(wanted))
+        chosen = choose(self.layout, set(wanted), self.constants)
         near = set().union(*(self.layout.near_calls(i) for i in chosen)) if chosen else set()
         used = "\n".join(self.bodies[self.layout.functions[i][0][1:]] for i in chosen)
         head = []
@@ -329,6 +376,13 @@ def port(unit):
             return
         if works(good | set(candidates)):
             good |= set(candidates)
+            return
+        # most errors say which function it is
+        culprit = re.search(r"\(in (\w+)\)$", error)
+        culprit = [i for i in candidates if culprit and unit.layout.functions[i][0][1:] == culprit[1]]
+        if culprit:
+            print(f"    {unit.layout.functions[culprit[0]][0][1:]} matches, but the build doesn't with it: {error}", flush=True)
+            add([i for i in candidates if i != culprit[0]])
         elif len(candidates) > 1:
             half = len(candidates) // 2
             add(candidates[:half])
@@ -367,6 +421,20 @@ def main():
         path = os.path.join(args.ps2, "src/ps2/veronica/prog", unit + ".c")
         text = match.prepare_ps2(open(path, errors="replace", newline="").read())
         units.append(Unit(unit, text, better))
+    # tables of different files with the same name
+    places = collections.defaultdict(set)
+    for unit in units:
+        for learned in unit.matching.values():
+            for name, address in learned.items():
+                places[name].add(address)
+    for unit in units:
+        for name, addresses in places.items():
+            if len(addresses) > 1 and any(name in learned for learned in unit.matching.values()):
+                new = f"{name}_{unit.unit}"
+                pattern = r"\b" + name + r"\b"
+                unit.bodies = {n: re.sub(pattern, new, b) for n, b in unit.bodies.items()}
+                unit.tables = [(re.sub(pattern, new, n), re.sub(pattern, new, d)) for n, d in unit.tables]
+                unit.matching = {i: {new if n == name else n: a for n, a in l.items()} for i, l in unit.matching.items()}
     # new names first, everything has to be split again for them
     new, conflicts = {}, set()
     for unit in units:
@@ -387,6 +455,9 @@ def main():
             run("make", "setup")
             sys.exit("the build doesn't work with the new names:\n" + result.stdout[-600:] + result.stderr[-600:])
         os.remove(SYMBOLS + ".bak")
+        for address, name in new.items():
+            match.symbols.pop(match.names.get(address), None)
+            match.names[address], match.symbols[name] = name, address
     for unit in units:
         # only what has a name everywhere
         known = set(match.symbols) | set(new.values())
@@ -394,7 +465,7 @@ def main():
         # the asm files have the new names now
         unit.layout = Layout(unit.unit)
         done = port(unit)
-        print(f"{unit.unit}.c: {done} of {len(unit.layout.functions)} functions in C")
+        print(f"{unit.unit}.c: {done} of {len(unit.layout.functions)} functions in C", flush=True)
 
 if __name__ == "__main__":
     main()

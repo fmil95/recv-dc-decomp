@@ -1,53 +1,141 @@
+#include "main.h"
+#include "binfunc.h"
+#include "dread.h"
+#include "fileview.h"
+#include "item.h"
+#include "itemview.h"
+#include "message.h"
+#include "njplus.h"
+#include "sub1.h"
+
+extern unsigned char flg[3];
+
 INLINE_ASM(_DrawSubItem, 0x78c, "asm/nonmatching/./itemview/_DrawSubItem.src");
 
-INLINE_ASM(_Model_Read_Start, 0xb8, "asm/nonmatching/./itemview/_Model_Read_Start.src");
+void Model_Read_Start()
+{
+    SITEM* si;
+
+    si = &sitem;
+
+    if ((si->mw.flg & 0x1))
+    {
+        sys->sb_rdp = si->keep;
+        sys->sb_rdid = si->mw.rdid;
+
+        sys->sb_ppp = NULL;
+
+        *(int*)&sys->mn_mode0 = 6;
+
+        si->mw.flg &= ~0x1;
+
+        si->mw.flg |= 0x2;
+    }
+
+    if ((sys->sb_ppp != NULL) && ((si->mw.flg & 0x2))) 
+    {
+        si->mw.flg &= ~0x2;
+
+        si->mw.mdl_p = sys->sb_mlb;
+        si->mw.tex_p = sys->sb_ppp;
+
+        si->keep += sys->sb_rdsz;
+
+        swork.statusflg |= 0x400;
+    }
+}
+
+MERGE_POOL(_Model_Read_Start);
 
 INLINE_ASM(_Model_Read_Set, 0x1ac, "asm/nonmatching/./itemview/_Model_Read_Set.src");
 
-// MERGE_LIST([["h'00008000", '_lbl_8C114CC4'], ["h'00200000", '_lbl_8C114CC8'], ["h'FFFF7FFF", '_lbl_8C114CCC']]);
-INLINE_ASM(_CameraInit, 0x5a, "asm/nonmatching/./itemview/_CameraInit.src");
+void CameraInit()
+{
+    njUnitMatrix(&st_cam.cmat1);
+    njUnitMatrix(&st_cam.rotmat);
 
-// MERGE_LIST([['_lbl_8C327D6C', '_lbl_8C114CD0'], ['_njUnitMatrix', '_lbl_8C114CD4'], ["h'008800B0", 176], ["h'00980088", 136], ["h'41400000", '_lbl_8C114CDC'], ["h'41A00000", '_lbl_8C114CD8']]);
+    st_cam.dis = 20;
+
+    st_cam.pos_0.x = 0;
+    st_cam.pos_0.y = 0;
+    st_cam.pos_0.z = 12;
+
+    st_cam.pos_1.x = 0;
+    st_cam.pos_1.y = 0;
+    st_cam.pos_1.z = 0;
+
+    st_cam.ax = 0;
+    st_cam.ay = 0;
+    st_cam.az = 0;
+
+    st_cam.cax = 0;
+    st_cam.cay = 0;
+    st_cam.caz = 0;
+}
+
+MERGE_POOL(_CameraInit);
+
 INLINE_ASM(_CameraSet, 0xaa, "asm/nonmatching/./itemview/_CameraSet.src");
 
 INLINE_ASM(_ItemView, 0x8c2, "asm/nonmatching/./itemview/_ItemView.src");
 
-// MERGE_LIST([["h'40000094", 148], ["h'10004000", 16384], ["h'EFFF1000", 4096], ["h'FDFFEFFF", 61439], ["h'0000FDFF", 65023], ['_swork', '_lbl_8C11560C'], ['_lbl_8C13C3E0', '_lbl_8C115610'], ['_sys', '_lbl_8C115614'], ["h'000289C8", '_lbl_8C115618'], ['_lbl_8C13C9AF', '_lbl_8C11561C']]);
 INLINE_ASM(_func_8C1155BA, 0x22, "asm/nonmatching/./itemview/_func_8C1155BA.src");
 
 INLINE_ASM(_func_8C1155DC, 0xa0, "asm/nonmatching/./itemview/_func_8C1155DC.src");
 
-// MERGE_LIST([["h'00008000", '_lbl_8C115720'], ["h'BF428F5C", '_lbl_8C115724'], ["h'3D4CCCCD", '_lbl_8C115728'], ["h'02D805B0", 1456], ["h'008002D8", 728]]);
 INLINE_ASM(_func_8C11567C, 0x13c, "asm/nonmatching/./itemview/_func_8C11567C.src");
 
-// MERGE_LIST([["h'3D4CCCCD", '_lbl_8C11583C'], ["h'05B00081", 129], ["h'BF428F5C", '_lbl_8C115838']]);
 INLINE_ASM(_func_8C1157B8, 0x90, "asm/nonmatching/./itemview/_func_8C1157B8.src");
 
 INLINE_ASM(_func_8C115848, 0x96, "asm/nonmatching/./itemview/_func_8C115848.src");
 
-// MERGE_LIST([['_itemflg', '_lbl_8C1159E0'], ['_sitem', '_lbl_8C1159DC']]);
 INLINE_ASM(_ModelScaleSet, 0xac, "asm/nonmatching/./itemview/_ModelScaleSet.src");
 
-// MERGE_LIST([['_lbl_8C328198', '_lbl_8C1159E4'], ['_npGetWHDSize', '_lbl_8C1159E8'], ['_njScalor', '_lbl_8C1159EC'], ["h'3FC28F5C", '_lbl_8C1159F0'], ["h'3FEB851F", '_lbl_8C1159F4']]);
-INLINE_ASM(_func_8C11598A, 0x4, "asm/nonmatching/./itemview/_func_8C11598A.src");
+void func_8C11598A()
+{
+
+}
 
 INLINE_ASM(_func_8C11598E, 0xe, "asm/nonmatching/./itemview/_func_8C11598E.src");
 
-// MERGE_LIST([['_lbl_8C327DF4', '_lbl_8C1159F8'], ["h'3DCCCCCD", '_lbl_8C1159FC']]);
 INLINE_ASM(_func_8C11599C, 0xe, "asm/nonmatching/./itemview/_func_8C11599C.src");
 
-// MERGE_LIST([['_lbl_8C327DF4', '_lbl_8C1159F8'], ["h'3DCCCCCD", '_lbl_8C1159FC']]);
-INLINE_ASM(_FlagErase, 0x56, "asm/nonmatching/./itemview/_FlagErase.src");
+void FlagErase(NJS_CNK_OBJECT* op) 
+{
+    op->evalflags &= ~0x2;
+    op->evalflags &= ~0x1;
+
+    if (op->child != NULL) 
+    {
+        FlagErase(op->child);
+    }
+
+    if (op->sibling != NULL) 
+    {
+        FlagErase(op->sibling);
+    }
+}
+
+MERGE_POOL(_FlagErase);
 
 INLINE_ASM(_func_8C115A00, 0xa4, "asm/nonmatching/./itemview/_func_8C115A00.src");
 
-// MERGE_LIST([["h'0016000A", '_lbl_8C115B20'], ["h'71C7016C", 364], ["h'000C0005", '_lbl_8C115B08'], ['_njPrintD', '_lbl_8C115B0C'], ["h'000E0005", '_lbl_8C115B10'], ['_lbl_8C1A081C', '_lbl_8C115B14'], ["h'00160008", '_lbl_8C115B18'], ["h'00160009", '_lbl_8C115B1C']]);
 INLINE_ASM(_func_8C115AA4, 0x3c, "asm/nonmatching/./itemview/_func_8C115AA4.src");
 
 INLINE_ASM(_func_8C115AE0, 0x6, "asm/nonmatching/./itemview/_func_8C115AE0.src");
 
-// MERGE_LIST([["h'000071C7", 29127]]);
-INLINE_ASM(_FileSyu, 0x42, "asm/nonmatching/./itemview/_FileSyu.src");
+void FileSyu(NJS_CNK_OBJECT* op)
+{
+    op->ang[0] = 32768;
+    op->ang[1] = 32768;
+
+    op->sibling->ang[0] = 32768;
+    op->sibling->sibling->ang[0] = 32768;
+
+    op->sibling->ang[1] = 32768;
+    op->sibling->sibling->ang[1] = 32768;
+}
+
+MERGE_POOL(_FileSyu);
 
 INLINE_ASM(_func_8C115B28, 0x280, "asm/nonmatching/./itemview/_func_8C115B28.src");
-

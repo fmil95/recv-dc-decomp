@@ -1,182 +1,577 @@
-INLINE_ASM(_func_8C102214, 0x14, "asm/nonmatching/./sdc/_func_8C102214.src");
+#include "main.h"
+#include "sdc.h"
 
-// MERGE_LIST([['_sdMemBlkDestroy', '_lbl_8C1024A0'], ['_TransCompleteFlag', '_lbl_8C1024A4'], ['_SdMemBlk', '_lbl_8C10249C']]);
+extern SDS_INFO MidiInfo[8];
+extern SDMIDI MidiHandle[8];
+extern SDS_INFO SeInfo[20];
+extern SDSHOT SeHandle[20];
+extern char SdcMasterVolume;
+extern char SdcGdDaVolume;
+extern char SdcMidiDefaultVolume;
+extern char SdcSeDefaultVolume;
+extern unsigned int TransCompleteFlag;
+extern SDS_MEMBLK* SdMemBlk;
+extern unsigned int ExecFxFlag;
+extern unsigned int SddFirstFlag;
+extern int SdcSoundMode;
+
+INLINE_ASM(_TransWaitCallBackFunction, 0x14, "asm/nonmatching/./sdc/_TransWaitCallBackFunction.src");
+
 INLINE_ASM(_func_8C102228, 0x6, "asm/nonmatching/./sdc/_func_8C102228.src");
 
-// MERGE_LIST([['_TransCompleteFlag', '_lbl_8C1024A4']]);
 INLINE_ASM(_SetupSoundDriver, 0x5e, "asm/nonmatching/./sdc/_SetupSoundDriver.src");
 
-// MERGE_LIST([['_sdMemBlkDestroy', '_lbl_8C1024A0'], ['_lbl_8C102214', '_lbl_8C1024C0'], ['_TransCompleteFlag', '_lbl_8C1024A4'], ['_lbl_8C175120', '_lbl_8C1024C4'], ['_lbl_8C174F44', '_lbl_8C1024A8'], ['_sdMemBlkCreate', '_lbl_8C1024AC'], ['_TransCallBackFunc', '_lbl_8C1024B0'], ['_lbl_8C173A60', '_lbl_8C1024BC'], ['_sdMemBlkSetPrm', '_lbl_8C1024B4'], ['_lbl_8C174E00', '_lbl_8C1024B8'], ['_SdMemBlk', '_lbl_8C10249C']]);
 INLINE_ASM(_func_8C10228C, 0x12, "asm/nonmatching/./sdc/_func_8C10228C.src");
 
-// MERGE_LIST([['_lbl_8C173CD8', '_lbl_8C1024C8'], ['_lbl_8C174FF0', '_lbl_8C1024CC']]);
-INLINE_ASM(_SetMultiUnit, 0x3a, "asm/nonmatching/./sdc/_SetMultiUnit.src");
+void SetMultiUnit(void* pMulUni, unsigned int MulUniSize)
+{
+    sdMemBlkCreate(&SdMemBlk);
 
-// MERGE_LIST([['_sdMemBlkDestroy', '_lbl_8C1024A0'], ['_TransCompleteFlag', '_lbl_8C1024A4'], ['_sdMemBlkCreate', '_lbl_8C1024AC'], ['_lbl_8C173DF4', '_lbl_8C1024D0'], ['_sdMemBlkSetPrm', '_lbl_8C1024B4'], ['_SdMemBlk', '_lbl_8C10249C']]);
+    TransCompleteFlag = 1;
+
+    sdMemBlkSetPrm(SdMemBlk, pMulUni, MulUniSize, (SD_MEMBLK_CALLBACK_FUNC)-1, NULL);
+
+    sdMultiUnitDownload(SdMemBlk);
+
+    sdMemBlkDestroy(SdMemBlk);
+}
+
+MERGE_POOL(_SetMultiUnit);
+
 INLINE_ASM(_SetSoundData, 0x3c, "asm/nonmatching/./sdc/_SetSoundData.src");
 
-// MERGE_LIST([['_TransCompleteFlag', '_lbl_8C1024A4'], ['_sdMemBlkCreate', '_lbl_8C1024AC'], ['_TransCallBackFunc', '_lbl_8C1024B0'], ['_sdMemBlkSetPrm', '_lbl_8C1024B4'], ['_lbl_8C173D88', '_lbl_8C1024D4'], ['_SdMemBlk', '_lbl_8C10249C']]);
-INLINE_ASM(_SetSoundModeEx, 0x4c, "asm/nonmatching/./sdc/_SetSoundModeEx.src");
+void SetSoundModeEx(int Mode, int Flag)
+{
+    if (Mode == 0)
+    {
+        sdSndSetPanMode(SDE_PAN_MODE_STEREO);
 
-// MERGE_LIST([['_sdSndSetPanMode', '_lbl_8C1024D8'], ['_SdcSoundMode', '_lbl_8C1024E0'], ['_sdGddaSetPan', '_lbl_8C1024DC'], ['_syCfgSetSoundMode', '_lbl_8C1024E4']]);
-INLINE_ASM(_SetSoundMode, 0x4, "asm/nonmatching/./sdc/_SetSoundMode.src");
+        sdGddaSetPan(127, -127);
+    } 
+    else
+    {
+        sdSndSetPanMode(SDE_PAN_MODE_MONO);
 
-INLINE_ASM(_GetSoundMode, 0x22, "asm/nonmatching/./sdc/_GetSoundMode.src");
+        sdGddaSetPan(0, 0);
+    }
 
-// MERGE_LIST([['_SdcSoundMode', '_lbl_8C1024E0'], ['_syCfgGetSoundMode', '_lbl_8C1024E8']]);
-INLINE_ASM(_SetMasterVolume, 0x1a, "asm/nonmatching/./sdc/_SetMasterVolume.src");
+    SdcSoundMode = Mode;
 
-// MERGE_LIST([['_lbl_8C325FC0', '_lbl_8C1024F0'], ['_lbl_8C173C00', '_lbl_8C1024EC']]);
-INLINE_ASM(_SetGdDaVolume, 0x6, "asm/nonmatching/./sdc/_SetGdDaVolume.src");
+    if (Flag != 0) 
+    {
+        syCfgSetSoundMode(Mode);
+    }
+}
 
-// MERGE_LIST([['_lbl_8C325FC1', '_lbl_8C1024F4']]);
-INLINE_ASM(_InitMidiInfo, 0x68, "asm/nonmatching/./sdc/_InitMidiInfo.src");
+MERGE_POOL(_SetSoundModeEx);
 
-// MERGE_LIST([['_lbl_8C1682BC', '_lbl_8C1024F8'], ['_MidiInfo', '_lbl_8C1024FC']]);
-INLINE_ASM(_RegistMidiSlot, 0x42, "asm/nonmatching/./sdc/_RegistMidiSlot.src");
+void SetSoundMode(int Mode)
+{
+    SetSoundModeEx(Mode, 1);
+}
 
-// MERGE_LIST([['_MidiHandle', '_lbl_8C102500'], ['_MidiInfo', '_lbl_8C1024FC'], ['_lbl_8C1741C4', '_lbl_8C102504']]);
-INLINE_ASM(_FreeMidiSlot, 0x3c, "asm/nonmatching/./sdc/_FreeMidiSlot.src");
+MERGE_POOL(_SetSoundMode);
 
-// MERGE_LIST([['_MidiHandle', '_lbl_8C102500'], ['_lbl_8C173FF8', '_lbl_8C102508'], ['_MidiInfo', '_lbl_8C1024FC']]);
+int GetSoundMode()
+{
+    int Mode;
+
+    if (SdcSoundMode == -1) 
+    {
+        syCfgGetSoundMode(&Mode);
+
+        SdcSoundMode = Mode;
+    }
+
+    return SdcSoundMode;
+}
+
+MERGE_POOL(_GetSoundMode);
+
+void SetMasterVolume(char Volume)
+{
+    sdSndSetMasterVol(Volume);
+
+    SdcMasterVolume = Volume;
+}
+
+MERGE_POOL(_SetMasterVolume);
+
+void SetGdDaVolume(char Volume)
+{
+    SdcGdDaVolume = Volume;
+}
+
+MERGE_POOL(_SetGdDaVolume);
+
+void InitMidiInfo()
+{
+    unsigned int i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (SddFirstFlag == 0) 
+        {
+            MidiInfo[i].Flag = 0;
+        } 
+        else 
+        {
+            FreeMidiSlot(i);
+        }
+
+        MidiInfo[i].Volume = 0;
+
+        MidiInfo[i].LimitMaxVol = 0;
+
+        MidiInfo[i].FadeFunc = 0;
+        MidiInfo[i].PanFunc = 0;
+    } 
+}
+
+MERGE_POOL(_InitMidiInfo);
+
+unsigned int RegistMidiSlot(unsigned int SlotNo) 
+{
+    if (MidiInfo[SlotNo].Flag != 0) 
+    {
+        return 1;
+    }
+
+    sdMidiOpenPort(&MidiHandle[SlotNo]);
+
+    MidiInfo[SlotNo].Flag = 1;
+
+    return 0;
+}
+
+MERGE_POOL(_RegistMidiSlot);
+
+void FreeMidiSlot(unsigned int SlotNo)
+{
+    if (MidiInfo[SlotNo].Flag != 0)
+    {
+        sdMidiClosePort(MidiHandle[SlotNo]);
+    }
+
+    MidiInfo[SlotNo].Flag = 0;
+}
+
+MERGE_POOL(_FreeMidiSlot);
+
 INLINE_ASM(_func_8C10248C, 0x84, "asm/nonmatching/./sdc/_func_8C10248C.src");
 
-INLINE_ASM(_CheckPlayMidi, 0x1e, "asm/nonmatching/./sdc/_CheckPlayMidi.src");
+unsigned int CheckPlayMidi(unsigned int SlotNo)
+{
+    SDS_MIDI_STAT Status;
 
-// MERGE_LIST([['_lbl_8C1740D4', '_lbl_8C102700'], ['_MidiHandle', '_lbl_8C1026FC']]);
-INLINE_ASM(_PlayMidi, 0x30, "asm/nonmatching/./sdc/_PlayMidi.src");
+    sdMidiGetStat(MidiHandle[SlotNo], &Status);
 
-// MERGE_LIST([['_lbl_8C174290', '_lbl_8C102708'], ['_MidiInfo', '_lbl_8C102704'], ['_MidiHandle', '_lbl_8C1026FC']]);
+    return Status.m_Flg & 0x1;
+}
+
+MERGE_POOL(_CheckPlayMidi);
+
+void PlayMidi(unsigned int SlotNo, char BankNo, char ListNo, char Priority)
+{
+    if ((MidiInfo[SlotNo].Flag != 0) && (ListNo != -1)) 
+    {
+        sdMidiPlay(MidiHandle[SlotNo], BankNo, ListNo, Priority);
+    }
+}
+
+MERGE_POOL(_PlayMidi);
+
 INLINE_ASM(_ExPlayMidi, 0xe6, "asm/nonmatching/./sdc/_ExPlayMidi.src");
 
-// MERGE_LIST([['_sdMidiSetFxLev', '_lbl_8C102710'], ['_MidiInfo', '_lbl_8C102704'], ['_lbl_8C325FC3', '_lbl_8C10270C'], ['_MidiHandle', '_lbl_8C1026FC']]);
-INLINE_ASM(_StopMidi, 0x2a, "asm/nonmatching/./sdc/_StopMidi.src");
+void StopMidi(unsigned int SlotNo) 
+{
+    if (MidiInfo[SlotNo].Flag != 0) 
+    {
+        sdMidiStop(MidiHandle[SlotNo]);
+    }
+}
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C102704'], ['_lbl_8C174750', '_lbl_8C102714'], ['_MidiHandle', '_lbl_8C1026FC']]);
+MERGE_POOL(_StopMidi);
+
 INLINE_ASM(_func_8C10266E, 0x2a, "asm/nonmatching/./sdc/_func_8C10266E.src");
 
-// MERGE_LIST([['_lbl_8C174214', '_lbl_8C102718'], ['_MidiInfo', '_lbl_8C102704'], ['_MidiHandle', '_lbl_8C1026FC']]);
 INLINE_ASM(_func_8C102698, 0x1c, "asm/nonmatching/./sdc/_func_8C102698.src");
 
 INLINE_ASM(_func_8C1026B4, 0x2a, "asm/nonmatching/./sdc/_func_8C1026B4.src");
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C102704'], ['_lbl_8C174070', '_lbl_8C10271C'], ['_MidiHandle', '_lbl_8C1026FC']]);
 INLINE_ASM(_func_8C1026DE, 0x42, "asm/nonmatching/./sdc/_func_8C1026DE.src");
 
-INLINE_ASM(_SetPanMidi2, 0x60, "asm/nonmatching/./sdc/_SetPanMidi2.src");
+INLINE_ASM(_SetPanMidi2, 0x60, "asm/nonmatching/./sdc/_SetPanMidi2.src", void SetPanMidi2(unsigned int SlotNo, float Pan, short DelayTime));
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C1029A8'], ['_MidiHandle', '_lbl_8C1029AC'], ['_lbl_8C17440C', '_lbl_8C1029B0']]);
-INLINE_ASM(_SetPanMidi, 0x16, "asm/nonmatching/./sdc/_SetPanMidi.src");
+void SetPanMidi(unsigned int SlotNo, char Pan, short DelayTime)
+{
+    SetPanMidi2(SlotNo, Pan, DelayTime);
+}
 
-INLINE_ASM(_SetVolumeMidiEx, 0xb6, "asm/nonmatching/./sdc/_SetVolumeMidiEx.src");
+MERGE_POOL(_SetPanMidi);
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C1029A8'], ['_sdMidiSetVol', '_lbl_8C1029B4'], ['_MidiHandle', '_lbl_8C1029AC']]);
-INLINE_ASM(_SetVolumeMidi, 0x18, "asm/nonmatching/./sdc/_SetVolumeMidi.src");
+INLINE_ASM(_SetVolumeMidiEx, 0xb6, "asm/nonmatching/./sdc/_SetVolumeMidiEx.src", void SetVolumeMidiEx(unsigned int SlotNo, float Volume, short DelayTime, int Flag));
 
-INLINE_ASM(_SetVolumeMidi2, 0x4, "asm/nonmatching/./sdc/_SetVolumeMidi2.src");
+void SetVolumeMidi(unsigned int SlotNo, char Volume, short DelayTime)
+{
+    SetVolumeMidiEx(SlotNo, Volume, DelayTime, 0);
+}
 
-INLINE_ASM(_SetPitchMidi, 0x32, "asm/nonmatching/./sdc/_SetPitchMidi.src");
+MERGE_POOL(_SetVolumeMidi);
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C1029A8'], ['_MidiHandle', '_lbl_8C1029AC'], ['_lbl_8C1744C0', '_lbl_8C1029B8']]);
-INLINE_ASM(_SetSpeedMidi, 0x32, "asm/nonmatching/./sdc/_SetSpeedMidi.src");
+void SetVolumeMidi2(unsigned int SlotNo, float Volume, short DelayTime)
+{
+    SetVolumeMidiEx(SlotNo, Volume, DelayTime, 0);
+}
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C1029A8'], ['_lbl_8C1745D8', '_lbl_8C1029BC'], ['_MidiHandle', '_lbl_8C1029AC']]);
-INLINE_ASM(_SetFxLevelMidi, 0x2a, "asm/nonmatching/./sdc/_SetFxLevelMidi.src");
+MERGE_POOL(_SetVolumeMidi2);
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C1029A8'], ['_MidiHandle', '_lbl_8C1029AC'], ['_sdMidiSetFxLev', '_lbl_8C1029C0']]);
-INLINE_ASM(_SetMidiDefaultVolume, 0x6, "asm/nonmatching/./sdc/_SetMidiDefaultVolume.src");
+void SetPitchMidi(unsigned int SlotNo, short Pitch, short DelayTime)
+{
+    if (MidiInfo[SlotNo].Flag != 0)
+    {
+        sdMidiSetPitch(MidiHandle[SlotNo], Pitch, DelayTime);
+    }
+}
 
-// MERGE_LIST([['_lbl_8C325FC2', '_lbl_8C1029C4']]);
-INLINE_ASM(_InitSeInfo, 0x68, "asm/nonmatching/./sdc/_InitSeInfo.src");
+MERGE_POOL(_SetPitchMidi);
 
-// MERGE_LIST([['_lbl_8C1682BC', '_lbl_8C1029C8'], ['_SeInfo', '_lbl_8C1029CC']]);
-INLINE_ASM(_RegistSeSlot, 0x74, "asm/nonmatching/./sdc/_RegistSeSlot.src");
+void SetSpeedMidi(unsigned int SlotNo, short Speed, short DelayTime)
+{
+    if (MidiInfo[SlotNo].Flag != 0) 
+    {
+        sdMidiSetSpeed(MidiHandle[SlotNo], Speed, DelayTime);
+    }
+}
 
-INLINE_ASM(_FreeSeSlot, 0x3c, "asm/nonmatching/./sdc/_FreeSeSlot.src");
+MERGE_POOL(_SetSpeedMidi);
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_SeInfo', '_lbl_8C102C04'], ['_lbl_8C1747CC', '_lbl_8C102C0C']]);
+void SetFxLevelMidi(unsigned int SlotNo, char FxLevel)
+{
+    if (MidiInfo[SlotNo].Flag != 0) 
+    {
+        sdMidiSetFxLev(MidiHandle[SlotNo], FxLevel);
+    }
+}
+
+MERGE_POOL(_SetFxLevelMidi);
+
+void SetMidiDefaultVolume(char Volume)
+{
+    SdcMidiDefaultVolume = Volume;
+}
+
+MERGE_POOL(_SetMidiDefaultVolume);
+
+void InitSeInfo()
+{
+    unsigned int i;
+
+    for (i = 0; i < 20; i++)
+    {
+        if (SddFirstFlag == 0) 
+        {
+            SeInfo[i].Flag = 0;
+        } 
+        else 
+        {
+            FreeSeSlot(i);
+        }
+
+        SeInfo[i].Volume = 0;
+
+        SeInfo[i].LimitMaxVol = 0;
+
+        SeInfo[i].FadeFunc = 0;
+        SeInfo[i].PanFunc = 0;
+    } 
+}
+
+MERGE_POOL(_InitSeInfo);
+
+unsigned int RegistSeSlot(unsigned int SlotNo)
+{
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        return 1;
+    }
+
+    sdShotOpenPort(&SeHandle[SlotNo]);
+
+    SeInfo[SlotNo].Flag = 1;
+
+    return 0;
+}
+
+MERGE_POOL(_RegistSeSlot);
+
+void FreeSeSlot(unsigned int SlotNo)
+{
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        sdShotClosePort(SeHandle[SlotNo]);
+    }
+
+    SeInfo[SlotNo].Flag = 0;
+}
+
+MERGE_POOL(_FreeSeSlot);
+
 INLINE_ASM(_func_8C102A14, 0xe, "asm/nonmatching/./sdc/_func_8C102A14.src");
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_lbl_8C174C6C', '_lbl_8C102C10']]);
-INLINE_ASM(_CheckPlaySe, 0x1e, "asm/nonmatching/./sdc/_CheckPlaySe.src");
+unsigned int CheckPlaySe(unsigned int SlotNo) 
+{
+    SDS_SHOT_STAT status;
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_lbl_8C174844', '_lbl_8C102C14']]);
+    sdShotGetStat(SeHandle[SlotNo], &status);
+
+    return status.m_Flg & 0x1;
+}
+
+MERGE_POOL(_CheckPlaySe);
+
 INLINE_ASM(_PlaySe, 0x30, "asm/nonmatching/./sdc/_PlaySe.src");
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_lbl_8C1749A8', '_lbl_8C102C18'], ['_SeInfo', '_lbl_8C102C04']]);
 INLINE_ASM(_ExPlaySe, 0xd2, "asm/nonmatching/./sdc/_ExPlaySe.src");
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_sdShotSetFxLev', '_lbl_8C102C20'], ['_SeInfo', '_lbl_8C102C04'], ['_lbl_8C325FC3', '_lbl_8C102C1C']]);
-INLINE_ASM(_func_8C102B42, 0x2a, "asm/nonmatching/./sdc/_func_8C102B42.src");
+void StopSe(unsigned int SlotNo)
+{
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        sdShotStop(SeHandle[SlotNo]);
+    }
+}
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_SeInfo', '_lbl_8C102C04'], ['_lbl_8C174D84', '_lbl_8C102C24']]);
+MERGE_POOL(_StopSe);
+
 INLINE_ASM(_func_8C102B6C, 0x18, "asm/nonmatching/./sdc/_func_8C102B6C.src");
 
-// MERGE_LIST([['_SeInfo', '_lbl_8C102C04']]);
 INLINE_ASM(_func_8C102B84, 0x1c, "asm/nonmatching/./sdc/_func_8C102B84.src");
 
-INLINE_ASM(_func_8C102BA0, 0x4, "asm/nonmatching/./sdc/_func_8C102BA0.src");
+void func_8C102BA0()
+{
+
+}
 
 INLINE_ASM(_func_8C102BA4, 0x4, "asm/nonmatching/./sdc/_func_8C102BA4.src");
 
-INLINE_ASM(_SetPanSe2, 0x46, "asm/nonmatching/./sdc/_SetPanSe2.src");
+void SetPanSe2(unsigned int SlotNo, float Pan, short DelayTime)
+{ 
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        sdShotSetPan(SeHandle[SlotNo], Pan, DelayTime);
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102C08'], ['_lbl_8C174B04', '_lbl_8C102C28'], ['_SeInfo', '_lbl_8C102C04'], ['_lbl_8C325BD4', '_lbl_8C102C2C']]);
-INLINE_ASM(_SetPanSe, 0x42, "asm/nonmatching/./sdc/_SetPanSe.src");
+        SeInfo[SlotNo].Pan = Pan;
+    }
+}
 
-INLINE_ASM(_SetVolumeSeEx, 0xb6, "asm/nonmatching/./sdc/_SetVolumeSeEx.src");
+MERGE_POOL(_SetPanSe2);
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102EB0'], ['_sdShotSetVol', '_lbl_8C102EB4'], ['_SeInfo', '_lbl_8C102EAC']]);
-INLINE_ASM(_SetVolumeSe, 0x18, "asm/nonmatching/./sdc/_SetVolumeSe.src");
+void SetPanSe(unsigned int SlotNo, char Pan, short DelayTime)
+{
+    SetPanSe2(SlotNo, Pan, DelayTime);
+}
 
-INLINE_ASM(_SetVolumeSe2, 0x4, "asm/nonmatching/./sdc/_SetVolumeSe2.src");
+MERGE_POOL(_SetPanSe);
 
-INLINE_ASM(_SetPitchSe, 0x32, "asm/nonmatching/./sdc/_SetPitchSe.src");
+INLINE_ASM(_SetVolumeSeEx, 0xb6, "asm/nonmatching/./sdc/_SetVolumeSeEx.src", void SetVolumeSeEx(unsigned int SlotNo, float Volume, short DelayTime, int Flag));
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102EB0'], ['_SeInfo', '_lbl_8C102EAC'], ['_lbl_8C174BB8', '_lbl_8C102EB8']]);
-INLINE_ASM(_SetFxLevelSe, 0x2a, "asm/nonmatching/./sdc/_SetFxLevelSe.src");
+void SetVolumeSe(unsigned int SlotNo, char Volume, short DelayTime)
+{
+    SetVolumeSeEx(SlotNo, Volume, DelayTime, 0);
+}
 
-// MERGE_LIST([['_SeHandle', '_lbl_8C102EB0'], ['_sdShotSetFxLev', '_lbl_8C102EBC'], ['_SeInfo', '_lbl_8C102EAC']]);
-INLINE_ASM(_SetSeDefaultVolume, 0x6, "asm/nonmatching/./sdc/_SetSeDefaultVolume.src");
+MERGE_POOL(_SetVolumeSe);
 
-// MERGE_LIST([['_lbl_8C325FC3', '_lbl_8C102EC0']]);
-INLINE_ASM(_SetFxProgram, 0x12, "asm/nonmatching/./sdc/_SetFxProgram.src");
+void SetVolumeSe2(unsigned int SlotNo, float Volume, short DelayTime)
+{
+    SetVolumeSeEx(SlotNo, Volume, DelayTime, 0);
+}
 
-// MERGE_LIST([['_lbl_8C1682C0', '_lbl_8C102EC8'], ['_lbl_8C173B74', '_lbl_8C102EC4']]);
+MERGE_POOL(_SetVolumeSe2);
+
+void SetPitchSe(unsigned int SlotNo, short Pitch, short DelayTime)
+{
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        sdShotSetPitch(SeHandle[SlotNo], Pitch, DelayTime);
+    }
+}
+
+MERGE_POOL(_SetPitchSe);
+
+void SetFxLevelSe(unsigned int SlotNo, char FxLevel)
+{
+    if (SeInfo[SlotNo].Flag != 0) 
+    {
+        sdShotSetFxLev(SeHandle[SlotNo], FxLevel);
+    }
+}
+
+MERGE_POOL(_SetFxLevelSe);
+
+void SetSeDefaultVolume(char Volume) 
+{
+    SdcSeDefaultVolume = Volume;
+}
+
+MERGE_POOL(_SetSeDefaultVolume);
+
+void SetFxProgram(char FxProgramNo, char FxOutputNo)
+{
+    sdSndSetFxPrg(FxProgramNo, FxOutputNo);
+
+    ExecFxFlag = 1;
+}
+
+MERGE_POOL(_SetFxProgram);
+
 INLINE_ASM(_func_8C102D76, 0x6, "asm/nonmatching/./sdc/_func_8C102D76.src");
 
-// MERGE_LIST([['_lbl_8C173B1C', '_lbl_8C102ECC']]);
 INLINE_ASM(_func_8C102D7C, 0x1a, "asm/nonmatching/./sdc/_func_8C102D7C.src");
 
-// MERGE_LIST([['_lbl_8C1682C0', '_lbl_8C102EC8'], ['_lbl_8C173ACC', '_lbl_8C102ED0']]);
 INLINE_ASM(_RequestMidiFadeFunction, 0x82, "asm/nonmatching/./sdc/_RequestMidiFadeFunction.src");
 
-// MERGE_LIST([["h'C2FE0000", '_lbl_8C102ED8'], ['__divls', '_lbl_8C102EE0'], ['__modls', '_lbl_8C102EDC'], ['_MidiInfo', '_lbl_8C102ED4']]);
 INLINE_ASM(_RequestMidiFadeFunctionEx, 0x5e, "asm/nonmatching/./sdc/_RequestMidiFadeFunctionEx.src");
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C102ED4']]);
-INLINE_ASM(_StopFadeMidi, 0x12, "asm/nonmatching/./sdc/_StopFadeMidi.src");
+void StopFadeMidi(int SlotNo)
+{
+    MidiInfo[SlotNo].FadeFunc = 0;
+}
 
-// MERGE_LIST([['_lbl_8C325A14', '_lbl_8C102EE4']]);
+MERGE_POOL(_StopFadeMidi);
+
 INLINE_ASM(_RequestSeFadeFunction, 0xbe, "asm/nonmatching/./sdc/_RequestSeFadeFunction.src");
 
-// MERGE_LIST([['__divls', '_lbl_8C103130'], ['__modls', '_lbl_8C10312C']]);
 INLINE_ASM(_func_8C102F46, 0x5e, "asm/nonmatching/./sdc/_func_8C102F46.src");
 
-// MERGE_LIST([['_SeInfo', '_lbl_8C103134']]);
-INLINE_ASM(_StopFadeSe, 0x12, "asm/nonmatching/./sdc/_StopFadeSe.src");
+void StopFadeSe(int SlotNo)
+{
+    SeInfo[SlotNo].FadeFunc = 0;
+}
 
-// MERGE_LIST([['_lbl_8C325BB4', '_lbl_8C103138']]);
+MERGE_POOL(_StopFadeSe);
+
 INLINE_ASM(_CheckFadeEndSe, 0x1e, "asm/nonmatching/./sdc/_CheckFadeEndSe.src");
 
-// MERGE_LIST([['_lbl_8C325BB4', '_lbl_8C103138']]);
-INLINE_ASM(_ExecSoundFadeManager, 0x102, "asm/nonmatching/./sdc/_ExecSoundFadeManager.src");
+int ExecSoundFadeManager() {
+    int i;
+    int ReturnCode;
+    SDS_INFO* mp;
+    SDS_INFO* sp;
 
-// MERGE_LIST([['_MidiInfo', '_lbl_8C10313C'], ['_SeInfo', '_lbl_8C103134']]);
-INLINE_ASM(_RequestMidiPanFunctionEx, 0x6a, "asm/nonmatching/./sdc/_RequestMidiPanFunctionEx.src");
+    ReturnCode = 0;
+    for(i = 0;i < 8; i++) {
+        mp = &MidiInfo[i];
+        switch(mp->FadeFunc) {
+            case 1:
+            case 2:
+                mp->Volume -= mp->VolSpeed;
+                mp->FadeCntMax--;
 
-INLINE_ASM(_RequestSePanFunctionEx, 0x54, "asm/nonmatching/./sdc/_RequestSePanFunctionEx.src");
+                if (mp->FadeCntMax < 0) {
+                    mp->Volume = mp->VolLast;
 
-// MERGE_LIST([['_SeInfo', '_lbl_8C103264']]);
+                    if ((int)mp->Volume == -0x7F) {
+                        StopMidi(i);
+                    }
+
+                    mp->FadeFunc = 0;
+                } else {
+                    ReturnCode = 1;
+                }
+
+                SetVolumeMidiEx(i, mp->Volume, 0, 1);  
+            break;
+
+            case 0:
+            break;
+        }
+    }
+
+    for(i = 0; i < 20; i++) {
+        sp = &SeInfo[i];
+        switch(sp->FadeFunc) {
+            case 1: 
+            case 2:
+                sp->Volume -= sp->VolSpeed;
+                sp->FadeCntMax -= 1;
+
+                if (sp->FadeCntMax < 0) {
+                    sp->Volume = sp->VolLast;
+
+                    if ((int)sp->Volume == -0x7F) {
+                        StopSe(i);
+                    }
+
+                    sp->FadeFunc = 0;
+                } else {
+                    ReturnCode = 1;
+                }
+
+                SetVolumeSeEx(i, sp->Volume, 0, 1);
+            break;
+
+            case 0:
+            break;
+        }
+    }
+
+    return ReturnCode;
+}
+
+MERGE_POOL(_ExecSoundFadeManager);
+
+void RequestMidiPanFunctionEx(int SlotNo, int StartPan, int LastPan, int Frame)
+{
+    SDS_INFO* mp;
+
+    mp = &MidiInfo[SlotNo];
+
+    if (StartPan == -1) 
+    {
+        StartPan = mp->Pan;
+    }
+
+    mp->Pan = StartPan;
+    mp->PanLast = LastPan;
+
+    mp->PanCntMax = Frame;
+
+    if (Frame != 0) 
+    {
+        mp->PanSpeed = -(((128.0f + mp->PanLast) - (128.0f + mp->Pan)) / mp->PanCntMax);
+    }
+
+    mp->PanFunc = 1;
+}
+
+MERGE_POOL(_RequestMidiPanFunctionEx);
+
+void RequestSePanFunctionEx(int SlotNo, int StartPan, int LastPan, int Frame)
+{
+    SDS_INFO* sp;
+
+    sp = &SeInfo[SlotNo];
+
+    if (StartPan == -1) 
+    {
+        StartPan = sp->Pan;
+    }
+
+    sp->Pan = StartPan;
+    sp->PanLast = LastPan;
+
+    sp->PanCntMax = Frame;
+
+    if (Frame != 0) 
+    {
+        sp->PanSpeed = -(((128.0f + sp->PanLast) - (128.0f + sp->Pan)) / sp->PanCntMax);
+    }
+
+    sp->PanFunc = 1;
+}
+
+MERGE_POOL(_RequestSePanFunctionEx);
+
 INLINE_ASM(_func_8C103194, 0xd8, "asm/nonmatching/./sdc/_func_8C103194.src");
-

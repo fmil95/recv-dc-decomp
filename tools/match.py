@@ -75,7 +75,7 @@ def parse_ops(text):
     op = parts[0].upper()
     if op.startswith("FMOV"):
         op = "FMOV"
-    op = {"BT.S": "BT/S", "BF.S": "BF/S"}.get(op, op)
+    op = {"BT.S": "BT/S", "BF.S": "BF/S", "MULU.W": "MULU", "MULS.W": "MULS"}.get(op, op)
     args = re.split(r",(?![^(]*\))", parts[1].replace(" ", "")) if len(parts) > 1 else []
     out = []
     for arg in args:
@@ -192,11 +192,41 @@ def read_pools(path):
             offset += size
     return pools
 
+def read_constants(path):
+    """label -> bytes for the strings and arrays that the compiler puts in the C section"""
+    constants, data, inside = {}, None, False
+    for line in open(os.path.join(ROOT, path), encoding="latin-1"):
+        line = line.rstrip("\r\n")
+        if ".SECTION" in line:
+            inside = bool(re.match(r"\s+\.SECTION\s+C\b", line))
+        if not inside:
+            continue
+        m = re.match(r"^(L\d+):", line)
+        if m:
+            data = constants[m[1]] = bytearray()
+            continue
+        m = re.match(r'\s+\.SDATA\s+"(.*)"\s*$', line)
+        if m and data is not None:
+            data += m[1].replace('""', '"').encode("latin-1")
+            continue
+        m = re.match(r"\s+\.DATA(B?)\.([BWL])\s+(\S+)", line)
+        if m and data is not None:
+            size, items = {"B": 1, "W": 2, "L": 4}[m[2]], m[3].split(",")
+            try:
+                if m[1]:
+                    items = [items[1]] * parse_number(items[0])
+                for item in items:
+                    data += (parse_number(item) & (1 << 8 * size) - 1).to_bytes(size, "little")
+            except ValueError:
+                data = None  # the address of something
+    return constants
+
 def parse_compiled(path):
     """splits a .src written by SHC into its functions"""
     functions = {}
     raw = labels = None
     pools = read_pools(path)
+    constants = read_constants(path)
     for line in open(os.path.join(ROOT, path), errors="replace"):
         line = line.rstrip()
         code, _, comment = line.partition(";")
@@ -221,6 +251,8 @@ def parse_compiled(path):
         if label is not None:
             if op in ("MOV.L", "MOV.W"):
                 ref = parse_value(comment)
+                if comment.strip() in constants:
+                    ref = ("const", bytes(constants[comment.strip()]))
             elif op == "MOVA":
                 name, _, offset = label.partition("+")
                 value = pools.get(name, {}).get(int(offset or 0))
@@ -241,6 +273,9 @@ def parse_compiled(path):
 def same_ref(ours, orig, learned):
     if ours == orig or ours is None or orig is None or ("any",) in (ours, orig):
         return (ours is None) == (orig is None)
+    if ours[0] == "const" and orig[0] == "num":
+        start = orig[1] - KEY
+        return 0 <= start < len(rom) and rom[start:start + len(ours[1])] == ours[1]
     if ours[0] == "sym" and orig[0] == "num":
         addr = orig[1] - ours[2]
         if ours[1] in symbols:
@@ -266,6 +301,16 @@ def compare(ours, orig):
     score = difflib.SequenceMatcher(None, b, a, False).ratio()
     return min(score, 0.9999), {}
 
+def same_but_scratch(ours, orig):
+    """if only R0-R3 and FR0-FR3 are different. which ones the compiler takes first depends on the functions
+    in front of it, so these can still match in the build. returns (True, learned names) or None"""
+    def key(ins):
+        return ins.op, [re.sub(r"\b(F?)R[0-3]\b", r"\1Rx", a) for a in ins.args]
+    learned = {}
+    if len(ours) == len(orig) and all(key(a) == key(b) and same_ref(a.ref, b.ref, learned) for a, b in zip(ours, orig)):
+        return True, learned
+    return None
+
 def show_ref(ref):
     if ref is None or ref == ("any",):
         return ""
@@ -274,6 +319,8 @@ def show_ref(ref):
         return names.get(n, f"0x{n:X}")
     if ref[0] == "mova":
         return f"{struct.unpack('<f', struct.pack('<I', ref[1]))[0]:.9g}"
+    if ref[0] == "const":
+        return repr(ref[1])
     if ref[0] == "local":
         return f"-> {ref[1]}"
     return ref[1] + (f"+0x{ref[2]:X}" if len(ref) > 2 and ref[2] else "")

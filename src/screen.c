@@ -1,31 +1,118 @@
+#include "main.h"
+#include "camera.h"
+#include "cut.h"
+#include "game.h"
+#include "light.h"
+#include "pwksub.h"
+#include "screen.h"
+
+extern short uv_tab_bhDrawThermoNumber[10][8];
+
 INLINE_ASM(_func_8C0F1D90, 0x66, "asm/nonmatching/./screen/_func_8C0F1D90.src");
 
-// MERGE_LIST([["h'0002A5B8", '_lbl_8C0F1F80'], ["h'0002A5C8", '_lbl_8C0F1F84'], ['_sys', '_lbl_8C0F1F7C'], ["h'0002A5C4", '_lbl_8C0F1F88']]);
-INLINE_ASM(_bhSetScreenFade, 0x164, "asm/nonmatching/./screen/_bhSetScreenFade.src");
+void bhSetScreenFade(unsigned int argb, float ct)
+{
+    sys->cb_flg |= 0x2;
 
-// MERGE_LIST([["h'0002A5B8", '_lbl_8C0F1F80'], ["h'0002A5BC", '_lbl_8C0F1FA0'], ["h'0002A5C8", '_lbl_8C0F1F84'], ["h'4F800000", '_lbl_8C0F1FA4'], ["h'0002A5C4", '_lbl_8C0F1F88'], ["h'0002A5F0", '_lbl_8C0F1F9C'], ["h'4F000000", '_lbl_8C0F1F8C'], ["h'0002A5D4", '_lbl_8C0F1F90'], ["h'0002A5E0", '_lbl_8C0F1F94'], ["h'0002A5EC", '_lbl_8C0F1F98'], ['_sys', '_lbl_8C0F1F7C']]);
+    sys->fade_pbk = ((unsigned int)sys->fade_ap << 24) | ((unsigned int)sys->fade_rp << 16) | ((unsigned int)sys->fade_gp << 8) | (unsigned int)sys->fade_bp;
+
+    sys->fade_ct = 0;
+
+    if (ct <= 1.0f) 
+    {
+        sys->fade_hkn = 1.0f;
+    } 
+    else
+    {
+        sys->fade_hkn = 1.0f + ct;
+    }
+
+    sys->fade_ao = sys->fade_an;
+    sys->fade_ro = sys->fade_rn;
+    sys->fade_go = sys->fade_gn;
+    sys->fade_bo = sys->fade_bn;
+
+    sys->fade_ap = (argb >> 24);
+    sys->fade_rp = (argb >> 16) & 0xFF;
+    sys->fade_gp = (argb >> 8) & 0xFF;
+    sys->fade_bp = argb & 0xFF;
+}
+
+MERGE_POOL(_bhSetScreenFade);
+
 INLINE_ASM(_bhControlScreenFade, 0x122, "asm/nonmatching/./screen/_bhControlScreenFade.src");
 
-// MERGE_LIST([["h'0002A5D4", '_lbl_8C0F2200'], ["h'0002A5D8", '_lbl_8C0F2204'], ["h'0002A5E0", '_lbl_8C0F2208'], ["h'0002A5E4", '_lbl_8C0F220C'], ["h'0002A5BC", '_lbl_8C0F21F0'], ["h'0002A5EC", '_lbl_8C0F2210'], ["h'0002A5C0", '_lbl_8C0F21F4'], ["h'0002A5CC", '_lbl_8C0F21FC'], ["h'0002A5C8", '_lbl_8C0F21F8']]);
 INLINE_ASM(_bhDrawScreenFade, 0xfe, "asm/nonmatching/./screen/_bhDrawScreenFade.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C0F2220'], ["h'0002A5D0", '_lbl_8C0F2224'], ["h'0002A5DC", '_lbl_8C0F2228'], ["h'BF4F5C29", '_lbl_8C0F2238'], ["h'0002A5E8", '_lbl_8C0F222C'], ["h'44200000", '_lbl_8C0F2230'], ['_njColorBlendingMode', '_lbl_8C0F2214'], ["h'43F00000", '_lbl_8C0F2234'], ['_sys', '_lbl_8C0F2218'], ["h'0002A5C4", '_lbl_8C0F221C'], ['_lbl_8C199168', '_lbl_8C0F223C']]);
 INLINE_ASM(_func_8C0F217A, 0x2d0, "asm/nonmatching/./screen/_func_8C0F217A.src");
 
-// MERGE_LIST([["h'44200000", '_lbl_8C0F2650'], ["h'BF63D70A", '_lbl_8C0F2654']]);
-INLINE_ASM(_bhInitScreenSaver, 0x32, "asm/nonmatching/./screen/_bhInitScreenSaver.src");
+void bhInitScreenSaver()
+{
+    *(int*)&sys->ssv_md0 = 0;
 
-// MERGE_LIST([['_sys', '_lbl_8C0F2658'], ["h'0002A5F4", '_lbl_8C0F265C']]);
-INLINE_ASM(_bhSetScreenSaver, 0x44, "asm/nonmatching/./screen/_bhSetScreenSaver.src");
+    sys->ssv_tim = 0;
 
-// MERGE_LIST([['_sys', '_lbl_8C0F2658'], ["h'0002A60C", '_lbl_8C0F2664'], ["h'0002A5F4", '_lbl_8C0F265C'], ["h'4F800000", '_lbl_8C0F2660']]);
-INLINE_ASM(_bhControlScreenSaver, 0x5c, "asm/nonmatching/./screen/_bhControlScreenSaver.src");
+    sys->ssv_ct = 0;
 
-// MERGE_LIST([["h'0002A60C", '_lbl_8C0F2664'], ["h'0002A608", '_lbl_8C0F2668'], ["h'0002A600", '_lbl_8C0F266C'], ['_sys', '_lbl_8C0F2658'], ["h'0002A5F4", '_lbl_8C0F265C']]);
+    sys->ssv_hkn = 0.0f;
+    sys->ssv_ao = sys->ssv_an = sys->ssv_ap = 0;
+}
+
+MERGE_POOL(_bhInitScreenSaver);
+
+void bhSetScreenSaver(unsigned int alpha, float ct)
+{
+    sys->ssv_md0 = 1;
+
+    sys->ssv_ct = 0;
+
+    sys->ssv_hkn = ct;
+
+    sys->ssv_ao = sys->ssv_an;
+
+    sys->ssv_ap = alpha;
+}
+
+MERGE_POOL(_bhSetScreenSaver);
+
+void bhControlScreenSaver()
+{
+    sys->ssv_an += (sys->ssv_ap - sys->ssv_ao) / sys->ssv_hkn;
+
+    sys->ssv_ct += 1.0f;
+
+    if (sys->ssv_ct >= sys->ssv_hkn) 
+    {
+        sys->ssv_md0 = 2;
+
+        sys->ssv_an = sys->ssv_ap;
+    }
+}
+
+MERGE_POOL(_bhControlScreenSaver);
+
 INLINE_ASM(_bhDrawScreenSaver, 0xcc, "asm/nonmatching/./screen/_bhDrawScreenSaver.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C0F2680'], ["h'3FA00000", '_lbl_8C0F2684'], ["h'0002A608", '_lbl_8C0F2668'], ["h'43F00000", '_lbl_8C0F2688'], ['_sys', '_lbl_8C0F2658'], ['_njDrawPolygon', '_lbl_8C0F268C'], ['_njColorBlendingMode', '_lbl_8C0F2670'], ["h'44200000", '_lbl_8C0F2650'], ["h'41A00000", '_lbl_8C0F2674'], ["h'41700000", '_lbl_8C0F2678'], ['_njUserClipping', '_lbl_8C0F267C']]);
-INLINE_ASM(_bhControlCinesco, 0xb8, "asm/nonmatching/./screen/_bhControlCinesco.src");
+void bhControlCinesco()
+{   
+    if (((sys->cb_flg & 0x4)) && (!(sys->cb_flg & 0x40))) 
+    {
+        sys->cine_ap = 1.0f;
+    } 
+    else
+    {
+        sys->cine_ap = 0;
+    }
+
+    sys->cine_an += 0.1f * (sys->cine_ap - sys->cine_an);
+
+    if ((!(sys->cb_flg & 0x4)) && (sys->cine_an < 0.004f))
+    {
+        sys->cine_an = 0;
+    }
+}
+
+MERGE_POOL(_bhControlCinesco);
 
 INLINE_ASM(_bhDrawCinesco, 0x124, "asm/nonmatching/./screen/_bhDrawCinesco.src");
 
@@ -35,10 +122,51 @@ INLINE_ASM(_bhDrawScopeNumber, 0xc4, "asm/nonmatching/./screen/_bhDrawScopeNumbe
 
 INLINE_ASM(_bhDrawThermometer, 0x3c2, "asm/nonmatching/./screen/_bhDrawThermometer.src");
 
-// MERGE_LIST([["h'0000008C", 140], ["h'0002A6DD", '_lbl_8C0F322C'], ["h'43900000", '_lbl_8C0F3230'], ["h'0002A6DC", '_lbl_8C0F3234'], ["h'0002A6DE", '_lbl_8C0F3238'], ["h'43A80000", '_lbl_8C0F323C'], ["h'0002A6DF", '_lbl_8C0F3240']]);
-INLINE_ASM(_bhDrawThermoNumber, 0xe6, "asm/nonmatching/./screen/_bhDrawThermoNumber.src");
+void bhDrawThermoNumber(float px, float py, int num, unsigned int argb)
+{
+    NJS_POINT2COL p2c;
+    NJS_POINT2 p[4];
+    NJS_COLOR col[4]; 
+    NJS_COLOR uv[4];
+    p2c.p = p;
+
+    p2c.col = col;
+
+    p2c.tex = uv;
+
+    p2c.num = 1;
+
+    col[3].color = col[2].color = col[1].color = col[0].color = argb;
+
+    uv[0].tex.u = uv_tab_bhDrawThermoNumber[num][0];
+    uv[0].tex.v = uv_tab_bhDrawThermoNumber[num][1];
+
+    uv[1].tex.u = uv_tab_bhDrawThermoNumber[num][2] - 1;
+    uv[1].tex.v = uv_tab_bhDrawThermoNumber[num][3];
+
+    uv[2].tex.u = uv_tab_bhDrawThermoNumber[num][4] - 1;
+    uv[2].tex.v = uv_tab_bhDrawThermoNumber[num][5] - 1;
+
+    uv[3].tex.u = uv_tab_bhDrawThermoNumber[num][6];
+    uv[3].tex.v = uv_tab_bhDrawThermoNumber[num][7] - 1;
+
+    p[0].x = px;
+    p[0].y = py;
+
+    p[1].x = 32.0f + px;
+    p[1].y = py;
+
+    p[2].x = 32.0f + px;
+    p[2].y = 48.0f + py;
+
+    p[3].x = px;
+    p[3].y = 48.0f + py;
+
+    njDrawPolygon2D(&p2c, 4, -0.94f, 0x80000060);
+}
+
+MERGE_POOL(_bhDrawThermoNumber);
 
 INLINE_ASM(_bhDrawFullScreenRenderTexture, 0x454, "asm/nonmatching/./screen/_bhDrawFullScreenRenderTexture.src");
 
 INLINE_ASM(_bhDrawSmallScreenRenderTexture, 0x310, "asm/nonmatching/./screen/_bhDrawSmallScreenRenderTexture.src");
-

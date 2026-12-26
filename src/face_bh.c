@@ -1,71 +1,277 @@
-INLINE_ASM(_fmSetLipSyncParam, 0x10c, "asm/nonmatching/./face_bh/_fmSetLipSyncParam.src");
+#include "main.h"
+#include "face.h"
+#include "face_bh.h"
+#include "pwksub.h"
+
+void fmSetLipSyncParam(MASK_WORK* fm, PARAM_WORK* base, LIP_WORK* lip, unsigned int mask)
+{
+    float rate, level;
+
+    if (lip->cnt >= lip->time)
+    {
+        lip->cnt -= lip->time;
+
+        if (*lip->ptr == 0xFF)
+        {
+            lip->cur = 0;
+
+            lip->flag = 0;
+        }
+        else
+        {
+            lip->cur = *lip->ptr++;
+
+            lip->time = *lip->ptr++;
+
+            if (*lip->ptr == 0xFF)
+            {
+                lip->next = 0;
+            }
+            else
+            {
+                lip->next = *lip->ptr;
+            }
+        }
+    }
+
+    if (((lip->time - lip->cnt) < 10) && (lip->flag != 0))
+    {
+        if (lip->time < 10)
+        {
+            rate = (float)lip->cnt / lip->time;
+            level = lip->time / 10.0f;
+        }
+        else
+        {
+            rate = (10 - (lip->time - lip->cnt)) / 10.0f;
+            level = 1.0f;
+        }
+
+        fmCnkSetInterParamLip(fm, &base[lip->cur], &base[lip->next], rate, level, mask);
+    }
+    else
+    {
+        fmCnkSetParamLip(fm, &base[lip->cur], mask);
+    }
+
+    if (lip->flag != 0)
+    {
+        lip->cnt += 2;
+    }
+}
+
+MERGE_POOL(_fmSetLipSyncParam);
 
 INLINE_ASM(__fmSetObjP, 0x94, "asm/nonmatching/./face_bh/__fmSetObjP.src");
 
-// MERGE_LIST([['_njMemCopy', '_lbl_8C108A08'], ["h'00000400", 1024], ['_bhGetFreeMemory', '_lbl_8C108A04'], ["h'0400FC00", 64512]]);
-INLINE_ASM(__fmCnkSearchObject, 0xba, "asm/nonmatching/./face_bh/__fmCnkSearchObject.src");
+NJS_CNK_OBJECT* _fmCnkSearchObject(MASK_WORK* fm, NJS_CNK_OBJECT* root, char id)
+{
+    NJS_CNK_OBJECT* obj; 
+    NJS_CNK_OBJECT* stack[256]; 
+    int sp; 
+    int n; 
+    int i;
+    int dummy; 
+
+    if (id == -1) 
+    {
+        return NULL;
+    }
+
+    obj = root;
+
+    sp = 0;
+    n = 0;
+
+    while (obj != NULL)
+    {
+        if (obj->model != NULL)
+        {
+            if (n++ == id) 
+            { 
+                break;
+            }
+        }
+
+        if (obj->sibling != NULL) 
+        { 
+            stack[sp++] = obj->sibling; 
+        }
+
+        dummy = 0;
+
+        if (obj == fm->tangorg) 
+        {
+            dummy = 1;
+        }
+
+        if (obj == fm->toothsrc)
+        { 
+            dummy = 1;
+        }
+
+        for (i = 0; i < 9; i++)
+        {
+            if (obj == fm->eyesrc[i]) 
+            {
+                dummy = 1;
+            }
+        }
+
+        if ((obj->child != NULL) && (dummy == 0))
+        {
+            obj = obj->child;
+            continue;
+        }
+
+        if (sp != 0) 
+        {
+            obj = stack[--sp];
+        }
+        else 
+        { 
+            obj = NULL;
+        }
+    }
+
+    return obj;
+}
+
+MERGE_POOL(__fmCnkSearchObject);
 
 INLINE_ASM(__fmGetVChunkType, 0xd0, "asm/nonmatching/./face_bh/__fmGetVChunkType.src");
 
-// MERGE_LIST([["h'07200718", 1816], ["h'00000708", 1800]]);
 INLINE_ASM(__fmCnkSetFaceObject, 0x9e, "asm/nonmatching/./face_bh/__fmCnkSetFaceObject.src");
 
 INLINE_ASM(__fmCnkSetEyeballObject, 0x1ca, "asm/nonmatching/./face_bh/__fmCnkSetEyeballObject.src");
 
-// MERGE_LIST([["h'06600408", 1032]]);
 INLINE_ASM(__fmCnkSetTangObject, 0x12e, "asm/nonmatching/./face_bh/__fmCnkSetTangObject.src");
 
-INLINE_ASM(__fmCnkSetToothObject, 0xa8, "asm/nonmatching/./face_bh/__fmCnkSetToothObject.src");
+void _fmCnkSetToothObject(MASK_WORK* fm, NJS_CNK_OBJECT* tooth)
+{
+    int i;
 
-INLINE_ASM(__fmCnkSetJaw, 0x194, "asm/nonmatching/./face_bh/__fmCnkSetJaw.src");
+    if (tooth != NULL) 
+    {
+        njMemCopy(&fm->tooth, tooth, sizeof(NJS_CNK_OBJECT));
+
+        fm->tooth.child = NULL;
+        fm->tooth.sibling = tooth->child;
+
+        tooth->child = &fm->tooth;
+
+        tooth->evalflags |= 0xA0000008;
+
+        tooth->evalflags &= ~0x10;
+        tooth->evalflags &= ~0x2;
+
+        for (i = 0; i < 3; i++)
+        {
+            fm->toothpos[i] = tooth->pos[i];
+            fm->toothang[i] = tooth->ang[i];
+
+            fm->tooth.pos[i] = 0;
+
+            tooth->scl[i] = 1.0f;
+            tooth->ang[i] = 0;
+        }
+
+        fm->toothsrc = tooth;
+    }
+}
+
+MERGE_POOL(__fmCnkSetToothObject);
+
+void _fmCnkSetJaw(MASK_WORK* fm, unsigned int v0, unsigned int v1)
+{
+    float *svp;
+    float x;
+    float y;
+    float z;
+    int ry;
+    /* r20 */ int rz;
+    /* r16 */ unsigned int vofs;
+    /* r8 */ VLIST_WORK* vlist;
+
+    svp = (float *)&fm->src->vlist[fm->vtop];
+
+    x = svp[v1 * fm->vofs + 0] - svp[v0 * fm->vofs + 0];
+    y = svp[v1 * fm->vofs + 1] - svp[v0 * fm->vofs + 1];
+    z = svp[v1 * fm->vofs + 2] - svp[v0 * fm->vofs + 2];
+
+    ry = njArcTan(y / x);
+
+    rz = njArcTan(z / njSqrt(x * x + y * y));
+
+    njUnitMatrix(&fm->jmat1);
+    njRotateY(&fm->jmat1, -rz);
+    njRotateZ(&fm->jmat1, -ry);
+    njTranslate(&fm->jmat1, -svp[v0 * fm->vofs + 0], -svp[v0 * fm->vofs + 1], -svp[v0 * fm->vofs + 2]);
+
+    njUnitMatrix(&fm->jmat2);
+    njTranslate(&fm->jmat2, svp[v0 * fm->vofs + 0], svp[v0 * fm->vofs + 1], svp[v0 * fm->vofs + 2]);
+    njRotateZ(&fm->jmat2, ry);
+    njRotateY(&fm->jmat2, rz);
+
+    if (fm->toothsrc)
+    {
+        fm->toothsrc->ang[1] = rz;
+        fm->toothsrc->ang[2] = ry;
+    }
+
+    if (fm->tangorg)
+    {
+        fm->tangorg->ang[1] = rz;
+        fm->tangorg->ang[2] = ry;
+    }
+}
+
+MERGE_POOL(__fmCnkSetJaw);
 
 INLINE_ASM(_fmCnkInitContext, 0x19e, "asm/nonmatching/./face_bh/_fmCnkInitContext.src");
 
 INLINE_ASM(_func_8C1092D2, 0x196, "asm/nonmatching/./face_bh/_func_8C1092D2.src");
 
-INLINE_ASM(_fmCnkSetParam, 0xe, "asm/nonmatching/./face_bh/_fmCnkSetParam.src");
+void fmCnkSetParam(MASK_WORK* fm, PARAM_WORK* param)
+{
+    njMemCopy(&fm->param, param, sizeof(PARAM_WORK));
+}
 
-// MERGE_LIST([['_njMemCopy', '_lbl_8C10955C'], ["h'008000A4", 164]]);
-INLINE_ASM(_fmCnkSetParamLip, 0x7a, "asm/nonmatching/./face_bh/_fmCnkSetParamLip.src");
+MERGE_POOL(_fmCnkSetParam);
 
-// MERGE_LIST([["h'43B40000", '_lbl_8C109560'], ["h'47800000", '_lbl_8C109564'], ["h'008000A4", 164], ["h'01240080", 128], ["h'00840124", 292], ["h'01280084", 132], ["h'00940128", 296], ["h'00980094", 148], ["h'009C0098", 152], ["h'0140009C", 156], ["h'012C0140", 320]]);
+INLINE_ASM(_fmCnkSetParamLip, 0x7a, "asm/nonmatching/./face_bh/_fmCnkSetParamLip.src", void fmCnkSetParamLip(MASK_WORK* fm, PARAM_WORK* param, unsigned int flag));
+
 INLINE_ASM(_func_8C1094F0, 0x28, "asm/nonmatching/./face_bh/_func_8C1094F0.src");
 
-// MERGE_LIST([["h'008000A4", 164]]);
 INLINE_ASM(_func_8C109518, 0xa, "asm/nonmatching/./face_bh/_func_8C109518.src");
 
-// MERGE_LIST([["h'00840124", 292]]);
 INLINE_ASM(_func_8C109522, 0xe, "asm/nonmatching/./face_bh/_func_8C109522.src");
 
-// MERGE_LIST([["h'0138012C", 300]]);
 INLINE_ASM(_func_8C109530, 0x38, "asm/nonmatching/./face_bh/_func_8C109530.src");
 
 INLINE_ASM(_fmCnkSetInterParam, 0x15a, "asm/nonmatching/./face_bh/_fmCnkSetInterParam.src");
 
-// MERGE_LIST([["h'008000A4", 164], ["h'01240080", 128], ["h'00840124", 292], ["h'01280084", 132], ["h'00880128", 296], ["h'012C0088", 136], ["h'008C012C", 300], ["h'0130008C", 140], ["h'00900130", 304], ["h'01340090", 144], ["h'00940134", 308], ["h'01380094", 148], ["h'00980138", 312], ["h'013C0098", 152], ["h'009C013C", 316], ["h'0140009C", 156], ["h'00A20140", 320]]);
-INLINE_ASM(_fmCnkSetInterParamLip, 0x194, "asm/nonmatching/./face_bh/_fmCnkSetInterParamLip.src");
+INLINE_ASM(_fmCnkSetInterParamLip, 0x194, "asm/nonmatching/./face_bh/_fmCnkSetInterParamLip.src", void fmCnkSetInterParamLip(MASK_WORK* fm, PARAM_WORK* p1, PARAM_WORK* p2, float t, float lv, unsigned int mask));
 
-// MERGE_LIST([["h'3F000000", '_lbl_8C109880'], ["h'47800000", '_lbl_8C109884'], ["h'008000A4", 164], ["h'01240080", 128], ["h'43B40000", '_lbl_8C109888'], ["h'00840124", 292], ["h'01280084", 132], ["h'00940128", 296], ["h'00980094", 148], ["h'009C0098", 152], ["h'0140009C", 156], ["h'00000140", 320], ["h'47000000", '_lbl_8C109878'], ['_njCos', '_lbl_8C10987C']]);
 INLINE_ASM(_fmCnkSetCurrentFrame, 0xd2, "asm/nonmatching/./face_bh/_fmCnkSetCurrentFrame.src");
 
-// MERGE_LIST([["h'4F000000", '_lbl_8C1099E0'], ["h'00A0070C", 1804], ["h'071000A0", 160], ["h'00A40710", 1808]]);
-INLINE_ASM(_fmCnkGetLastFrame, 0x1a, "asm/nonmatching/./face_bh/_fmCnkGetLastFrame.src");
+unsigned int fmCnkGetLastFrame(MASK_WORK* fm)
+{
+    return fm->face[fm->fnum - 1].frame;
+}
 
-// MERGE_LIST([["h'FEF800A4", 164], ["h'00A0070C", 1804], ["h'071000A0", 160], ["h'00A40710", 1808]]);
+MERGE_POOL(_fmCnkGetLastFrame);
+
 INLINE_ASM(_func_8C109942, 0x19a, "asm/nonmatching/./face_bh/_func_8C109942.src");
 
 INLINE_ASM(_func_8C109ADC, 0x1c8, "asm/nonmatching/./face_bh/_func_8C109ADC.src");
 
 INLINE_ASM(_func_8C109CA4, 0x19a, "asm/nonmatching/./face_bh/_func_8C109CA4.src");
 
-// MERGE_LIST([["h'065C031C", 796], ['_njPopMatrix', '_lbl_8C109F3C'], ["h'00008000", '_lbl_8C109F38']]);
 INLINE_ASM(_func_8C109E3E, 0x122, "asm/nonmatching/./face_bh/_func_8C109E3E.src");
 
 INLINE_ASM(__fmCnkCalcNormal, 0xd4, "asm/nonmatching/./face_bh/__fmCnkCalcNormal.src");
 
-// MERGE_LIST([['_njGetPlaneNormal2', '_lbl_8C10A0A0'], ["h'071C0718", 1816], ["h'0720071C", 1820], ["h'07080720", 1824], ['_njUnitVector', '_lbl_8C10A09C']]);
 INLINE_ASM(_fmCnkCalcFace, 0x32, "asm/nonmatching/./face_bh/_fmCnkCalcFace.src");
 
-// MERGE_LIST([["h'00000708", 1800]]);
 INLINE_ASM(_fmCnkSetMode, 0x76, "asm/nonmatching/./face_bh/_fmCnkSetMode.src");
-

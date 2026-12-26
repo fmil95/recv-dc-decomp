@@ -40,6 +40,8 @@ with open(sys.argv[2], "w") as file:
                 file.write("\tREMOVE_NEAR(_%s);" % near[3] + os.linesep)
                 file.write("}" + os.linesep )
             params = line.strip().split("(")[1].split(")")[0].split(",")
+            # fix_inline_asm.py removes the name. it can't be the one of the asm function: _foo is a C function too if there's a __foo
+            params[0] = "asm_%d" % i
             if len(params) == 3:
                 file.write("#pragma inline_asm(%s(size=%s))" % (params[0], params[1]) + os.linesep)
                 file.write("void %s() {" % params[0] + os.linesep)
